@@ -33291,12 +33291,14 @@
       "createdAt": "2026-09-23T16:57:25Z",
       "publicationCreatedAt": "2026-09-23T18:51:14.888Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-09-23T22:59:22.584Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Remoto] Lead Database & Data Platform Engineer (Strider)"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -33353,7 +33355,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 94
     }
   ]
 }
