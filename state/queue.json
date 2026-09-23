@@ -32085,12 +32085,14 @@
       "createdAt": "2026-09-22T20:55:34Z",
       "publicationCreatedAt": "2026-09-22T23:26:28.162Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-09-23T02:40:17.377Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "Misc Issue - Utilizing Repo for School Project"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -32147,7 +32149,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 90
     }
   ]
 }
