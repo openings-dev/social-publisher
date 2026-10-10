@@ -49965,12 +49965,14 @@
       "createdAt": "2026-10-10T05:20:14Z",
       "publicationCreatedAt": "2026-10-10T11:43:50.309Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-10-10T12:40:22.034Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "New Role"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -50027,7 +50029,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 174
     }
   ]
 }
