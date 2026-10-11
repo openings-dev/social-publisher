@@ -50169,12 +50169,14 @@
       "createdAt": "2026-10-10T19:44:18Z",
       "publicationCreatedAt": "2026-10-10T23:37:40.968Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-10-11T05:56:00.140Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Remoto] Back-end Software Engineer - USD (Micro1)"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -50231,7 +50233,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "editorial",
+      "visualSequence": 175
     }
   ]
 }
