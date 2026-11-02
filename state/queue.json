@@ -70357,10 +70357,13 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 1,
         "updatedAt": "2026-11-02T18:30:53.574Z",
-        "lastError": null,
+        "lastError": {
+          "code": "threads_reconciliation",
+          "at": "2026-11-02T18:30:53.574Z"
+        },
         "lastReset": null,
         "result": null
       },
