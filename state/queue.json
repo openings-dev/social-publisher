@@ -88304,10 +88304,13 @@
       "createdAt": "2026-11-28T22:20:02Z",
       "publicationCreatedAt": "2026-11-29T03:05:41.677Z",
       "bridge": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 1,
         "updatedAt": "2026-11-29T13:29:54.915Z",
-        "lastError": null,
+        "lastError": {
+          "code": "deployment",
+          "at": "2026-11-29T13:29:54.915Z"
+        },
         "lastReset": null,
         "result": {
           "socialTitle": "[Remoto] Angular Front-End Developer Pleno na DataBite"
