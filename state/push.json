@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "c01df5dc16c9df88f974d8ee9967c5e8b7c1fc4a",
-    "generatedAt": "2026-11-28T19:23:43.546Z",
-    "dataHash": "7220f1dddcbd151e9d7764a741ece49fc09f37de355ae7bb69f2aada4a842b6e"
+    "commit": "c7e0a545080bdd955ee92151f5e3d0c2318df111",
+    "generatedAt": "2026-11-29T01:46:29.472Z",
+    "dataHash": "c30c3cefe31cc284e8715392271f2dff86bf92d1a8e6f98ddfa4b246ccaa9bfa"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25388,6 +25388,46 @@
         "notificationId": "6ff6d04b-7c45-4c3e-9c06-5f64f84e4424",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_f8329fabf2a482d68a070566",
+      "sourceId": "frontendbr/vagas#8577",
+      "dataCommit": "c7e0a545080bdd955ee92151f5e3d0c2318df111",
+      "dataHash": "c30c3cefe31cc284e8715392271f2dff86bf92d1a8e6f98ddfa4b246ccaa9bfa",
+      "contentHash": "282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2",
+      "sourceCreatedAt": "2026-11-28T22:20:02Z",
+      "createdAt": "2026-11-29T01:46:29.472Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "bcd520cc-0fb2-4f1f-9a81-1a7513bd8e1b",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remoto] Angular Front-End Developer Pleno na DataBite",
+          "pt-BR": "[Remoto] Angular Front-End Developer Pleno na DataBite",
+          "es": "[Remoto] Angular Front-End Developer Pleno na DataBite",
+          "it": "[Remoto] Angular Front-End Developer Pleno na DataBite",
+          "fr": "[Remoto] Angular Front-End Developer Pleno na DataBite",
+          "de": "[Remoto] Angular Front-End Developer Pleno na DataBite"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_f8329fabf2a482d68a070566"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
