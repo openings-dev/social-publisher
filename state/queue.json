@@ -68159,10 +68159,13 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 2,
         "updatedAt": "2026-11-29T03:05:24.895Z",
-        "lastError": null,
+        "lastError": {
+          "code": "threads_reconciliation",
+          "at": "2026-11-29T03:05:24.895Z"
+        },
         "lastReset": null,
         "result": null
       },
