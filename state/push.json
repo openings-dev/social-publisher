@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "755223c113e13ffbe1245ea96e2b7fcd16450762",
-    "generatedAt": "2026-11-29T11:16:58.794Z",
-    "dataHash": "49a4d0537a8960b949601a7b8965db39c6bc9768edbbd6d52a2de186347b5beb"
+    "commit": "1feecaaf15f6db8ca4bcb6f773b42f424209cd5d",
+    "generatedAt": "2026-11-29T19:45:07.406Z",
+    "dataHash": "c97e3303006d60ef007e44c548e810f339660e583ea373dc7a8ee7626c344557"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25431,6 +25431,46 @@
         "notificationId": "a628b04f-2917-4df2-9086-2c18f1e5554a",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_73b002638b26bf86f95f2a5e",
+      "sourceId": "backend-br/vagas#12498",
+      "dataCommit": "1feecaaf15f6db8ca4bcb6f773b42f424209cd5d",
+      "dataHash": "c97e3303006d60ef007e44c548e810f339660e583ea373dc7a8ee7626c344557",
+      "contentHash": "81bff1f56792d1f9bf0a96f90ed462ebabbc5c30fdd1734403b90a5ca9695853",
+      "sourceCreatedAt": "2026-11-29T14:46:19Z",
+      "createdAt": "2026-11-29T19:45:07.406Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "9d9afa63-b306-4d78-b2e0-5eac4c56bfd5",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn",
+          "pt-BR": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn",
+          "es": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn",
+          "it": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn",
+          "fr": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn",
+          "de": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_73b002638b26bf86f95f2a5e"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
