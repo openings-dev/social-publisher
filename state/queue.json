@@ -86454,10 +86454,13 @@
       "createdAt": "2026-11-18T13:25:35Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 1,
         "updatedAt": "2026-11-30T03:30:10.117Z",
-        "lastError": null,
+        "lastError": {
+          "code": "deployment",
+          "at": "2026-11-30T03:30:10.117Z"
+        },
         "lastReset": null,
         "result": {
           "socialTitle": "DevOps Pleno - Fundação SDTP - Remoto CLT"
