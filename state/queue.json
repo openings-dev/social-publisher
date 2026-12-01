@@ -58435,9 +58435,9 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-01T06:58:39.705Z",
         "lastError": null,
         "lastReset": null,
         "result": null
@@ -86454,13 +86454,10 @@
       "createdAt": "2026-11-18T13:25:35Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "retryable",
-        "attempts": 2,
-        "updatedAt": "2026-11-30T15:38:08.353Z",
-        "lastError": {
-          "code": "deployment",
-          "at": "2026-11-30T15:38:08.353Z"
-        },
+        "status": "publishing",
+        "attempts": 3,
+        "updatedAt": "2026-12-01T06:58:39.705Z",
+        "lastError": null,
         "lastReset": null,
         "result": {
           "socialTitle": "DevOps Pleno - Fundação SDTP - Remoto CLT"
