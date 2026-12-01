@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "e2c1685f32dd5c4490b9197eb9871013a2f2e5ab",
-    "generatedAt": "2026-11-30T12:42:49.041Z",
-    "dataHash": "7f4887157e9df69d2ccab18bd366c2e14eb5cdfffd5a8898c254c345e20c793b"
+    "commit": "12cf3a8aae198638a8098894653160012d0b28c4",
+    "generatedAt": "2026-12-01T05:20:20.234Z",
+    "dataHash": "e26cc62d2ecbca0a8732b94221dec910715431fcfcea10ca66feca9a6ab155ad"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25474,6 +25474,86 @@
         "notificationId": "88c09fe4-c677-410a-b253-80e997e4b484",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_dbabcf3aab7eb8fbc2c0272b",
+      "sourceId": "phpdevbr/vagas#1335",
+      "dataCommit": "24dea1aa0d98525f1833d8913596351d329efba1",
+      "dataHash": "e26cc62d2ecbca0a8732b94221dec910715431fcfcea10ca66feca9a6ab155ad",
+      "contentHash": "62a61ebf736ef9adf10428501efbc57838b5cc231e68fc8c5a5dc0c22a06fe7b",
+      "sourceCreatedAt": "2026-11-30T22:43:38Z",
+      "createdAt": "2026-12-01T05:20:20.234Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "42b639bc-15f0-4724-8355-3175fd226ea4",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde",
+          "pt-BR": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde",
+          "es": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde",
+          "it": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde",
+          "fr": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde",
+          "de": "REMOTO - Desenvolvedor (a) FullStack Pleno @ Eloverde"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_dbabcf3aab7eb8fbc2c0272b"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_e4dc3458477d9e30fe55f721",
+      "sourceId": "backend-br/vagas#12503",
+      "dataCommit": "24dea1aa0d98525f1833d8913596351d329efba1",
+      "dataHash": "e26cc62d2ecbca0a8732b94221dec910715431fcfcea10ca66feca9a6ab155ad",
+      "contentHash": "68b6eb27430c01482119dec1b05c72d337e26eb1017898b494bb78a598ef3b0c",
+      "sourceCreatedAt": "2026-11-30T22:09:20Z",
+      "createdAt": "2026-12-01T05:20:20.234Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "40a754aa-1e3e-43b0-8c4d-0bfd1d110aeb",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde",
+          "pt-BR": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde",
+          "es": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde",
+          "it": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde",
+          "fr": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde",
+          "de": "[Remoto] Desenvolvedor(a) Back-end Pleno - Eloverde"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_e4dc3458477d9e30fe55f721"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
