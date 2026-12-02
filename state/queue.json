@@ -88247,12 +88247,14 @@
       "createdAt": "2026-11-24T21:20:17Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-02T05:53:10.830Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Especialista em Observabilidade] </domy - Remoto"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -88309,7 +88311,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "lavender",
+      "visualSequence": 327
     },
     {
       "jobId": "gh_f75644b26dbffff4584f9a28",
