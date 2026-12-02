@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "12cf3a8aae198638a8098894653160012d0b28c4",
-    "generatedAt": "2026-12-01T05:20:20.234Z",
-    "dataHash": "e26cc62d2ecbca0a8732b94221dec910715431fcfcea10ca66feca9a6ab155ad"
+    "commit": "c7667f7c8a8fdc214944f0bae7f7f73aacd34f3c",
+    "generatedAt": "2026-12-02T00:47:49.578Z",
+    "dataHash": "35cdbf1316837433bad8d3ca8c9f4978b801bf05861c4436ec5106ae8db7016d"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25549,6 +25549,46 @@
           "type": "openings.job",
           "version": 1,
           "jobId": "gh_e4dc3458477d9e30fe55f721"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_d456ff7ab79443f5df5d1d24",
+      "sourceId": "frontendbr/vagas#8578",
+      "dataCommit": "c7667f7c8a8fdc214944f0bae7f7f73aacd34f3c",
+      "dataHash": "35cdbf1316837433bad8d3ca8c9f4978b801bf05861c4436ec5106ae8db7016d",
+      "contentHash": "9a01f3ae4e1a7a4694dd8af68439085a3c37d6555b82263d4535e7d064003b1d",
+      "sourceCreatedAt": "2026-12-01T14:39:16Z",
+      "createdAt": "2026-12-02T00:47:49.578Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "9e271310-d861-4aa6-a4d3-ea89d3d46dd4",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+          "pt-BR": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+          "es": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+          "it": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+          "fr": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+          "de": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_d456ff7ab79443f5df5d1d24"
         }
       },
       "status": "pending",
