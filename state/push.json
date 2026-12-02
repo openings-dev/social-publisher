@@ -25551,10 +25551,10 @@
           "jobId": "gh_e4dc3458477d9e30fe55f721"
         }
       },
-      "status": "pending",
+      "status": "skipped_stale",
       "attempts": 0,
       "firstSubmittedAt": null,
-      "updatedAt": null,
+      "updatedAt": "2026-12-02T21:56:45.440Z",
       "retryAfter": null,
       "result": null
     },
@@ -25591,10 +25591,10 @@
           "jobId": "gh_d456ff7ab79443f5df5d1d24"
         }
       },
-      "status": "pending",
-      "attempts": 0,
-      "firstSubmittedAt": null,
-      "updatedAt": null,
+      "status": "submitting",
+      "attempts": 1,
+      "firstSubmittedAt": "2026-12-02T21:56:45.440Z",
+      "updatedAt": "2026-12-02T21:56:45.440Z",
       "retryAfter": null,
       "result": null
     }
