@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "c7667f7c8a8fdc214944f0bae7f7f73aacd34f3c",
-    "generatedAt": "2026-12-02T00:47:49.578Z",
-    "dataHash": "35cdbf1316837433bad8d3ca8c9f4978b801bf05861c4436ec5106ae8db7016d"
+    "commit": "407c172d51709bfd424e8b33f4e169d01a347bf8",
+    "generatedAt": "2026-12-03T01:22:25.409Z",
+    "dataHash": "f5b574466ea0a74ced4429494162e5fe51188e39c6948a54ebb2c18ba195360c"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25600,6 +25600,46 @@
         "notificationId": "d877b767-ee7b-421c-8fd9-eb6144b5b3a8",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_3ac430845d9b585ed75a9078",
+      "sourceId": "DevOps-Brasil/Vagas#509",
+      "dataCommit": "407c172d51709bfd424e8b33f4e169d01a347bf8",
+      "dataHash": "f5b574466ea0a74ced4429494162e5fe51188e39c6948a54ebb2c18ba195360c",
+      "contentHash": "4eb78bdea9442ec4d185a0de07bae119a111b6748da9848e79bf112088f3990e",
+      "sourceCreatedAt": "2026-12-02T14:44:41Z",
+      "createdAt": "2026-12-03T01:22:25.409Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "57f4aa3e-9d8b-4380-ba24-df6c56b55bc6",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil",
+          "pt-BR": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil",
+          "es": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil",
+          "it": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil",
+          "fr": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil",
+          "de": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_3ac430845d9b585ed75a9078"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
