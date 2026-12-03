@@ -88247,13 +88247,10 @@
       "createdAt": "2026-11-24T21:20:17Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "retryable",
-        "attempts": 1,
-        "updatedAt": "2026-12-02T05:53:10.830Z",
-        "lastError": {
-          "code": "deployment",
-          "at": "2026-12-02T05:53:10.830Z"
-        },
+        "status": "publishing",
+        "attempts": 2,
+        "updatedAt": "2026-12-03T07:40:49.306Z",
+        "lastError": null,
         "lastReset": null,
         "result": {
           "socialTitle": "[Especialista em Observabilidade] </domy - Remoto"
