@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "407c172d51709bfd424e8b33f4e169d01a347bf8",
-    "generatedAt": "2026-12-03T01:22:25.409Z",
-    "dataHash": "f5b574466ea0a74ced4429494162e5fe51188e39c6948a54ebb2c18ba195360c"
+    "commit": "fee15f86c2dd144983ce3e67842afa9efa019666",
+    "generatedAt": "2026-12-04T03:45:50.002Z",
+    "dataHash": "2ec6ab76e94a6a04d8babf952826767374a21fb4be2a318374b85e58be703757"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25643,6 +25643,46 @@
         "notificationId": "48961108-e4f1-4237-84a7-c2c4ac18efff",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_e5defff224f68d3efc4ccbde",
+      "sourceId": "backend-br/vagas#12505",
+      "dataCommit": "fee15f86c2dd144983ce3e67842afa9efa019666",
+      "dataHash": "2ec6ab76e94a6a04d8babf952826767374a21fb4be2a318374b85e58be703757",
+      "contentHash": "12faa88da1f8af4ac334b26b82ccc0c9a4ccd1bd52330295e3f6a006e3080d6c",
+      "sourceCreatedAt": "2026-12-04T02:55:46Z",
+      "createdAt": "2026-12-04T03:45:50.002Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "dd6eb758-a09e-47c3-9c94-da25059c2d1f",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah",
+          "pt-BR": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah",
+          "es": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah",
+          "it": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah",
+          "fr": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah",
+          "de": "[Remoto] CTO / Head de Tecnologia - Cofundador via Equity na Belluarah"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_e5defff224f68d3efc4ccbde"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
