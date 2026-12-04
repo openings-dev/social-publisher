@@ -86693,12 +86693,14 @@
       "createdAt": "2026-11-18T22:39:24Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-04T17:05:44.034Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Remoto] Product Engineer na JotPsych"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -86755,7 +86757,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 328
     },
     {
       "jobId": "gh_eb13401fd31e86a4ce0bda04",
