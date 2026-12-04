@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "fee15f86c2dd144983ce3e67842afa9efa019666",
-    "generatedAt": "2026-12-04T03:45:50.002Z",
-    "dataHash": "2ec6ab76e94a6a04d8babf952826767374a21fb4be2a318374b85e58be703757"
+    "commit": "5433dcb494a118b3869afe57d2c1b0868bd725f3",
+    "generatedAt": "2026-12-04T14:09:31.891Z",
+    "dataHash": "c382641d0ec67d221e3c5d5e3d05f21c56d26036a94d2bb4bf17e779f6fe8ed6"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25686,6 +25686,46 @@
         "notificationId": "b8032d63-bb6c-430f-a8bf-500a1ac744ed",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_9aa8b24b67b154afafb3459b",
+      "sourceId": "frontendbr/vagas#8580",
+      "dataCommit": "5433dcb494a118b3869afe57d2c1b0868bd725f3",
+      "dataHash": "c382641d0ec67d221e3c5d5e3d05f21c56d26036a94d2bb4bf17e779f6fe8ed6",
+      "contentHash": "d6d6c2587ddbcda835f8f2583268d2b9a6278d156db34b595191389fcc163be0",
+      "sourceCreatedAt": "2026-12-04T13:33:46Z",
+      "createdAt": "2026-12-04T14:09:31.891Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "f4c79a29-2813-45ec-9939-627c6d94c69d",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+          "pt-BR": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+          "es": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+          "it": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+          "fr": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+          "de": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_9aa8b24b67b154afafb3459b"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
