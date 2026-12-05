@@ -88496,19 +88496,21 @@
     {
       "jobId": "gh_f75644b26dbffff4584f9a28",
       "sourceId": "phpdevbr/vagas#1334",
-      "dataCommit": "fda9d542e886cfa68d1629ad29a9528c6baeb333",
-      "dataHash": "63df89db40d4bafd9b634eba9cb172a0b9617eea7d52bbd9225537c6c33661e7",
-      "contentHash": "3309acaf24a6a725481c4d822cc337754cf7b057f2cf3882af15ca60f505fb0b",
+      "dataCommit": "3386667ef29dd718cd881b3952785ee4ef23d1f7",
+      "dataHash": "60ab1acf7e1d6d45385e7cea03f4f79446af0c6fdc79b897bf8f4ffef96e2b2c",
+      "contentHash": "e2cc9f17bba6c2fe73e44c95a4a4e15191d5a5ac2817be7f912b89d4a4269da8",
       "discoveredAt": "2026-11-29T03:05:41.677Z",
       "createdAt": "2026-11-26T14:35:46Z",
       "publicationCreatedAt": "2026-11-29T03:05:41.677Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-05T20:38:49.975Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "Arctron Software - Desenvolvedor Fullstack PLENO (PHP/Laravel/Symfony/React) - 100% REMOTO"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -88565,7 +88567,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "peach",
+      "visualSequence": 329
     },
     {
       "jobId": "gh_f8329fabf2a482d68a070566",
