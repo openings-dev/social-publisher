@@ -86693,13 +86693,10 @@
       "createdAt": "2026-11-18T22:39:24Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "retryable",
-        "attempts": 2,
-        "updatedAt": "2026-12-05T01:02:45.836Z",
-        "lastError": {
-          "code": "deployment",
-          "at": "2026-12-05T01:02:45.836Z"
-        },
+        "status": "publishing",
+        "attempts": 3,
+        "updatedAt": "2026-12-05T10:51:55.567Z",
+        "lastError": null,
         "lastReset": null,
         "result": {
           "socialTitle": "[Remoto] Product Engineer na JotPsych"
