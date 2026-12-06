@@ -88503,13 +88503,10 @@
       "createdAt": "2026-11-26T14:35:46Z",
       "publicationCreatedAt": "2026-11-29T03:05:41.677Z",
       "bridge": {
-        "status": "retryable",
-        "attempts": 2,
-        "updatedAt": "2026-12-06T03:18:48.579Z",
-        "lastError": {
-          "code": "deployment",
-          "at": "2026-12-06T03:18:48.579Z"
-        },
+        "status": "publishing",
+        "attempts": 3,
+        "updatedAt": "2026-12-06T13:38:36.686Z",
+        "lastError": null,
         "lastReset": null,
         "result": {
           "socialTitle": "Arctron Software - Desenvolvedor Fullstack PLENO (PHP/Laravel/Symfony/React) - 100% REMOTO"
