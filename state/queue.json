@@ -89277,12 +89277,14 @@
       "createdAt": "2026-12-04T13:33:46Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-07T15:35:41.338Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -89339,7 +89341,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 330
     }
   ]
 }
