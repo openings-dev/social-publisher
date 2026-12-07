@@ -89277,10 +89277,13 @@
       "createdAt": "2026-12-04T13:33:46Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 1,
         "updatedAt": "2026-12-07T15:35:41.338Z",
-        "lastError": null,
+        "lastError": {
+          "code": "deployment",
+          "at": "2026-12-07T15:35:41.338Z"
+        },
         "lastReset": null,
         "result": {
           "socialTitle": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh"
