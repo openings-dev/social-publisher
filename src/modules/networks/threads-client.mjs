@@ -8,10 +8,11 @@ function headers(accessToken) {
   };
 }
 
-function publicationError(code, message) {
+function publicationError(code, message, cause) {
   const error = new Error(message);
   error.name = 'ThreadsPublicationError';
   error.code = code;
+  if (cause?.diagnostic) error.diagnostic = cause.diagnostic;
   return error;
 }
 
@@ -41,8 +42,11 @@ async function findRecentThread({ apiUrl, canonicalUrl, reconciliationMarker, ac
       fetchImpl,
       headers: { Authorization: `Bearer ${accessToken}` },
     });
-  } catch {
-    throw publicationError('threads_reconciliation', 'Threads duplicate reconciliation failed');
+  } catch (cause) {
+    const authentication = [102, 190].includes(cause?.diagnostic?.providerCode)
+      || cause?.diagnostic?.httpStatus === 401;
+    throw publicationError(authentication ? 'threads_authentication' : 'threads_reconciliation',
+      'Threads duplicate reconciliation failed', cause);
   }
   if (!Array.isArray(response?.data)) {
     throw publicationError('threads_reconciliation', 'Threads duplicate reconciliation returned invalid data');
