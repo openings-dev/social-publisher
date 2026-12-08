@@ -89126,10 +89126,13 @@
       "createdAt": "2026-12-02T14:44:41Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "publishing",
+        "status": "retryable",
         "attempts": 1,
         "updatedAt": "2026-12-08T05:07:49.948Z",
-        "lastError": null,
+        "lastError": {
+          "code": "deployment",
+          "at": "2026-12-08T05:07:49.948Z"
+        },
         "lastReset": null,
         "result": {
           "socialTitle": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil"
