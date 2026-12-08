@@ -138,7 +138,7 @@ jobs:
         run: node src/cli/preflight.mjs --state state
 
       - name: Audit Meta credentials and read access without publishing
-        if: env.RUN_MODE == 'audit'
+        if: env.RUN_MODE == 'audit' || (steps.preflight.outputs.should_run == 'true' && (env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'controlled'))
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
@@ -481,9 +481,9 @@ jobs:
         run: exit 1
 
       - name: Fail after preserving a blocked media publication
-        if: always() && steps.publication.outputs.outcome == 'bridge_retryable'
+        if: always() && (steps.publication.outputs.outcome == 'bridge_retryable' || steps.publication.outputs.outcome == 'partial' || steps.publication.outputs.outcome == 'review_required' || steps.preflight.outputs.reason == 'review_required')
         run: |
-          echo '::error::Social publication is blocked while preparing public media; inspect the durable queue state.'
+          echo '::error::Social publication is incomplete or requires review; inspect the provider outcomes and durable queue state.'
           exit 1
 
       - name: Preserve deferred platform handoff and source media
