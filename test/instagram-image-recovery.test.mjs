@@ -116,7 +116,7 @@ test('scans the complete bounded history before reconciling one exact legacy Ree
 
 test('holds for review when exact canonical media is duplicated across pages', async () => {
   const fixture = pagedFixture({ pages: [
-    { data: [exactMedia], paging: { cursors: { after: 'next-page' } } },
+    { data: [exactMedia], paging: { next: 'https://untrusted.example/next', cursors: { after: 'next-page' } } },
     { data: [{ ...exactMedia, id: 'duplicate-media' }] },
   ] });
 
@@ -125,6 +125,24 @@ test('holds for review when exact canonical media is duplicated across pages', a
     (error) => error?.code === 'instagram_image_ambiguous',
   );
   assert.equal(postCount(fixture.calls), 0);
+});
+
+test('a final Meta page can retain an after cursor without requesting another page', async () => {
+  const fixture = pagedFixture({ pages: [
+    { data: [exactMedia], paging: { cursors: { before: 'first', after: 'last' } } },
+  ] });
+  const result = await publishImageToInstagram(adapterInput(fixture.fetch));
+  assert.equal(result.status, 'reconciled');
+  assert.equal(result.id, exactMedia.id);
+  assert.equal(fixture.calls.length, 1);
+  assert.equal(postCount(fixture.calls), 0);
+});
+
+test('an empty final page with a cursor completes the scan and permits one fresh publication', async () => {
+  const fixture = pagedFixture({ pages: [{ data: [], paging: { cursors: { after: 'last' } } }] });
+  const result = await publishImageToInstagram(adapterInput(fixture.fetch));
+  assert.equal(result.status, 'published');
+  assert.equal(postCount(fixture.calls), 2);
 });
 
 test('plain empty completed history permits a fresh image attempt but reconcile-only never creates', async () => {
@@ -141,16 +159,15 @@ test('plain empty completed history permits a fresh image attempt but reconcile-
   assert.equal(postCount(recovery.calls), 0);
 });
 
-test('unavailable or malformed initial history is an image review hold with no POST', async () => {
+test('malformed initial history is an image review hold with no POST', async () => {
   const cases = [
-    [new Error('network unavailable')],
     [{ notData: [] }],
     [{ data: [null] }],
     [{ data: [], paging: { next: 'https://untrusted.example/next' } }],
-    [{ data: [], paging: { cursors: { after: 'bad cursor' } } }],
+    [{ data: [], paging: { next: 'https://untrusted.example/next', cursors: { after: 'bad cursor' } } }],
     [
-      { data: [], paging: { cursors: { after: 'repeat' } } },
-      { data: [], paging: { cursors: { after: 'repeat' } } },
+      { data: [], paging: { next: 'https://untrusted.example/next', cursors: { after: 'repeat' } } },
+      { data: [], paging: { next: 'https://untrusted.example/next', cursors: { after: 'repeat' } } },
     ],
   ];
 
@@ -164,10 +181,17 @@ test('unavailable or malformed initial history is an image review hold with no P
   }
 });
 
+test('an unavailable initial history can retry safely without creating media', async () => {
+  const fixture = pagedFixture({ pages: [new Error('network unavailable')] });
+  await assert.rejects(publishImageToInstagram(adapterInput(fixture.fetch)),
+    error => error?.code === 'instagram_reconciliation');
+  assert.equal(postCount(fixture.calls), 0);
+});
+
 test('a continuation at the five-page cap is unproven and cannot create', async () => {
   const pages = Array.from({ length: 5 }, (_, index) => ({
     data: [],
-    paging: { cursors: { after: `cursor-${index + 1}` } },
+    paging: { next: 'https://untrusted.example/next', cursors: { after: `cursor-${index + 1}` } },
   }));
   const fixture = pagedFixture({ pages });
 
@@ -183,7 +207,7 @@ test('an ambiguous publish reconciles one exact receipt after checking all remai
   const fixture = pagedFixture({
     pages: [
       { data: [] },
-      { data: [exactMedia], paging: { cursors: { after: 'remaining' } } },
+      { data: [exactMedia], paging: { next: 'https://untrusted.example/next', cursors: { after: 'remaining' } } },
       { data: [] },
     ],
     publishReply: new Error('response timeout'),

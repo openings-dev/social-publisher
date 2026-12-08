@@ -77,6 +77,12 @@ jobs:
       - name: Install exact dependencies
         run: npm ci
 
+      - name: Verify Instagram authorization before editorial state or media writes
+        if: (env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'controlled') && env.INSTAGRAM_EDITORIAL_AUTO_PUBLISH == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node src/cli/audit-meta.mjs
+
       - name: Validate the controlled editorial gate
         if: github.event_name == 'workflow_dispatch' && env.RUN_MODE == 'controlled'
         env:

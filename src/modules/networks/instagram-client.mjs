@@ -9,10 +9,11 @@ function headers(accessToken) {
   };
 }
 
-function publicationError(code, message) {
+function publicationError(code, message, cause) {
   const error = new Error(message);
   error.name = 'InstagramPublicationError';
   error.code = code;
+  if (cause?.diagnostic) error.diagnostic = cause.diagnostic;
   return error;
 }
 
@@ -76,10 +77,11 @@ const IMAGE_HISTORY_PAGE_SIZE = '50';
 const PAGING_CURSOR_PATTERN = /^[A-Za-z0-9._~=-]{1,1024}$/u;
 const IMAGE_MEDIA_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,255}$/u;
 
-function imageAmbiguous() {
+function imageAmbiguous(cause) {
   return publicationError(
     'instagram_image_ambiguous',
     'Instagram image publication requires review',
+    cause,
   );
 }
 
@@ -105,6 +107,9 @@ function continuationCursor(paging) {
     && (paging.cursors === null || typeof paging.cursors !== 'object' || Array.isArray(paging.cursors))) {
     throw imageAmbiguous();
   }
+  // Cursors describe this page; only `next` proves that another page exists.
+  // https://developers.facebook.com/docs/graph-api/results
+  if (paging.next === undefined || paging.next === '') return null;
   const after = paging.cursors?.after;
   if (after === undefined || after === null || after === '') {
     if (typeof paging.next === 'string' && paging.next.length > 0) throw imageAmbiguous();
@@ -136,8 +141,11 @@ async function scanImageHistory({
         fetchImpl,
         headers: { Authorization: `Bearer ${accessToken}` },
       });
-    } catch {
-      throw imageAmbiguous();
+    } catch (cause) {
+      const authentication = [102, 190].includes(cause?.diagnostic?.providerCode)
+        || cause?.diagnostic?.httpStatus === 401;
+      throw publicationError(authentication ? 'instagram_authentication' : 'instagram_reconciliation',
+        'Instagram history could not be read before publication', cause);
     }
     if (!Array.isArray(response?.data) || !response.data.every(validImageHistoryEntry)) {
       throw imageAmbiguous();
@@ -314,13 +322,13 @@ async function publishImageMediaContainer({
       'published',
     );
   }
-  const reconciled = await scanImageHistory({
-    base,
-    userId,
-    canonicalUrl,
-    accessToken,
-    fetchImpl,
-  });
+  let reconciled;
+  try {
+    reconciled = await scanImageHistory({ base, userId, canonicalUrl, accessToken, fetchImpl });
+  } catch (cause) {
+    // A publish was attempted: retain the review hold even if its history is unavailable.
+    throw imageAmbiguous(cause);
+  }
   if (reconciled) return normalizedResult(reconciled, 'reconciled');
   throw imageAmbiguous();
 }

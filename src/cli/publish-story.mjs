@@ -272,7 +272,7 @@ async function main() {
     jobId: args.job ?? null,
     operationKey: args.operation ?? process.env.STORY_OPERATION_KEY,
   });
-  if (result.outcome === 'retryable' || result.outcome === 'failed_manual_review') {
+  if (['retryable', 'failed_manual_review', 'blocked', 'blocked_media'].includes(result.outcome)) {
     throw new Error(`Instagram Story did not complete: ${result.outcome}`);
   }
 }
