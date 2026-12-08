@@ -89126,12 +89126,23 @@
       "createdAt": "2026-12-02T14:44:41Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 2,
         "updatedAt": "2026-12-08T18:43:20.986Z",
         "lastError": null,
         "lastReset": null,
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_3ac430845d9b585ed75a9078",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_3ac430845d9b585ed75a9078/4eb78bdea9442ec4d185a0de07bae119a111b6748da9848e79bf112088f3990e/15d5b25795cdc75e29ab5885f29d396b596b282863ed226eb352d58bbe3cb0d7/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_3ac430845d9b585ed75a9078/4eb78bdea9442ec4d185a0de07bae119a111b6748da9848e79bf112088f3990e/15d5b25795cdc75e29ab5885f29d396b596b282863ed226eb352d58bbe3cb0d7/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_3ac430845d9b585ed75a9078/4eb78bdea9442ec4d185a0de07bae119a111b6748da9848e79bf112088f3990e/15d5b25795cdc75e29ab5885f29d396b596b282863ed226eb352d58bbe3cb0d7/social-video.mp4",
+          "pngHash": "21dcd78400d13d02fd20691adb20ec4f7d6777ca97db45da161a44c01d719e2f",
+          "instagramJpegHash": "3bb99fad0ee71dd5c8aa56d4e8796a67e237167371cd32e5a9c3b728963cfeaa",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "editorial",
           "socialTitle": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil"
         }
       },
