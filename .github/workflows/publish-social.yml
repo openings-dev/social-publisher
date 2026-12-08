@@ -13,6 +13,7 @@ on:
         default: dry-run
         type: choice
         options:
+          - audit
           - dry-run
           - controlled
           - migrate-meta
@@ -130,10 +131,30 @@ jobs:
         run: npm ci
 
       - name: Decide whether scheduled work exists
+        if: env.RUN_MODE != 'audit'
         id: preflight
         env:
           DATA_MANIFEST_URL: ${{ secrets.DATA_MANIFEST_URL }}
         run: node src/cli/preflight.mjs --state state
+
+      - name: Audit Meta credentials and read access without publishing
+        if: env.RUN_MODE == 'audit'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          INSTAGRAM_EDITORIAL_AUTO_PUBLISH: ${{ secrets.INSTAGRAM_EDITORIAL_AUTO_PUBLISH }}
+        run: |
+          mkdir -p .tmp
+          result=0
+          node src/cli/audit-meta.mjs > .tmp/meta-audit.json || result=$?
+          cat .tmp/meta-audit.json
+          {
+            echo '### Meta provider audit (read only)'
+            echo '```json'
+            cat .tmp/meta-audit.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
 
       - name: Check out immutable data history
         if: steps.preflight.outputs.should_run == 'true'

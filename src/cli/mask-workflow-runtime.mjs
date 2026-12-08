@@ -2,7 +2,7 @@ import { appendFile, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SOCIAL_MODES = new Set(['scheduled', 'dry-run', 'controlled', 'migrate-meta', 'retry-stage']);
+const SOCIAL_MODES = new Set(['scheduled', 'dry-run', 'controlled', 'migrate-meta', 'retry-stage', 'audit']);
 const EDITORIAL_MANUAL_MODES = new Set(['dry-run', 'controlled']);
 const PUSH_MANUAL_MODES = new Set(['preflight', 'activate', 'disable', 'canary', 'announce-version', 'audit']);
 
