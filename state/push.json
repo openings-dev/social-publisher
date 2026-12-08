@@ -25763,12 +25763,15 @@
           "jobId": "gh_4a10c43822091970d6cab112"
         }
       },
-      "status": "submitting",
+      "status": "accepted",
       "attempts": 1,
       "firstSubmittedAt": "2026-12-08T05:21:03.981Z",
-      "updatedAt": "2026-12-08T05:21:03.981Z",
+      "updatedAt": "2026-12-08T05:21:06.037Z",
       "retryAfter": null,
-      "result": null
+      "result": {
+        "notificationId": "211226e1-65c5-4031-a7ef-e488c9dcc06e",
+        "providerStatus": "accepted"
+      }
     }
   ]
 }
