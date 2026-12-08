@@ -220,13 +220,22 @@ export async function runPublication({
       throw error;
     }
   });
-  const publishThreads = dependencies.publishThreads ?? (({ job, post }) => publishToThreads({
+  const logMetaFailure = (provider, publish) => async (input) => {
+    try { return await publish(input); }
+    catch (error) {
+      log(JSON.stringify({ event: 'provider_failure', provider,
+        code: typeof error?.code === 'string' ? error.code : 'provider',
+        diagnostic: error?.diagnostic ?? null }));
+      throw error;
+    }
+  };
+  const publishThreads = dependencies.publishThreads ?? logMetaFailure('threads', ({ job, post }) => publishToThreads({
     job,
     post,
     accessToken: config.threads?.accessToken,
     apiUrl: config.threads?.apiUrl,
   }));
-  const publishInstagram = dependencies.publishInstagram ?? (({
+  const publishInstagram = dependencies.publishInstagram ?? logMetaFailure('instagram', ({
     job,
     post,
     queueItem,

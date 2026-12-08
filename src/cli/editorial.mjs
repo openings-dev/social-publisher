@@ -225,7 +225,9 @@ async function main() {
     wordmarkPath: resolve(args.wordmark ?? process.env.OPENINGS_WORDMARK_PATH ?? '../web/public/openings-wordmark-light.svg'),
     outputPath: resolve(args.output ?? '.tmp/editorial'),
   });
-  if (result.outcome === 'retryable' || result.outcome === 'failed_manual_review') {
+  const failedPendingStage = result.state?.pending?.some(item => ['assets', 'feed', 'story']
+    .some(stage => item[stage]?.status === 'failed'));
+  if (['retryable', 'failed_manual_review', 'blocked'].includes(result.outcome) || failedPendingStage) {
     throw new Error(`Editorial ${mode} did not complete: ${result.outcome}`);
   }
 }
