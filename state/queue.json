@@ -89173,7 +89173,11 @@
         "updatedAt": "2026-12-08T18:43:20.986Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "acceptedProviderId": "6b184ff25c20a29e3c59695b",
+          "acceptedProvider": "buffer",
+          "acceptedStatus": "sent"
+        }
       },
       "threads": {
         "status": "pending",
@@ -89234,9 +89238,9 @@
             "consumers": [
               {
                 "channel": "twitter",
-                "state": "pending",
-                "remoteId": null,
-                "updatedAt": null
+                "state": "accepted",
+                "remoteId": "6b184ff25c20a29e3c59695b",
+                "updatedAt": "2026-12-08T18:43:20.986Z"
               },
               {
                 "channel": "linkedin",
@@ -89291,7 +89295,7 @@
             ]
           }
         ],
-        "manifestDigest": "e5339b6c430691dc436cfd88c7ceef1088f0cd5e3254c7c6206390f5962f8297"
+        "manifestDigest": "31011c69fb1ac0b82acdb06ff878e82381cb972cbdc43f0c1d83049e9c91fc89"
       }
     },
     {
