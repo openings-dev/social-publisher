@@ -40,3 +40,14 @@ test('manual audit is admitted by runtime metadata and cannot enter scheduled pr
   assert.match(workflow, /Decide whether scheduled work exists\n        if: env.RUN_MODE != 'audit'/u);
   assert.match(workflow, /Audit Meta credentials and read access without publishing\n        if: env.RUN_MODE == 'audit'/u);
 });
+
+test('partial publication and outstanding review fail Actions only after durable checkpoints', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/publish-social.yml', import.meta.url), 'utf8');
+  const gate = workflow.slice(workflow.indexOf('      - name: Fail after preserving a blocked media publication'));
+  for (const outcome of ['bridge_retryable', 'partial', 'review_required']) {
+    assert.ok(gate.includes(`steps.publication.outputs.outcome == '${outcome}'`));
+  }
+  assert.ok(gate.includes("steps.preflight.outputs.reason == 'review_required'"));
+  assert.ok(workflow.indexOf('Commit and push publication or reset state') < workflow.indexOf('Fail after preserving a blocked media publication'));
+  assert.match(gate, /exit 1/u);
+});
