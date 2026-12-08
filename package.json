@@ -10,6 +10,7 @@
   },
   "scripts": {
     "platform": "node src/cli/publish-platform.mjs",
+    "cleanup:r2": "node src/cli/cleanup-r2.mjs",
     "push": "node src/cli/push.mjs",
     "push:announce-version": "node src/cli/send-version-announcement.mjs",
     "push:audit": "node src/cli/audit-onesignal.mjs",

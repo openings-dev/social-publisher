@@ -128,7 +128,7 @@ test('scopes the platform client secret only to platform web transport steps', (
   assert.doesNotMatch(step(socialWorkflow, 'Render a review artifact without external writes'), /PUBLISHING_CLIENT_SECRET/u);
 });
 
-test('scopes direct R2 credentials to publication while intake transfers ownership only', () => {
+test('scopes direct R2 credentials to publication and bounded cleanup while intake transfers ownership only', () => {
   const socialEnv = jobEnvironment(socialWorkflow);
   for (const name of ['OPENINGS_R2_ENABLED', 'OPENINGS_R2_ACCOUNT_ID', 'OPENINGS_R2_BUCKET',
     'OPENINGS_R2_BUCKET_PURPOSE', 'OPENINGS_R2_PUBLIC_ORIGIN']) {
@@ -136,10 +136,12 @@ test('scopes direct R2 credentials to publication while intake transfers ownersh
   }
   assert.doesNotMatch(socialWorkflow, /OPENINGS_R2_CAPACITY_JSON/u);
   const publisher = step(socialWorkflow, 'Publish at most one queued job');
+  const cleanup = step(socialWorkflow, 'Clean up consumed Instagram media before admitting new uploads');
   const intake = step(socialWorkflow, 'Process and checkpoint bounded snapshot intake');
   for (const name of ['OPENINGS_R2_ACCESS_KEY_ID', 'OPENINGS_R2_SECRET_ACCESS_KEY']) {
-    assert.equal([...socialWorkflow.matchAll(new RegExp(`${name}:`, 'gu'))].length, 1);
+    assert.equal([...socialWorkflow.matchAll(new RegExp(`${name}:`, 'gu'))].length, 2);
     assert.match(publisher, new RegExp(`${name}: \\$\\{\\{ secrets\\.${name} \\}\\}`, 'u'));
+    assert.match(cleanup, new RegExp(`${name}: \\$\\{\\{ secrets\\.${name} \\}\\}`, 'u'));
     assert.doesNotMatch(socialEnv, new RegExp(name, 'u'));
     assert.doesNotMatch(intake, new RegExp(name, 'u'));
   }
