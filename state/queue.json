@@ -79926,13 +79926,10 @@
         }
       },
       "threads": {
-        "status": "retryable",
+        "status": "skipped_closed",
         "attempts": 1,
-        "updatedAt": "2026-11-14T20:47:14.156Z",
-        "lastError": {
-          "code": "threads_reconciliation",
-          "at": "2026-11-14T20:47:14.156Z"
-        },
+        "updatedAt": "2026-12-08T05:07:49.948Z",
+        "lastError": null,
         "lastReset": null,
         "result": null
       },
@@ -79967,9 +79964,9 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
@@ -88186,9 +88183,9 @@
         }
       },
       "bluesky": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
@@ -88202,41 +88199,41 @@
         "result": null
       },
       "twitter": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
       },
       "threads": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
       },
       "instagram": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
       },
       "linkedin": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
       },
       "instagramStory": {
-        "status": "pending",
+        "status": "skipped_closed",
         "attempts": 0,
-        "updatedAt": null,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
         "result": null
@@ -88799,12 +88796,14 @@
       "createdAt": "2026-12-02T14:44:41Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-08T05:07:49.948Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Senior DevOps & Platform Engineer] Inventeer - Remoto, Brasil"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -88861,7 +88860,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "editorial",
+      "visualSequence": 331
     },
     {
       "jobId": "gh_e5defff224f68d3efc4ccbde",
