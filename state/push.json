@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "971a013166aa94b4b1dc34d918e7d548e9a12b54",
-    "generatedAt": "2026-12-07T17:59:07.000Z",
-    "dataHash": "6f9374b631dab6441d0cc7595e4f0e7d89d0a5062fb2c59c8bbc037b7f92c63e"
+    "commit": "52e39d0bf8a15894af2e7f5deafd9b56edfeb910",
+    "generatedAt": "2026-12-08T17:53:41.114Z",
+    "dataHash": "a73504e22edcead88c043b9f6055d72d72e98b7446dc83fa9483748eff6f954d"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25772,6 +25772,46 @@
         "notificationId": "211226e1-65c5-4031-a7ef-e488c9dcc06e",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_ac93856e028af56340ad6b7b",
+      "sourceId": "backend-br/vagas#12506",
+      "dataCommit": "52e39d0bf8a15894af2e7f5deafd9b56edfeb910",
+      "dataHash": "a73504e22edcead88c043b9f6055d72d72e98b7446dc83fa9483748eff6f954d",
+      "contentHash": "8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54",
+      "sourceCreatedAt": "2026-12-08T14:43:41Z",
+      "createdAt": "2026-12-08T17:53:41.114Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "48b9b215-bd7d-4f94-b59e-4b88a81aa672",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+          "pt-BR": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+          "es": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+          "it": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+          "fr": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+          "de": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_ac93856e028af56340ad6b7b"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
