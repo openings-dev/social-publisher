@@ -89195,10 +89195,13 @@
         "result": null
       },
       "instagram": {
-        "status": "publishing",
+        "status": "failed",
         "attempts": 1,
         "updatedAt": "2026-12-08T18:43:20.986Z",
-        "lastError": null,
+        "lastError": {
+          "code": "instagram_image_ambiguous",
+          "at": "2026-12-08T18:43:20.986Z"
+        },
         "lastReset": null,
         "result": {
           "publicationKind": "image",
@@ -89276,9 +89279,9 @@
             "consumers": [
               {
                 "channel": "instagram",
-                "state": "pending",
+                "state": "ambiguous",
                 "remoteId": null,
-                "updatedAt": null
+                "updatedAt": "2026-12-08T18:43:20.986Z"
               }
             ]
           },
@@ -89305,7 +89308,7 @@
             ]
           }
         ],
-        "manifestDigest": "0dcb08e5968e94571c6a30516dcf1f79b037a24e39922c9735eb32ca5a307645"
+        "manifestDigest": "7d03b2d6d1d320e05d0002b5e20275d2db47ffb6b5263903d4dfd93755d0f7c1"
       }
     },
     {
