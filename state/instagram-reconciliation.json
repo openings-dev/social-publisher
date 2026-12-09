@@ -1,0 +1,1940 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-09T15:05:21.124Z",
+  "sourceDataHash": "b47101b8d64a9ef24f25e0b9a665c5033170ab6e16c991ac395674f7f86b336e",
+  "historyDigest": "800f23d0961effd74cbf68d8faebb2b4bc16ef89f8996379f26f3d341f9ef896",
+  "historyPages": 5,
+  "mediaCount": 209,
+  "counts": {
+    "total": 160,
+    "restored": 0,
+    "requeued": 9,
+    "closed": 151,
+    "unresolved": 0
+  },
+  "decisions": [
+    {
+      "jobId": "gh_0138775bd7dca9cd205df2ba",
+      "sourceId": "zapplyjobs/Internships-2026#122",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_c794c6d6a01da3f79c490560",
+      "sourceId": "speedyapply/2027-AI-College-Jobs#14",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f28f751aba191a8d493eb5be",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9702",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_5d55b099376a84af0d2f7222",
+      "sourceId": "ambicuity/New-Grad-Jobs#380",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6ee5c31976b58995be8b656a",
+      "sourceId": "backend-br/vagas#12439",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_5402fbb42413034211d27217",
+      "sourceId": "rebase-network/who-is-hiring#1313",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_744abbbd1a93e4f8c3761e83",
+      "sourceId": "rebase-network/who-is-hiring#1312",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_26b612b8a876401de18363ae",
+      "sourceId": "awesome-jobs/jobs#5082",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f12187a6f9db3fd08703be81",
+      "sourceId": "backend-br/vagas#12440",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4d807f1015114f3e8c3686cf",
+      "sourceId": "awesome-jobs/jobs#5083",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f785315171392d456e6aa75b",
+      "sourceId": "ambicuity/New-Grad-Jobs#381",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_22adb1265e1e9cfbf651ca15",
+      "sourceId": "awesome-jobs/jobs#5085",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ddf507c5962323f283ba816e",
+      "sourceId": "rebase-network/who-is-hiring#1314",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_087d885731246159d14ac233",
+      "sourceId": "awesome-jobs/jobs#5084",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1cc381ec57be0517e8d9243b",
+      "sourceId": "backend-br/vagas#12441",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_849717642034c6ac92924f14",
+      "sourceId": "rebase-network/who-is-hiring#1315",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ba5bd2250dfdfeaed6de206e",
+      "sourceId": "remoteintech/remote-jobs#2268",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_734b65d4c7197d44b825b886",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2981",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_584abed0049e3bbac72854c5",
+      "sourceId": "backend-br/vagas#12442",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7adffa257c85b69872e047c3",
+      "sourceId": "ambicuity/New-Grad-Jobs#384",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_d89e1cc41b9d704400c8843b",
+      "sourceId": "ambicuity/New-Grad-Jobs#383",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_64aa16d7a09022b86ee0040c",
+      "sourceId": "remoteintech/remote-jobs#2271",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a4a7d7b8ea3a77260256bf62",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9704",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_415a5be86a5a7600cee60f6b",
+      "sourceId": "ambicuity/New-Grad-Jobs#387",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7c17d41a11070d7781299515",
+      "sourceId": "backend-br/vagas#12445",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_14809edc1bee697bfd43f43f",
+      "sourceId": "soujava/vagas-java#1962",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7d2ddd4299e54af674ed129e",
+      "sourceId": "soujava/vagas-java#1961",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0065133926adf9a786c1f458",
+      "sourceId": "awesome-jobs/vietnam#5086",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_37868d2da89017c43383f5f3",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2983",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f854256c35a417d8933cfcfe",
+      "sourceId": "backend-br/vagas#12468",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_359763f2428002617dd25011",
+      "sourceId": "programadores-br/geral#3124",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e0e7c31465468a5b2331082b",
+      "sourceId": "programadores-br/geral#3123",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_559beb0dbd220ca8b9dd95e0",
+      "sourceId": "backend-br/vagas#12467",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_376143f18c1c757c4fe196f9",
+      "sourceId": "backend-br/vagas#12466",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4001ce1c357ee7446bc58419",
+      "sourceId": "backend-br/vagas#12465",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_d9f69df508a70f1bd67af284",
+      "sourceId": "backend-br/vagas#12464",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_34417202d0a35257d6811c40",
+      "sourceId": "androiddevbr/vagas#2249",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_029af2b880506194635d23b8",
+      "sourceId": "qa-brasil/vagas#1285",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_81e63edc3ac406661d00088f",
+      "sourceId": "programadores-br/geral#3116",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ea7def3477890f265af9646f",
+      "sourceId": "backend-br/vagas#12462",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_dd3839af7bc25daf172c8c87",
+      "sourceId": "programadores-br/geral#3114",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_db1fad49e16a46bf47a89e3d",
+      "sourceId": "backend-br/vagas#12461",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_500c764f030a9b5690785ecc",
+      "sourceId": "backend-br/vagas#12460",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a7b043212f3ac3f03f2b2440",
+      "sourceId": "backend-br/vagas#12459",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_c7d25cfe83e14b757aa7cc06",
+      "sourceId": "backend-br/vagas#12458",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ff38ee957029058ae9544a7c",
+      "sourceId": "backend-br/vagas#12457",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_3f4dd25df83e57f5eacf604a",
+      "sourceId": "backend-br/vagas#12456",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6328d3e6c1b2d143814658ba",
+      "sourceId": "backend-br/vagas#12455",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ba6a0a263cfc528310b60343",
+      "sourceId": "backend-br/vagas#12454",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0bd7e2d96ac3105066d51818",
+      "sourceId": "backend-br/vagas#12453",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_bbe751f6f0df5a01c69e19f1",
+      "sourceId": "programadores-br/geral#3104",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0f906a6d5d4321cccc2e3353",
+      "sourceId": "programadores-br/geral#3103",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_cdf437a2d394f98429960918",
+      "sourceId": "programadores-br/geral#3102",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6d7d12d74cea2fbb69d40cfd",
+      "sourceId": "programadores-br/geral#3101",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1b9b279adeb52f1eba70f4b7",
+      "sourceId": "programadores-br/geral#3099",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f806a9484b4d439100a45dab",
+      "sourceId": "frontendbr/vagas#8568",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_655fc164c7da8f68845e9203",
+      "sourceId": "frontendbr/vagas#8567",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_50c831231bc251ac5d3c74d1",
+      "sourceId": "CangaceirosDevels/vagas_de_emprego#2804",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_84a6ddeb8d3c3bc45031ccc6",
+      "sourceId": "devfsa/vagas#2835",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_776da6cd16a3878a7aa6c3ac",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2984",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_8d2476b1965d80a6141c7e7a",
+      "sourceId": "rebase-network/who-is-hiring#1318",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_c2ca6e47f2a8e232fc4150d6",
+      "sourceId": "backend-br/vagas#12470",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f0549aba345734555903a748",
+      "sourceId": "backend-br/vagas#12469",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a03853fce961d78f26781f71",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9705",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_2f90b160baee5d09b0165e89",
+      "sourceId": "rebase-network/who-is-hiring#1320",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_14ddee933b9b152d7875ef0c",
+      "sourceId": "rebase-network/who-is-hiring#1319",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0da1549c7daf4a0c09a7d121",
+      "sourceId": "jobright-ai/2026-Software-Engineer-New-Grad#9",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4a700fa8926cbb8edfbdeb95",
+      "sourceId": "ambicuity/New-Grad-Jobs#449",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_94493c77be84aabfeeabe717",
+      "sourceId": "ambicuity/New-Grad-Jobs#448",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6fdef060e2fd69df9ca20dcf",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9706",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_5faeba8dea55606bed60cc61",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9707",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_5e56b10fac2ab210dc81cce4",
+      "sourceId": "react-brasil/vagas#3035",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_2e2c16e29e545779849c1984",
+      "sourceId": "react-brasil/vagas#3034",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f36796f3fa0b53477806a278",
+      "sourceId": "frontendbr/vagas#8570",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_3bdab4974e8bfb59c157ee13",
+      "sourceId": "frontendbr/vagas#8569",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_329c074a852e2b7e5af02130",
+      "sourceId": "awesome-jobs/vietnam#5088",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_c53b59ec71315966cafb3139",
+      "sourceId": "awesome-jobs/jobs#5087",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_d7785e300280ee120b9222a2",
+      "sourceId": "rebase-network/who-is-hiring#1322",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e9085b7960ea0189ecd1e9de",
+      "sourceId": "rebase-network/who-is-hiring#1324",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_18974c770150b3068ab7a9f6",
+      "sourceId": "rebase-network/who-is-hiring#1323",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6b2e192ed41e1fb352903697",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9709",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_acbf4cc06bdd966cbf7cdeaa",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9717",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_998bfcc688411320a9d8e00c",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9716",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_714048e505d4e5d6a9c46667",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9715",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_2d5547977242c67a29f3654e",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9714",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7a3402808757160d2089dea0",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9713",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6640bba321c74f8b49f9f5a8",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9712",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_42589ddf28f8c9ac5924f9d6",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9711",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e9a9c8be369f6411bafa4de4",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9710",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_baa1cacfe8ac107e10908e71",
+      "sourceId": "rebase-network/who-is-hiring#1325",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a532a250cf3ce443abd223c9",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9719",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_6ce7664107fbc93c43db7e29",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9718",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_8f25be7dd252badc093e7167",
+      "sourceId": "awesome-jobs/vietnam#5091",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a07d697588492bd5752cba67",
+      "sourceId": "awesome-jobs/vietnam#5090",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_68fade7cdbb97785d910fefb",
+      "sourceId": "awesome-jobs/jobs#5089",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0b7763c8edb9fe9b843a85a8",
+      "sourceId": "react-brasil/vagas#3036",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_635a2d6c08c44acc444fd7c8",
+      "sourceId": "soujava/vagas-java#1966",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_3c767e88457a3d29d3db1504",
+      "sourceId": "awesome-jobs/vietnam#5092",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e89ac86ac916c54d8013da27",
+      "sourceId": "phpdevbr/vagas#1332",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_024b04048e3f69628f6e111a",
+      "sourceId": "rebase-network/who-is-hiring#1326",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_32c4e9a9b5d6fa8d6dab1eb8",
+      "sourceId": "awesome-jobs/jobs#5093",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4171b79b3ffe9641de97f6e5",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2985",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_fd2ef9052402e6b346c451bd",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2986",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_bd1a02dc4fb9f4d7e001599a",
+      "sourceId": "awesome-jobs/vietnam#5095",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_16411c913e420988025158f9",
+      "sourceId": "awesome-jobs/jobs#5094",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_d9dfe5cac9c424f1f17f3d37",
+      "sourceId": "soujava/vagas-java#1967",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7ce789b1d213071032aedb90",
+      "sourceId": "awesome-jobs/jobs#5096",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_87b101214c37821666f13aae",
+      "sourceId": "soujava/vagas-java#1969",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_eef09d4903316c9e4aa1d5a3",
+      "sourceId": "soujava/vagas-java#1971",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f824ca3f431156ee77e7700a",
+      "sourceId": "pydevbr/vagas#51",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_0ef20ee44b7012dcb449508a",
+      "sourceId": "awesome-jobs/jobs#5097",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1003e992113d5a32a9efae2b",
+      "sourceId": "rebase-network/who-is-hiring#1330",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a4413b38ce8666beb7e0dc7d",
+      "sourceId": "frontendbr/vagas#8572",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e2663887b815fdaa55ecd543",
+      "sourceId": "soujava/vagas-java#1972",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4ddc5ce7cb4c159fc9054916",
+      "sourceId": "react-brasil/vagas#3037",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_f65827432354c0662b6b0ae4",
+      "sourceId": "pydevbr/vagas#52",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_01d165a4b737ad3ecc75a04b",
+      "sourceId": "soujava/vagas-java#1973",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_9d50e797be669eee892f4cf9",
+      "sourceId": "react-brasil/vagas#3038",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e5c3fe2de4aec791023d34ec",
+      "sourceId": "remoteintech/remote-jobs#2295",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_fd9c1ce498613dfab8d56a8d",
+      "sourceId": "react-brasil/vagas#3039",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1927268a7260ded05056f4ac",
+      "sourceId": "awesome-jobs/jobs#5098",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_d60aaac9a7d278d410f7fe50",
+      "sourceId": "soujava/vagas-java#1974",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_cd69a25dd6943963ac6757d5",
+      "sourceId": "rebase-network/who-is-hiring#1332",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ac708d15d7fc65fbd03a15e6",
+      "sourceId": "rebase-network/who-is-hiring#1331",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ce7340018fdb4eeadb09d635",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9748",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_43ab8e7d173b47660bdd0e08",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9747",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_b4defc06b3ad6afa0ea7698d",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9746",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_73a4d2717e73d4a8a060b3e8",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9745",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e8c58584e2e3c52826eadc7c",
+      "sourceId": "junminhong/jobs#5",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7be2f05d46f630ed65453833",
+      "sourceId": "rebase-network/who-is-hiring#1333",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_01304d40c1defd808fb8b3be",
+      "sourceId": "rebase-network/who-is-hiring#1335",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1ef9ab1a40d70f694d6cf680",
+      "sourceId": "rebase-network/who-is-hiring#1334",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_955226cbfa98dd29e44c402f",
+      "sourceId": "SimplifyJobs/New-Grad-Positions#2988",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_4c8cb2b9592db50dba6ad8df",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9751",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_30f0dda015de26670412f182",
+      "sourceId": "programadores-br/geral#3128",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ca9d5db8baaa5615880ab26c",
+      "sourceId": "SimplifyJobs/Summer2026-Internships#9749",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_11c5ccdeb258bb1cac649506",
+      "sourceId": "soujava/vagas-java#1975",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_e31e0f0f47c698e1c0d5a6d9",
+      "sourceId": "TechnologyMasters/jobs#725",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_484b4bfff912b720db1a2be5",
+      "sourceId": "TechnologyMasters/jobs#724",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_3aa462f04fe7bf10a982181a",
+      "sourceId": "TechnologyMasters/jobs#728",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_1dbe4360df75638f5a0799c7",
+      "sourceId": "TechnologyMasters/jobs#727",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_9c25b798ad552710cb428e33",
+      "sourceId": "TechnologyMasters/jobs#726",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_62be6f95b8ba7963f6ff4af4",
+      "sourceId": "rebase-network/who-is-hiring#1339",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_dbf56fbe02e9e313f09e8784",
+      "sourceId": "rebase-network/who-is-hiring#1338",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_59d3844ae80e74b233ec521b",
+      "sourceId": "rebase-network/who-is-hiring#1337",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_26e0391744b678d0f0b1569f",
+      "sourceId": "awesome-jobs/china#8",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_2ab32c94b1bcf6d5363fdebe",
+      "sourceId": "awesome-jobs/jobs#5099",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_101791c382f876803f9af999",
+      "sourceId": "phpdevbr/vagas#1333",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_dc32051696483d7146617fb0",
+      "sourceId": "rebase-network/who-is-hiring#1342",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_8dcf7662e9af892020402829",
+      "sourceId": "rebase-network/who-is-hiring#1341",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_881dad8e9da418d806d0ef76",
+      "sourceId": "rebase-network/who-is-hiring#1340",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_53768095978702f736a39e69",
+      "sourceId": "TechnologyMasters/jobs#731",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_57374e1d0c8336945e6b5b6b",
+      "sourceId": "TechnologyMasters/jobs#730",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_46efebb5b1651ba26fbd02f7",
+      "sourceId": "TechnologyMasters/jobs#729",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_7e00452720eb21e53866702d",
+      "sourceId": "cncf/gitjobs#393",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_ad6fa1af10e270554797a029",
+      "sourceId": "TechnologyMasters/jobs#733",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_db971604de6e581af15971a7",
+      "sourceId": "TechnologyMasters/jobs#732",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_a05345053129d5fdacb17cd4",
+      "sourceId": "rebase-network/who-is-hiring#1344",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_970db7bfc7cb32ee1cceed12",
+      "sourceId": "awesome-jobs/vietnam#5100",
+      "action": "closed",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    },
+    {
+      "jobId": "gh_3ac430845d9b585ed75a9078",
+      "sourceId": "DevOps-Brasil/Vagas#509",
+      "action": "requeued",
+      "reason": null,
+      "previous": {
+        "status": "failed",
+        "attempts": 1,
+        "error": "instagram_image_ambiguous"
+      },
+      "receipts": []
+    }
+  ],
+  "planDigest": "1154821f85a62d388c99b8967454721d2a4c1acb8f445e027c07c237400d4e79",
+  "sourceCommit": "6d2d65b33c9cf4a8700d01ef3c40a2e87c4dfbff",
+  "outcome": "applied"
+}
