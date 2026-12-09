@@ -82841,7 +82841,7 @@
       "createdAt": "2026-11-09T19:22:03Z",
       "publicationCreatedAt": "2026-11-10T04:20:31.265Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T16:52:58.372Z",
         "lastError": null,
@@ -82850,6 +82850,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_7a1d13997c98f75438525af5",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_7a1d13997c98f75438525af5/f8531061460242bb2000aecd4fa1d6e6cd07c9d5e79b2523b1e778b6abbf9752/c37b3aae6ee5ae262f4ca4a490986a4014f54d56337fffdcca89236719d71bba/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_7a1d13997c98f75438525af5/f8531061460242bb2000aecd4fa1d6e6cd07c9d5e79b2523b1e778b6abbf9752/c37b3aae6ee5ae262f4ca4a490986a4014f54d56337fffdcca89236719d71bba/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_7a1d13997c98f75438525af5/f8531061460242bb2000aecd4fa1d6e6cd07c9d5e79b2523b1e778b6abbf9752/c37b3aae6ee5ae262f4ca4a490986a4014f54d56337fffdcca89236719d71bba/social-video.mp4",
+          "pngHash": "f27225631a271d9475b4595a9c0802376d880e3eebc84a30c761824fa072e063",
+          "instagramJpegHash": "a54ea186c60e86621a8101469b4093bf4b70910f5c1e3c9fd9cb753c09185fdf",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "Tech Lead RM Educacional | Remoto"
         }
       },
