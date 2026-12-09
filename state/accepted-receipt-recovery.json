@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "outcome": "reviewed_receipt_restoration",
+  "preparedAt": "2026-12-09T16:56:52.243Z",
+  "jobId": "gh_e33d7c5a23287aa27c360315",
+  "sourceId": "ambicuity/New-Grad-Jobs#382",
+  "beforeQueueBlob": "e64cb063650ac99285d963523a64f52424dcd92c",
+  "afterQueueBlob": "e7995c83caf789ee166353ad5ba8cd5ec729ef5f",
+  "evidence": {
+    "acceptedProvider": "buffer",
+    "acceptedProviderId": "6ac965bbc4de2d2b12099ba2",
+    "acceptedStatus": "sent",
+    "acceptedAt": "2026-10-09T22:07:18.130Z",
+    "corroboratingR2Consumer": "accepted_same_provider_id"
+  },
+  "changes": [
+    "twitter publishing to published without a new attempt",
+    "matching R2 Twitter consumer accepted to completed"
+  ],
+  "publicUrl": null,
+  "providerWrites": 0,
+  "otherQueueFieldsUnchanged": true,
+  "publicationLedgerUnchanged": true,
+  "reviewRequiredBefore": 1,
+  "reviewRequiredAfter": 0
+}
