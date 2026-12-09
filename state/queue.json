@@ -89708,7 +89708,91 @@
         "result": null
       },
       "visualDirection": "night",
-      "visualSequence": 332
+      "visualSequence": 332,
+      "r2Media": {
+        "schemaVersion": 1,
+        "jobId": "gh_ac93856e028af56340ad6b7b",
+        "sourceId": "backend-br/vagas#12506",
+        "contentHash": "8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54",
+        "requestDigest": "59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc",
+        "createdAt": "2026-12-09T12:49:22.762Z",
+        "publicOrigin": "https://media.openings.dev",
+        "files": [
+          {
+            "role": "opengraph",
+            "logicalArtifactId": "opengraph",
+            "sha256": "354b76ad8472e8586960c8fadc4534cfcd4b12faac017cf0b3402d484cf5c360",
+            "byteSize": 14678,
+            "mediaType": "image/png",
+            "width": 1200,
+            "height": 630,
+            "renderVersion": "2",
+            "fileName": "opengraph-image.png",
+            "objectKey": "openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/opengraph-image.png",
+            "url": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/opengraph-image.png",
+            "uploadState": "pending",
+            "consumers": [
+              {
+                "channel": "twitter",
+                "state": "pending",
+                "remoteId": null,
+                "updatedAt": null
+              },
+              {
+                "channel": "linkedin",
+                "state": "pending",
+                "remoteId": null,
+                "updatedAt": null
+              }
+            ]
+          },
+          {
+            "role": "instagram-feed",
+            "logicalArtifactId": "instagram-feed",
+            "sha256": "883bb2ecdf67160942e7ce00c166d25c3bf8f05de68db66a64b3ea4f7cf3d758",
+            "byteSize": 68174,
+            "mediaType": "image/jpeg",
+            "width": 1080,
+            "height": 1350,
+            "renderVersion": "7",
+            "fileName": "instagram-image.jpg",
+            "objectKey": "openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/instagram-image.jpg",
+            "url": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/instagram-image.jpg",
+            "uploadState": "pending",
+            "consumers": [
+              {
+                "channel": "instagram",
+                "state": "pending",
+                "remoteId": null,
+                "updatedAt": null
+              }
+            ]
+          },
+          {
+            "role": "social-video",
+            "logicalArtifactId": "social-video",
+            "sha256": "b1c719692ab6223983d8eccc61fc5ccd176e73ac789fb82db8f02e581249664f",
+            "byteSize": 248382,
+            "mediaType": "video/mp4",
+            "width": 1080,
+            "height": 1920,
+            "renderVersion": "8",
+            "fileName": "social-video.mp4",
+            "objectKey": "openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/social-video.mp4",
+            "url": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/social-video.mp4",
+            "uploadState": "pending",
+            "consumers": [
+              {
+                "channel": "instagramStory",
+                "state": "pending",
+                "remoteId": null,
+                "updatedAt": null
+              }
+            ]
+          }
+        ],
+        "manifestDigest": "e6f06a017fe3c56e1fd0604372495bc751dfe8918194deb09210c56d04d2c99b"
+      }
     }
   ]
 }
