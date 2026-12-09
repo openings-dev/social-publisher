@@ -89731,7 +89731,11 @@
         "updatedAt": "2026-12-09T12:53:52.659Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "acceptedProviderId": "6b194f63a6240bea0151e297",
+          "acceptedProvider": "buffer",
+          "acceptedStatus": "sending"
+        }
       },
       "instagramStory": {
         "status": "pending",
@@ -89774,9 +89778,9 @@
               },
               {
                 "channel": "linkedin",
-                "state": "pending",
-                "remoteId": null,
-                "updatedAt": null
+                "state": "accepted",
+                "remoteId": "6b194f63a6240bea0151e297",
+                "updatedAt": "2026-12-09T12:53:52.659Z"
               }
             ]
           },
@@ -89825,7 +89829,7 @@
             ]
           }
         ],
-        "manifestDigest": "efabf6ed499846a33a2a2134d231fb183a4dfb395df899be86663a3ca64dc808"
+        "manifestDigest": "f6ec7864c926d4d8fd882e01c81a513da5945c4b3ae1b5e38bbd6535a36b8bba"
       }
     }
   ]
