@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "beforeQueueBlob": "7cb1b24face886d3508712aa7d08ef8de589fd7b",
+  "sourceDataHash": "b47101b8d64a9ef24f25e0b9a665c5033170ab6e16c991ac395674f7f86b336e",
+  "sources": [
+    {
+      "jobId": "gh_9290a07f89c16178fce65e05",
+      "sourceId": "nodejsdevbr/vagas#79",
+      "state": "open",
+      "title": "[Remoto ou Híbrido - SP] Fullstack Developer Node.JS Pleno/Sênior @ Cogfy"
+    },
+    {
+      "jobId": "gh_7a1d13997c98f75438525af5",
+      "sourceId": "backend-pt/vagas#165",
+      "state": "open",
+      "title": "Tech Lead RM Educacional | Remoto"
+    },
+    {
+      "jobId": "gh_adc1c777e4f9cf6aec97e6b6",
+      "sourceId": "dotnetdevbr/vagas#1083",
+      "state": "open",
+      "title": "[São Paulo] Desenvolvedor(a) Full Stack Sênior React & .NET [Beyond Soluções]"
+    },
+    {
+      "jobId": "gh_2f70a6283bee228fdc072988",
+      "sourceId": "DevOps-Brasil/Vagas#506",
+      "state": "open",
+      "title": "[Tech Lead] MilkBox - Remoto (Brasil)"
+    },
+    {
+      "jobId": "gh_03e726cf5392a612dc1d5a58",
+      "sourceId": "frontendbr/vagas#8573",
+      "state": "open",
+      "title": "[Remoto] Tech Lead na MilkBox"
+    },
+    {
+      "jobId": "gh_515d7b3354e1b4d68735ca73",
+      "sourceId": "DevOps-Brasil/Vagas#505",
+      "state": "open",
+      "title": "DevOps Engineer (Sênior) / Proativa RH - São Paulo"
+    },
+    {
+      "jobId": "gh_08a04b0801e201329254c81b",
+      "sourceId": "DevOps-Brasil/Vagas#507",
+      "state": "open",
+      "title": "DevOps Pleno -  Fundação SDTP - Remoto CLT"
+    },
+    {
+      "jobId": "gh_f0692ed939e78a5d8f9d6d7c",
+      "sourceId": "frontendbr/vagas#8574",
+      "state": "open",
+      "title": "[Remoto] Product Engineer na JotPsych"
+    },
+    {
+      "jobId": "gh_8a67a04e0972c22f709426d4",
+      "sourceId": "DevOps-Brasil/Vagas#508",
+      "state": "open",
+      "title": "[Especialista em Observabilidade] </domy - Remoto"
+    },
+    {
+      "jobId": "gh_f8329fabf2a482d68a070566",
+      "sourceId": "frontendbr/vagas#8577",
+      "state": "open",
+      "title": "[Remoto] Angular Front-End Developer Pleno na DataBite"
+    }
+  ],
+  "resets": [
+    {
+      "jobId": "gh_9290a07f89c16178fce65e05",
+      "sourceId": "nodejsdevbr/vagas#79",
+      "stage": "bridge",
+      "expectedError": "validation"
+    },
+    {
+      "jobId": "gh_7a1d13997c98f75438525af5",
+      "sourceId": "backend-pt/vagas#165",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_adc1c777e4f9cf6aec97e6b6",
+      "sourceId": "dotnetdevbr/vagas#1083",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_2f70a6283bee228fdc072988",
+      "sourceId": "DevOps-Brasil/Vagas#506",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_03e726cf5392a612dc1d5a58",
+      "sourceId": "frontendbr/vagas#8573",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_515d7b3354e1b4d68735ca73",
+      "sourceId": "DevOps-Brasil/Vagas#505",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_08a04b0801e201329254c81b",
+      "sourceId": "DevOps-Brasil/Vagas#507",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_f0692ed939e78a5d8f9d6d7c",
+      "sourceId": "frontendbr/vagas#8574",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_8a67a04e0972c22f709426d4",
+      "sourceId": "DevOps-Brasil/Vagas#508",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    },
+    {
+      "jobId": "gh_f8329fabf2a482d68a070566",
+      "sourceId": "frontendbr/vagas#8577",
+      "stage": "bridge",
+      "expectedError": "deployment"
+    }
+  ],
+  "outcome": "prepared_not_applied",
+  "resetAt": "2026-12-09T15:32:40.709Z",
+  "count": 10,
+  "safety": "Threads stages excluded pending complete authenticated history audit. No remote mutation performed."
+}
