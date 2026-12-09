@@ -88731,13 +88731,10 @@
         }
       },
       "threads": {
-        "status": "retryable",
-        "attempts": 1,
-        "updatedAt": "2026-12-08T18:43:20.986Z",
-        "lastError": {
-          "code": "threads_reconciliation",
-          "at": "2026-12-08T18:43:20.986Z"
-        },
+        "status": "publishing",
+        "attempts": 2,
+        "updatedAt": "2026-12-09T15:17:16.320Z",
+        "lastError": null,
         "lastReset": null,
         "result": null
       },
