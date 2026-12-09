@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "6d2d65b33c9cf4a8700d01ef3c40a2e87c4dfbff",
-    "generatedAt": "2026-12-09T03:06:17.895Z",
-    "dataHash": "b47101b8d64a9ef24f25e0b9a665c5033170ab6e16c991ac395674f7f86b336e"
+    "commit": "a0eef4758e2b5bb498d73adc224405022bb3eeba",
+    "generatedAt": "2026-12-09T19:46:12.532Z",
+    "dataHash": "aaa696e95f8d0e7aa2914ed3a25e52d3ea1a895ac9988d30322dd53e023e3786"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25815,6 +25815,126 @@
         "notificationId": "2716cd72-b206-4a6c-b720-45dae45738d5",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_407f62ff661f38ddb4b67cc1",
+      "sourceId": "backend-br/vagas#12509",
+      "dataCommit": "a0eef4758e2b5bb498d73adc224405022bb3eeba",
+      "dataHash": "aaa696e95f8d0e7aa2914ed3a25e52d3ea1a895ac9988d30322dd53e023e3786",
+      "contentHash": "6db42c2e32cf5cf39ee3c4139ea637c44ad9c30add12f9d140ac08bab47b1994",
+      "sourceCreatedAt": "2026-12-09T18:59:29Z",
+      "createdAt": "2026-12-09T19:46:12.532Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "76684541-126d-464e-8f16-189c0193eb53",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+          "pt-BR": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+          "es": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+          "it": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+          "fr": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+          "de": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_407f62ff661f38ddb4b67cc1"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_6660a7ab1673b5eea11a5590",
+      "sourceId": "backend-br/vagas#12508",
+      "dataCommit": "a0eef4758e2b5bb498d73adc224405022bb3eeba",
+      "dataHash": "aaa696e95f8d0e7aa2914ed3a25e52d3ea1a895ac9988d30322dd53e023e3786",
+      "contentHash": "2c7c67a88959f962a608e8bcf417a8a11eb5e53bb123eebef1badc3d8ea461bb",
+      "sourceCreatedAt": "2026-12-09T18:59:28Z",
+      "createdAt": "2026-12-09T19:46:12.532Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "13e8bf44-25f0-4833-b0ea-8a52f7d8e05c",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+          "pt-BR": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+          "es": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+          "it": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+          "fr": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+          "de": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_6660a7ab1673b5eea11a5590"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_d9525d7c9c427ea7fdd16243",
+      "sourceId": "backend-br/vagas#12507",
+      "dataCommit": "a0eef4758e2b5bb498d73adc224405022bb3eeba",
+      "dataHash": "aaa696e95f8d0e7aa2914ed3a25e52d3ea1a895ac9988d30322dd53e023e3786",
+      "contentHash": "ea82795db03f4690a662b6aecfc7492ab78dba53df75268c0aed17b4d7a518a1",
+      "sourceCreatedAt": "2026-12-09T18:59:26Z",
+      "createdAt": "2026-12-09T19:46:12.532Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "1cce1373-6317-46f3-a128-5f1dc3b824a2",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+          "pt-BR": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+          "es": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+          "it": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+          "fr": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+          "de": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_d9525d7c9c427ea7fdd16243"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
