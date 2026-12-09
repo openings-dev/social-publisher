@@ -72,14 +72,14 @@
         }
       },
       "feed": {
-        "status": "failed",
-        "attempts": 3,
-        "updatedAt": "2026-11-03T20:45:34.094Z",
-        "lastError": {
-          "code": "instagram_carousel_reconciliation",
-          "at": "2026-11-03T20:45:34.094Z"
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": "2026-12-09T12:50:12.602Z",
+        "lastError": null,
+        "lastReset": {
+          "at": "2026-12-09T12:50:12.602Z",
+          "reason": "manual_reset"
         },
-        "lastReset": null,
         "result": null
       },
       "story": {
