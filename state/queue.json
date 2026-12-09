@@ -89642,12 +89642,14 @@
       "createdAt": "2026-12-08T14:43:41Z",
       "publicationCreatedAt": "2026-12-08T18:44:50.679Z",
       "bridge": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-09T12:49:20.152Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "socialTitle": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz"
+        }
       },
       "bluesky": {
         "status": "pending",
@@ -89704,7 +89706,9 @@
         "lastError": null,
         "lastReset": null,
         "result": null
-      }
+      },
+      "visualDirection": "night",
+      "visualSequence": 332
     }
   ]
 }
