@@ -49522,15 +49522,19 @@
         "result": null
       },
       "twitter": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
-        "updatedAt": "2026-10-09T22:07:18.130Z",
+        "updatedAt": "2026-12-09T16:56:52.243Z",
         "lastError": null,
         "lastReset": null,
         "result": {
           "acceptedProviderId": "6ac965bbc4de2d2b12099ba2",
           "acceptedProvider": "buffer",
-          "acceptedStatus": "sent"
+          "acceptedStatus": "sent",
+          "status": "reconciled",
+          "id": "6ac965bbc4de2d2b12099ba2",
+          "provider": "buffer",
+          "url": null
         }
       },
       "threads": {
@@ -49592,9 +49596,9 @@
             "consumers": [
               {
                 "channel": "twitter",
-                "state": "accepted",
+                "state": "completed",
                 "remoteId": "6ac965bbc4de2d2b12099ba2",
-                "updatedAt": "2026-10-09T22:07:18.130Z"
+                "updatedAt": "2026-12-09T16:56:52.243Z"
               },
               {
                 "channel": "linkedin",
@@ -49649,7 +49653,7 @@
             ]
           }
         ],
-        "manifestDigest": "4f253daa79e8e78a322e4a6d26364688c111ef4528a4730a5793cf9c845e4206"
+        "manifestDigest": "361791082a0431e16814d3cc89dc29d139341ef251323777580361ed369c84ec"
       }
     },
     {
