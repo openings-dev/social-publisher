@@ -89642,12 +89642,23 @@
       "createdAt": "2026-12-08T14:43:41Z",
       "publicationCreatedAt": "2026-12-08T18:44:50.679Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T12:49:20.152Z",
         "lastError": null,
         "lastReset": null,
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_ac93856e028af56340ad6b7b",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_ac93856e028af56340ad6b7b/8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54/59cb922780b7fa7773ce5380155177e2e9c490c24558d53596c23154ee8c15fc/social-video.mp4",
+          "pngHash": "354b76ad8472e8586960c8fadc4534cfcd4b12faac017cf0b3402d484cf5c360",
+          "instagramJpegHash": "883bb2ecdf67160942e7ce00c166d25c3bf8f05de68db66a64b3ea4f7cf3d758",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz"
         }
       },
