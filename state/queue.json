@@ -67870,7 +67870,7 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T16:41:32.141Z",
         "lastError": null,
@@ -67878,7 +67878,11 @@
           "at": "2026-12-09T16:38:41.456Z",
           "reason": "manual_reset"
         },
-        "result": null
+        "result": {
+          "status": "published",
+          "id": "18658481563053249",
+          "url": "https://www.threads.com/@openingshq/post/DgvCDlMmsvQ"
+        }
       },
       "instagram": {
         "status": "pending",
