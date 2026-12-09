@@ -15,7 +15,8 @@ const job = PREVIEW_SAMPLES[0].job;
 const canonicalUrl = `https://openings.dev/jobs/${job.id}`;
 const receipt = { id: '10001', caption: `A job\n${canonicalUrl}\n#OpeningsJobs`, permalink: 'https://www.instagram.com/p/verified/' };
 
-function api(passes) {
+function api(passes, { targetIdentity = { id: '123', username: 'openingshq' },
+  ownerIdentity = { ...targetIdentity, user_id: '123' } } = {}) {
   const calls = [];
   let pass = -1, page = 0;
   return { calls, fetchImpl: async (url, options) => {
@@ -23,7 +24,8 @@ function api(passes) {
     calls.push({ url: parsed, options });
     assert.equal(options.method, 'GET');
     assert.equal(options.redirect, 'error');
-    if (parsed.pathname === '/v23.0/123') { pass++; page = 0; return Response.json({ id: '123', username: 'openingshq' }); }
+    if (parsed.pathname === '/v23.0/me') { pass++; page = 0; return Response.json(ownerIdentity); }
+    if (parsed.pathname === '/v23.0/123') { pass++; page = 0; return Response.json(targetIdentity); }
     const response = passes[pass][page++];
     if (response instanceof Error) throw response;
     return response instanceof Response ? response : Response.json(response);
@@ -254,4 +256,22 @@ test('preview output is rejected for every file inside the tracked state directo
     const options = await cliFixture(t);
     await assert.rejects(runReconciliation({ ...options, outputPath: join(options.stateDirectory,name) }));
   }
+});
+
+test('the authenticated professional user_id is checked independently of the app-scoped id', async () => {
+  const fixture = api([[{ data: [] }],[{ data: [] }]], { targetIdentity: { id: '456', username: 'openingshq' } });
+  const result = await implementation.collectInstagramHistory({ env, fetchImpl: fixture.fetchImpl });
+  assert.equal(result.complete,true);
+  assert.equal(fixture.calls.filter(x=>x.url.pathname==='/v23.0/me').length,2);
+});
+
+test('a successful target lookup cannot authorize a different authenticated account', async () => {
+  const fixture = api([[{ data: [] }],[{ data: [] }]], { ownerIdentity: { id: '456', user_id: '456', username: 'another-account' } });
+  await assert.rejects(implementation.collectInstagramHistory({ env, fetchImpl: fixture.fetchImpl }), error => error.code === 'account_mismatch');
+  assert.ok(fixture.calls.every(x=>!x.url.pathname.endsWith('/media')));
+});
+
+test('a missing professional user_id cannot be replaced by an app-scoped id that happens to match', async () => {
+  const fixture = api([[{ data: [] }],[{ data: [] }]], { ownerIdentity: { id: '123', username: 'openingshq' } });
+  await assert.rejects(implementation.collectInstagramHistory({ env, fetchImpl: fixture.fetchImpl }));
 });

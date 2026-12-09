@@ -22,7 +22,8 @@ function configuration(env) {
     || origin.username || origin.password || !/^v\d+\.\d+$/u.test(env.META_GRAPH_VERSION ?? '')
     || !/^\d+$/u.test(env.INSTAGRAM_USER_ID ?? '') || typeof env.INSTAGRAM_ACCESS_TOKEN !== 'string'
     || !env.INSTAGRAM_ACCESS_TOKEN.trim()) throw blocked('configuration');
-  return { base: `${origin.origin}/${env.META_GRAPH_VERSION}/${env.INSTAGRAM_USER_ID}`, userId: env.INSTAGRAM_USER_ID,
+  return { base: `${origin.origin}/${env.META_GRAPH_VERSION}/${env.INSTAGRAM_USER_ID}`,
+    identity: `${origin.origin}/${env.META_GRAPH_VERSION}/me`, userId: env.INSTAGRAM_USER_ID,
     headers: { Authorization: `Bearer ${env.INSTAGRAM_ACCESS_TOKEN}` } };
 }
 
@@ -59,9 +60,14 @@ function continuation(paging) {
 }
 
 async function scan(config, fetchImpl, maxPages) {
-  const identityUrl = new URL(config.base);
-  identityUrl.searchParams.set('fields', 'id,username');
-  if ((await get(identityUrl, config, fetchImpl))?.id !== config.userId) throw blocked('account_mismatch');
+  // Instagram Login separates app-scoped `id` from professional-account `user_id`.
+  // https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started
+  const identityUrl = new URL(config.identity);
+  identityUrl.searchParams.set('fields', 'user_id,username');
+  const payload = await get(identityUrl, config, fetchImpl);
+  const identity = Array.isArray(payload?.data) && payload.data.length === 1 ? payload.data[0] : payload;
+  if (identity?.user_id !== config.userId || typeof identity.username !== 'string'
+    || !/^[A-Za-z0-9._]{1,30}$/u.test(identity.username)) throw blocked('account_mismatch');
   const media = new Map(), cursors = new Set();
   let after = null;
   for (let page = 0; page < maxPages; page++) {
