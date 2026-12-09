@@ -89712,14 +89712,17 @@
         }
       },
       "instagram": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T12:49:20.152Z",
         "lastError": null,
         "lastReset": null,
         "result": {
           "publicationKind": "image",
-          "canonicalUrl": "https://openings.dev/jobs/gh_ac93856e028af56340ad6b7b"
+          "canonicalUrl": "https://openings.dev/jobs/gh_ac93856e028af56340ad6b7b",
+          "status": "published",
+          "id": "17917971519478097",
+          "url": "https://www.instagram.com/p/DgunlL6IEJq/"
         }
       },
       "linkedin": {
@@ -89793,9 +89796,9 @@
             "consumers": [
               {
                 "channel": "instagram",
-                "state": "pending",
-                "remoteId": null,
-                "updatedAt": null
+                "state": "completed",
+                "remoteId": "17917971519478097",
+                "updatedAt": "2026-12-09T12:49:20.152Z"
               }
             ]
           },
@@ -89822,7 +89825,7 @@
             ]
           }
         ],
-        "manifestDigest": "5574b96d25fdc6d98056d133c3709012d511f96286d93aad2966c80cde6994be"
+        "manifestDigest": "efabf6ed499846a33a2a2134d231fb183a4dfb395df899be86663a3ca64dc808"
       }
     }
   ]
