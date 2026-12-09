@@ -89684,7 +89684,7 @@
         "result": null
       },
       "twitter": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T12:49:20.152Z",
         "lastError": null,
@@ -89692,7 +89692,11 @@
         "result": {
           "acceptedProviderId": "6b194e6e41252ed6d1fe31fd",
           "acceptedProvider": "buffer",
-          "acceptedStatus": "sent"
+          "acceptedStatus": "sent",
+          "status": "published",
+          "id": "6b194e6e41252ed6d1fe31fd",
+          "url": "https://twitter.com/OpeningsDev/status/2130646104597229596",
+          "provider": "buffer"
         }
       },
       "threads": {
@@ -89754,7 +89758,7 @@
             "consumers": [
               {
                 "channel": "twitter",
-                "state": "accepted",
+                "state": "completed",
                 "remoteId": "6b194e6e41252ed6d1fe31fd",
                 "updatedAt": "2026-12-09T12:49:20.152Z"
               },
@@ -89811,7 +89815,7 @@
             ]
           }
         ],
-        "manifestDigest": "ea08b6f6f327d0735e289127e5928b777c4bea565358df162a9366932af5c8f0"
+        "manifestDigest": "5574b96d25fdc6d98056d133c3709012d511f96286d93aad2966c80cde6994be"
       }
     }
   ]
