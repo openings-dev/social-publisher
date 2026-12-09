@@ -67870,14 +67870,14 @@
         }
       },
       "threads": {
-        "status": "failed",
-        "attempts": 3,
-        "updatedAt": "2026-12-07T03:34:42.441Z",
-        "lastError": {
-          "code": "threads_reconciliation",
-          "at": "2026-12-07T03:34:42.441Z"
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": "2026-12-09T16:38:41.456Z",
+        "lastError": null,
+        "lastReset": {
+          "at": "2026-12-09T16:38:41.456Z",
+          "reason": "manual_reset"
         },
-        "lastReset": null,
         "result": null
       },
       "instagram": {
