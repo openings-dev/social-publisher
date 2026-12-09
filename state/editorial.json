@@ -72,15 +72,19 @@
         }
       },
       "feed": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": "2026-12-09T12:50:12.602Z",
+        "status": "published",
+        "attempts": 1,
+        "updatedAt": "2026-12-09T12:59:47.131Z",
         "lastError": null,
         "lastReset": {
           "at": "2026-12-09T12:50:12.602Z",
           "reason": "manual_reset"
         },
-        "result": null
+        "result": {
+          "status": "published",
+          "id": "18118852580136253",
+          "url": "https://www.instagram.com/p/DguowbFkUfZ/"
+        }
       },
       "story": {
         "status": "pending",
