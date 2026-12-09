@@ -8585,7 +8585,7 @@
       "createdAt": "2026-08-27T13:15:43Z",
       "publicationCreatedAt": "2026-09-01T22:23:10.345Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-09T16:44:30.539Z",
         "lastError": null,
@@ -8594,6 +8594,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_9290a07f89c16178fce65e05",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_9290a07f89c16178fce65e05/a2f5a0f70b59ef9c7126ac8debb6af5a58f60342eb8d92e65d76293350d94edb/618cd89effeb2cf9175f284ab2b32853c652e4cbf7b8b28c12045a5564f375b8/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_9290a07f89c16178fce65e05/a2f5a0f70b59ef9c7126ac8debb6af5a58f60342eb8d92e65d76293350d94edb/618cd89effeb2cf9175f284ab2b32853c652e4cbf7b8b28c12045a5564f375b8/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_9290a07f89c16178fce65e05/a2f5a0f70b59ef9c7126ac8debb6af5a58f60342eb8d92e65d76293350d94edb/618cd89effeb2cf9175f284ab2b32853c652e4cbf7b8b28c12045a5564f375b8/social-video.mp4",
+          "pngHash": "1ece3e863e55b5213d43b342536ea27fdf661cfbff5fc753427d4f33dbe91f48",
+          "instagramJpegHash": "9f784247835b46d217518f855753a73a943826e0d0794362c31e58cee8c832ff",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "[Remoto ou Híbrido - SP] Fullstack Developer Node.JS Pleno/Sênior @ Cogfy"
         }
       },
