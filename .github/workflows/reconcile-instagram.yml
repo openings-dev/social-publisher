@@ -1,0 +1,106 @@
+name: Reconcile held Instagram jobs
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply a previously reviewed reconciliation plan without publishing
+        type: boolean
+        default: false
+        required: true
+      expected_plan_digest:
+        description: Exact planDigest from the successful preview
+        type: string
+        required: false
+      confirmation:
+        description: Enter RECONCILE_HELD_INSTAGRAM to apply
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-publisher-publication
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Require the main branch before using provider access
+        env:
+          SOURCE_REF: ${{ github.ref_name }}
+        run: test "$SOURCE_REF" = main
+
+      - name: Check out current state and recovery code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check out the current immutable jobs snapshot
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: openings-dev/data-pipeline
+          ref: main
+          path: dependencies/data-pipeline
+          persist-credentials: false
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Verify recovery contracts
+        run: node --test test/meta-reconciliation.test.mjs
+
+      - name: Reconcile against two complete matching account-history scans
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION }}
+          INSTAGRAM_API_ORIGIN: ${{ secrets.INSTAGRAM_API_ORIGIN }}
+          REQUEST_APPLY: ${{ inputs.apply }}
+          REQUEST_CONFIRMATION: ${{ inputs.confirmation }}
+          EXPECTED_PLAN_DIGEST: ${{ inputs.expected_plan_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          arguments=(--data dependencies/data-pipeline --state state --output .tmp/instagram-reconciliation.json)
+          if [[ "$REQUEST_APPLY" = true ]]; then
+            arguments+=(--apply "$REQUEST_CONFIRMATION" --expect "$EXPECTED_PLAN_DIGEST")
+          fi
+          node src/cli/reconcile-instagram.mjs "${arguments[@]}"
+          {
+            echo '### Verified Instagram history reconciliation'
+            echo '```json'
+            cat .tmp/instagram-reconciliation.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the validated state and receipt ledger together
+        if: inputs.apply
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          paths=(state/queue.json state/publications.json)
+          if [[ -f state/instagram-reconciliation.json ]]; then paths+=(state/instagram-reconciliation.json); fi
+          git add -- "${paths[@]}"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore(state): reconcile verified Instagram history [skip ci]'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor HEAD origin/main; then exit 0; fi
+            if ! git merge-base --is-ancestor origin/main HEAD; then exit 1; fi
+            sleep 2
+          done
+          exit 1
