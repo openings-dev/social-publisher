@@ -85648,7 +85648,7 @@
       "createdAt": "2026-11-17T18:43:29Z",
       "publicationCreatedAt": "2026-11-18T07:40:49.479Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-10T10:29:45.541Z",
         "lastError": null,
@@ -85657,6 +85657,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_03e726cf5392a612dc1d5a58",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_03e726cf5392a612dc1d5a58/790e882f6626b1edfc386d90a025d0285c6c16286cc94f06626c5e6c0ee9ba90/3468e80e7c981904231bf40e26a53e45012d6542f856170575663b43d3dc1948/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_03e726cf5392a612dc1d5a58/790e882f6626b1edfc386d90a025d0285c6c16286cc94f06626c5e6c0ee9ba90/3468e80e7c981904231bf40e26a53e45012d6542f856170575663b43d3dc1948/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_03e726cf5392a612dc1d5a58/790e882f6626b1edfc386d90a025d0285c6c16286cc94f06626c5e6c0ee9ba90/3468e80e7c981904231bf40e26a53e45012d6542f856170575663b43d3dc1948/social-video.mp4",
+          "pngHash": "902db6ef3d05731d4c8c68785176b8ef4ddb1cc270ab5080411cc409294b2132",
+          "instagramJpegHash": "7c086fa75276f2db5a57982131afba004978c0a96d2283008cffac78e28f3b7e",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "[Remoto] Tech Lead na MilkBox"
         }
       },
