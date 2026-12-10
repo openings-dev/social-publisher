@@ -85672,12 +85672,17 @@
         }
       },
       "bluesky": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-10T10:29:45.541Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "status": "published",
+          "uri": "at://did:plc:aj5exndp6ks4intilv5y6ii2/app.bsky.feed.post/3n2l2masnwi2m",
+          "cid": "bafyreibvp6zr7tifeswhho3s73c7nzejx46z7s7i2en4wrum3jiacusc5a",
+          "url": "https://bsky.app/profile/openingshq.bsky.social/post/3n2l2masnwi2m"
+        }
       },
       "mastodon": {
         "status": "skipped_disabled",
