@@ -89840,6 +89840,80 @@
         "lastReset": null,
         "result": null
       }
+    },
+    {
+      "jobId": "gh_3d99fc3b2221d4098d2aaa5e",
+      "sourceId": "phpdevbr/vagas#1337",
+      "dataCommit": "1b74c52927deadf2e9f731cdfd53fd7d5aaee322",
+      "dataHash": "55cf1878abe922263055d6de30cadebc45b997a1fae13b69a18e05206ce58cbd",
+      "contentHash": "53c5dd0ae2a25b0a7cfb02ce9c89d932f92d7dadfd4faf921210e4744f35cf0b",
+      "discoveredAt": "2026-12-11T06:00:17.033Z",
+      "createdAt": "2026-12-10T14:48:01Z",
+      "publicationCreatedAt": "2026-12-11T06:00:17.033Z",
+      "bridge": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "bluesky": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "mastodon": {
+        "status": "skipped_disabled",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "twitter": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "threads": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "instagram": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "linkedin": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      },
+      "instagramStory": {
+        "status": "pending",
+        "attempts": 0,
+        "updatedAt": null,
+        "lastError": null,
+        "lastReset": null,
+        "result": null
+      }
     }
   ]
 }
