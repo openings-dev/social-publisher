@@ -85586,12 +85586,14 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-11T05:59:40.374Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "operationKey": "job-story-48724417585-1"
+        }
       },
       "visualDirection": "peach",
       "visualSequence": 323,
