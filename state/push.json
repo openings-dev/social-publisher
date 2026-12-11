@@ -25892,10 +25892,10 @@
           "jobId": "gh_6660a7ab1673b5eea11a5590"
         }
       },
-      "status": "pending",
+      "status": "skipped_stale",
       "attempts": 0,
       "firstSubmittedAt": null,
-      "updatedAt": null,
+      "updatedAt": "2026-12-11T06:05:38.419Z",
       "retryAfter": null,
       "result": null
     },
@@ -25932,10 +25932,10 @@
           "jobId": "gh_d9525d7c9c427ea7fdd16243"
         }
       },
-      "status": "pending",
+      "status": "skipped_stale",
       "attempts": 0,
       "firstSubmittedAt": null,
-      "updatedAt": null,
+      "updatedAt": "2026-12-11T06:05:38.419Z",
       "retryAfter": null,
       "result": null
     },
@@ -25972,10 +25972,10 @@
           "jobId": "gh_3d99fc3b2221d4098d2aaa5e"
         }
       },
-      "status": "pending",
-      "attempts": 0,
-      "firstSubmittedAt": null,
-      "updatedAt": null,
+      "status": "submitting",
+      "attempts": 1,
+      "firstSubmittedAt": "2026-12-11T06:05:38.419Z",
+      "updatedAt": "2026-12-11T06:05:38.419Z",
       "retryAfter": null,
       "result": null
     }
