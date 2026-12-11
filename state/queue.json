@@ -85483,7 +85483,7 @@
       "createdAt": "2026-11-17T18:53:27Z",
       "publicationCreatedAt": "2026-11-18T07:40:49.479Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-11T05:57:44.607Z",
         "lastError": null,
@@ -85492,6 +85492,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_2f70a6283bee228fdc072988",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_2f70a6283bee228fdc072988/d1694fa8515e6c5bbe53ced11a8310a404458409b0f0ed675ea1638779439ec5/983a648dfc175e9af3f22fea767d2eb99d64deb820f19f5911266ba3216d6218/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_2f70a6283bee228fdc072988/d1694fa8515e6c5bbe53ced11a8310a404458409b0f0ed675ea1638779439ec5/983a648dfc175e9af3f22fea767d2eb99d64deb820f19f5911266ba3216d6218/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_2f70a6283bee228fdc072988/d1694fa8515e6c5bbe53ced11a8310a404458409b0f0ed675ea1638779439ec5/983a648dfc175e9af3f22fea767d2eb99d64deb820f19f5911266ba3216d6218/social-video.mp4",
+          "pngHash": "209af32825894c53cc137081f8b9aea4ec7a4c4abf5d13183c88b2779f494741",
+          "instagramJpegHash": "986f388837634f9b5f22549bbef3a4ed62f6cf954d46087e9a443720fae5bbc4",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "peach",
           "socialTitle": "[Tech Lead] MilkBox - Remoto (Brasil)"
         }
       },
