@@ -85907,7 +85907,7 @@
       "createdAt": "2026-11-17T18:19:23Z",
       "publicationCreatedAt": "2026-11-18T07:40:49.479Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-11T23:41:13.314Z",
         "lastError": null,
@@ -85916,6 +85916,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_515d7b3354e1b4d68735ca73",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_515d7b3354e1b4d68735ca73/9eadaf045d2c2296da5ea23d7873887ef219533d37028f1cd088a75b47c6ec6d/57a834b0497b7b2c94fcabbf921174a2e9610a4b3263e7027bf174305edfdd8e/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_515d7b3354e1b4d68735ca73/9eadaf045d2c2296da5ea23d7873887ef219533d37028f1cd088a75b47c6ec6d/57a834b0497b7b2c94fcabbf921174a2e9610a4b3263e7027bf174305edfdd8e/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_515d7b3354e1b4d68735ca73/9eadaf045d2c2296da5ea23d7873887ef219533d37028f1cd088a75b47c6ec6d/57a834b0497b7b2c94fcabbf921174a2e9610a4b3263e7027bf174305edfdd8e/social-video.mp4",
+          "pngHash": "a4f7202e3476bf17ba5153e251d846b8bc9622c0cfe855206a5cfc5d8aecd67a",
+          "instagramJpegHash": "d0e0b97870c3b46c457fea23ddc026265d22152c713c918209b972248df9b890",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "DevOps Engineer (Sênior) / Proativa RH - São Paulo"
         }
       },
