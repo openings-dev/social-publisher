@@ -85544,12 +85544,16 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-11T05:57:44.607Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "status": "published",
+          "id": "17939000430413921",
+          "url": "https://www.threads.com/@openingshq/post/DgzCEQkkSyB"
+        }
       },
       "instagram": {
         "status": "pending",
