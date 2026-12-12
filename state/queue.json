@@ -86040,13 +86040,16 @@
         }
       },
       "instagramStory": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
-        "updatedAt": "2026-12-12T14:56:19.550Z",
+        "updatedAt": "2026-12-12T14:56:21.797Z",
         "lastError": null,
         "lastReset": null,
         "result": {
-          "operationKey": "job-story-48988052715-1"
+          "operationKey": "job-story-48988052715-1",
+          "status": "published",
+          "id": "17958828579341762",
+          "url": "https://www.instagram.com/stories/openingshq/4050585244905504339"
         }
       },
       "visualDirection": "night",
@@ -86126,14 +86129,14 @@
             "consumers": [
               {
                 "channel": "instagramStory",
-                "state": "pending",
-                "remoteId": null,
-                "updatedAt": null
+                "state": "completed",
+                "remoteId": "17958828579341762",
+                "updatedAt": "2026-12-12T14:56:21.797Z"
               }
             ]
           }
         ],
-        "manifestDigest": "bca32df6606626d6c94af7edd9d8c25b0bb0886efd25c1e8b0731a5628878def"
+        "manifestDigest": "9aa713d59f4df2508cf75171ea4cca9e28581fde4638f89c2cfb2b834ceaf223"
       }
     },
     {
