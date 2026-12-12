@@ -85937,7 +85937,7 @@
       "createdAt": "2026-11-18T13:25:35Z",
       "publicationCreatedAt": "2026-11-29T03:05:38.782Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-12T14:54:42.980Z",
         "lastError": null,
@@ -85946,6 +85946,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_08a04b0801e201329254c81b",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_08a04b0801e201329254c81b/b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913/a65988e05e988c96002fec0eca57a1714be8972766557a4018d0511dc896af43/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_08a04b0801e201329254c81b/b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913/a65988e05e988c96002fec0eca57a1714be8972766557a4018d0511dc896af43/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_08a04b0801e201329254c81b/b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913/a65988e05e988c96002fec0eca57a1714be8972766557a4018d0511dc896af43/social-video.mp4",
+          "pngHash": "b1d707447bdebc7a86f7d446ef962085a3c645e389063de1745bdb15ac29ae93",
+          "instagramJpegHash": "1f014624a9d35bc2f7e80ac6afc58e21b40ee1c5ae7ac1a583727b44c1acf9a8",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "night",
           "socialTitle": "DevOps Pleno - Fundação SDTP - Remoto CLT"
         }
       },
