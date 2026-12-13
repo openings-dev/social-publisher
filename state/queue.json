@@ -86281,12 +86281,16 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-13T23:53:17.645Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "status": "published",
+          "id": "18117913805579491",
+          "url": "https://www.threads.com/@openingshq/post/Dg6GuiJGbLG"
+        }
       },
       "instagram": {
         "status": "pending",
