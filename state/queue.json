@@ -86244,12 +86244,17 @@
         }
       },
       "bluesky": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-13T23:53:17.645Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "status": "published",
+          "uri": "at://did:plc:aj5exndp6ks4intilv5y6ii2/app.bsky.feed.post/3n3gadbob6a2d",
+          "cid": "bafyreiafxgov3usp2ecuqidmx3blsheq6jmialbfv2wvsspkma4yiqzftm",
+          "url": "https://bsky.app/profile/openingshq.bsky.social/post/3n3gadbob6a2d"
+        }
       },
       "mastodon": {
         "status": "skipped_disabled",
