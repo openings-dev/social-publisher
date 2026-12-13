@@ -86323,12 +86323,14 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-13T23:55:02.847Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "operationKey": "job-story-49181321627-1"
+        }
       },
       "visualDirection": "night",
       "visualSequence": 328,
