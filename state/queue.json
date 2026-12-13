@@ -86307,7 +86307,7 @@
         }
       },
       "linkedin": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-13T23:53:17.645Z",
         "lastError": null,
@@ -86315,7 +86315,11 @@
         "result": {
           "acceptedProviderId": "6b1f303d5764005428aa61eb",
           "acceptedProvider": "buffer",
-          "acceptedStatus": "sending"
+          "acceptedStatus": "sending",
+          "status": "published",
+          "id": "6b1f303d5764005428aa61eb",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7538028728833069056",
+          "provider": "buffer"
         }
       },
       "instagramStory": {
@@ -86445,7 +86449,7 @@
               },
               {
                 "channel": "linkedin",
-                "state": "accepted",
+                "state": "completed",
                 "remoteId": "6b1f303d5764005428aa61eb",
                 "updatedAt": "2026-12-13T23:53:17.645Z"
               }
@@ -86496,7 +86500,7 @@
             ]
           }
         ],
-        "manifestDigest": "12e11410fae7d2a6becb4cf882bcaabdc026f8afffc062230cf87097069f9098"
+        "manifestDigest": "4f2eb6d55f82c9d97aceda1821937f008e81a1bd9f300c85ab3fa4eb54f4084a"
       }
     },
     {
