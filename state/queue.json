@@ -87971,12 +87971,14 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-13T06:31:09.891Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "operationKey": "job-story-49076789612-1"
+        }
       },
       "visualDirection": "lavender",
       "visualSequence": 327,
