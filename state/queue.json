@@ -88375,7 +88375,7 @@
       "createdAt": "2026-11-28T22:20:02Z",
       "publicationCreatedAt": "2026-11-29T03:05:41.677Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-14T14:23:55.307Z",
         "lastError": null,
@@ -88384,6 +88384,17 @@
           "reason": "verified_media_recovery"
         },
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_f8329fabf2a482d68a070566",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_f8329fabf2a482d68a070566/282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2/2135003818fcd85ff14bc69e4501a2233d7165bd3fee85e39f32202fe14983ca/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_f8329fabf2a482d68a070566/282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2/2135003818fcd85ff14bc69e4501a2233d7165bd3fee85e39f32202fe14983ca/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_f8329fabf2a482d68a070566/282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2/2135003818fcd85ff14bc69e4501a2233d7165bd3fee85e39f32202fe14983ca/social-video.mp4",
+          "pngHash": "be590551652681379265d9b723694ae3d21280bde8cfb8d5ff41a16e543dcec2",
+          "instagramJpegHash": "458fdd604707e5e4e66d4a8ff8544c39cb69cf2040106b8907115ce7911b673b",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "editorial",
           "socialTitle": "[Remoto] Angular Front-End Developer Pleno na DataBite"
         }
       },
