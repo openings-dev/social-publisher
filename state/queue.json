@@ -88436,12 +88436,16 @@
         }
       },
       "threads": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-14T14:23:55.307Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "status": "published",
+          "id": "18477036253186158",
+          "url": "https://www.threads.com/@openingshq/post/Dg7qXPzkedk"
+        }
       },
       "instagram": {
         "status": "pending",
