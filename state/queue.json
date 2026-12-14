@@ -88478,12 +88478,14 @@
         }
       },
       "instagramStory": {
-        "status": "pending",
-        "attempts": 0,
-        "updatedAt": null,
+        "status": "publishing",
+        "attempts": 1,
+        "updatedAt": "2026-12-14T14:25:35.548Z",
         "lastError": null,
         "lastReset": null,
-        "result": null
+        "result": {
+          "operationKey": "job-story-49308092093-1"
+        }
       },
       "visualDirection": "editorial",
       "visualSequence": 325,
