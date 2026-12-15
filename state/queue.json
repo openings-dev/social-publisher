@@ -88587,12 +88587,23 @@
       "createdAt": "2026-11-29T14:46:19Z",
       "publicationCreatedAt": "2026-12-07T03:35:00.952Z",
       "bridge": {
-        "status": "publishing",
+        "status": "published",
         "attempts": 1,
         "updatedAt": "2026-12-15T12:47:26.387Z",
         "lastError": null,
         "lastReset": null,
         "result": {
+          "status": "hosted",
+          "canonicalUrl": "https://openings.dev/jobs/gh_73b002638b26bf86f95f2a5e",
+          "imageUrl": "https://media.openings.dev/openings/jobs/gh_73b002638b26bf86f95f2a5e/81bff1f56792d1f9bf0a96f90ed462ebabbc5c30fdd1734403b90a5ca9695853/7597ec62f9a2ac23e2dbf79bcf5c5e0161c2ca5bed3e3d27f84c39b05ee902b0/opengraph-image.png",
+          "instagramImageUrl": "https://media.openings.dev/openings/jobs/gh_73b002638b26bf86f95f2a5e/81bff1f56792d1f9bf0a96f90ed462ebabbc5c30fdd1734403b90a5ca9695853/7597ec62f9a2ac23e2dbf79bcf5c5e0161c2ca5bed3e3d27f84c39b05ee902b0/instagram-image.jpg",
+          "socialVideoUrl": "https://media.openings.dev/openings/jobs/gh_73b002638b26bf86f95f2a5e/81bff1f56792d1f9bf0a96f90ed462ebabbc5c30fdd1734403b90a5ca9695853/7597ec62f9a2ac23e2dbf79bcf5c5e0161c2ca5bed3e3d27f84c39b05ee902b0/social-video.mp4",
+          "pngHash": "d18dda539594750c50005547080bd100f959b75101f9e76cf8b4f9f08faf4ba5",
+          "instagramJpegHash": "f69a61ed1deda75354d537f10ee49a372626ae59b0ae997b41367ac80069b531",
+          "instagramCardVersion": "7",
+          "instagramFeedMediaKind": "image",
+          "socialVideoVersion": "8",
+          "visualDirection": "lavender",
           "socialTitle": "[Remote] Founding Backend Engineer (AI-agent identity & audit trails) Senior - Alygn"
         }
       },
