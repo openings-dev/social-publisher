@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "7805d2064bbe6c90905cfe2100425d88db84d7bf",
-    "generatedAt": "2026-12-14T09:16:41.167Z",
-    "dataHash": "745da091a1beb937937bf0b6898b4fe681f03163e1f342b7e1a4203ee590da8e"
+    "commit": "36232709e1e2de7a0873966b97d492311e7ad59e",
+    "generatedAt": "2026-12-15T09:13:18.869Z",
+    "dataHash": "a2d4def46f57fdfb2402424b396368c302fbc6d35cfdf48c7a41232df38b2273"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -25901,6 +25901,46 @@
         "notificationId": "51d89efb-1a0f-4674-855d-b00ec4ab3acb",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_4508e5ab9cd7a82fe5d23bb2",
+      "sourceId": "frontendbr/vagas#8581",
+      "dataCommit": "36232709e1e2de7a0873966b97d492311e7ad59e",
+      "dataHash": "a2d4def46f57fdfb2402424b396368c302fbc6d35cfdf48c7a41232df38b2273",
+      "contentHash": "6823f204fbc63c4ac8e48d654b32158355ab50d1f1a05d1c7aa120a05de78ac9",
+      "sourceCreatedAt": "2026-12-14T13:49:16Z",
+      "createdAt": "2026-12-15T09:13:18.869Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "e90db376-d527-42bb-9fa5-e9e6ca0b71ec",
+      "payload": {
+        "headings": {
+          "en": "New job on Openings",
+          "pt-BR": "Nova vaga no Openings",
+          "es": "Nueva vacante en Openings",
+          "it": "Nuova offerta su Openings",
+          "fr": "Nouvelle offre sur Openings",
+          "de": "Neue Stelle bei Openings"
+        },
+        "contents": {
+          "en": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+          "pt-BR": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+          "es": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+          "it": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+          "fr": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+          "de": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh"
+        },
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_4508e5ab9cd7a82fe5d23bb2"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
