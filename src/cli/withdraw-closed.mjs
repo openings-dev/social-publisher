@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { audit } from './audit-post-coverage.mjs';
+import { readOnlyProbe } from './check-publication-access.mjs';
 import { closedInventory, execute, guard } from './withdraw-posts.mjs';
 import { withdrawDirect } from '../modules/publishing/withdraw-direct.mjs';
 import { withdrawMeta } from '../modules/publishing/withdraw-meta.mjs';
@@ -65,6 +66,21 @@ export async function verifyClosedIssue({ repository, number }, read) {
     && issue.repository_url?.toLowerCase() === 'https://api.github.com/repos/' + repository.toLowerCase());
 }
 
+export async function inspectThreads(posts, env, transport) {
+  const counts = {};
+  for (const { channel, receipt } of posts) {
+    if (channel !== 'threads') continue;
+    const probe = readOnlyProbe(channel, receipt, transport);
+    let reason;
+    const status = await withdrawMeta(channel, receipt, {
+      env, fetchImpl: probe.fetchImpl, onBlock: category => { reason = category; },
+    });
+    const key = reason ?? probe.outcome(status);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return counts;
+}
+
 export async function reviewClosed({ selection, confirmation, apply = false, inventory, read,
   handlers = supported, report = writeReview }) {
   const plan = selectClosed(selection, inventory);
@@ -82,7 +98,9 @@ export async function reviewClosed({ selection, confirmation, apply = false, inv
   const guarded = async (channel, receipt) => {
     await verifyHeads();
     await verifyClosedIssue(sources.get(receipt.jobId), read);
-    return handlers.get(channel)(channel, receipt);
+    return handlers.get(channel)(channel, receipt, {
+      onBlock: category => console.log('Provider check:', category),
+    });
   };
   const pending = [];
   const totals = await execute(posts, Object.fromEntries([...supported.keys()].map(c => [c, guarded])),
@@ -103,10 +121,16 @@ async function main() {
   }
   requireMatch(env.GITHUB_ACTIONS === 'true' && env.GITHUB_REPOSITORY === repo && env.GITHUB_REF === 'refs/heads/main'
     && env.GITHUB_EVENT_NAME === 'workflow_dispatch' && env.GITHUB_RUN_ATTEMPT === '1'
-    && ['--preview', '--apply'].includes(mode) && env.GH_TOKEN);
+    && ['--preview', '--apply', '--check-threads'].includes(mode) && env.GH_TOKEN);
   const inputs = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')).inputs;
   const inventory = closedInventory();
   requireMatch(inventory.publisherHead === env.GITHUB_SHA);
+  if (mode === '--check-threads') {
+    requireMatch(!inputs.confirmation);
+    const plan = selectClosed(inputs.selection, inventory);
+    console.log('Threads checks:', JSON.stringify(await inspectThreads(plan.posts, env, fetch)));
+    return;
+  }
   const read = async path => {
     const response = await fetch('https://api.github.com/repos/' + path, {
       redirect: 'error', signal: AbortSignal.timeout(8000),
