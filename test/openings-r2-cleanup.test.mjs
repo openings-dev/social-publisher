@@ -83,7 +83,7 @@ test('dry run performs no storage calls or checkpoints', async () => {
 test('verifies immutable bytes before deletion and confirms absence before checkpointing', async () => {
   const calls = []; let absent = false;
   const storage = {
-    head: async () => { calls.push('head'); if (absent) throw notFound(); return { ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
+    head: async () => { calls.push('head'); if (absent) throw notFound(); return { LastModified: new Date(old), ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
     remove: async () => { calls.push('remove'); absent = true; },
   };
   const result = await cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, storage, now, apply: true, confirmation: plan([item()]).confirmation,
@@ -103,7 +103,7 @@ test('never deletes mismatched objects or checkpoints an unverified deletion', a
   await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
     storage: { head: async () => ({ ContentLength: 999 }), remove: () => assert.fail('mismatch') } }), /immutable manifest/u);
   await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
-    storage: { head: async () => ({ ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }), remove: async () => {} },
+    storage: { head: async () => ({ LastModified: new Date(old), ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }), remove: async () => {} },
     checkpoint: () => assert.fail('unverified deletion') }), /verify deletion/u);
 });
 
@@ -118,7 +118,7 @@ test('CLI defaults to dry run without credentials and saves partial receipts bef
   await assert.rejects(runR2Cleanup({ args: ['--state', directory, '--apply'], env: { OPENINGS_R2_ENABLED: 'true', R2_CLEANUP_CONFIRMATION: dry.summary.confirmation }, log: () => {},
     dependencies: { now, config, storage: {
       head: async (key) => { if (absent.has(key)) throw notFound(); if (key.includes('000000000000000000000001')) throw new Error('provider unavailable');
-        return { ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
+        return { LastModified: new Date(old), ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
       remove: async (key) => { absent.add(key); },
     } } }), /provider unavailable/u);
   const receipts = JSON.parse(await readFile(join(directory, 'r2-cleanup.json'), 'utf8'));
@@ -185,5 +185,24 @@ test('rejects misleading temporary filenames and inconclusive object lookups', a
     await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
       storage: { head, remove: () => { calls++; } }, checkpoint: () => { calls++; } }));
     assert.equal(calls, 0);
+  }
+});
+
+test('retains every skipped delivery even when the channel will never retry', () => {
+  for (const status of ['skipped_closed', 'skipped_disabled', 'skipped_before_activation']) {
+    const candidate = item(0, 'instagram-feed', 'skipped');
+    candidate.instagram.status = status;
+    assert.equal(plan([candidate]).eligibleCount, 0);
+  }
+});
+
+test('requires remote age evidence for the object itself before deletion', async () => {
+  for (const LastModified of [undefined, new Date('invalid'), new Date(fresh), new Date(now.getTime() - 7 * 86400000)]) {
+    const head = async () => ({ LastModified, ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } });
+    let removed = false;
+    await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(),
+      config, now, apply: true, confirmation: plan([item()]).confirmation,
+      storage: { head, remove: () => { removed = true; } } }), /object age/u);
+    assert.equal(removed, false);
   }
 });

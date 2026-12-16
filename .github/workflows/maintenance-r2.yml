@@ -33,7 +33,7 @@ jobs:
           node src/cli/cleanup-r2.mjs --state state | tee "$RUNNER_TEMP/preview.json"
           {
             echo '### Temporary job media'
-            echo 'This offline preview covers completed or skipped JPEG and video deliveries. It excludes shared previews, historical versions and editorial slides.'
+            echo 'This offline preview covers confirmed JPEG and video deliveries only. It excludes skipped deliveries, shared previews, historical versions and editorial slides.'
             echo 'Each batch is limited to 50 files and 32 MiB. Review the counts and bytes before requesting permanent removal.'
             echo '```json'
             cat "$RUNNER_TEMP/preview.json"

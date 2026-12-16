@@ -6,7 +6,6 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1_000;
 const MAX_OBJECTS = 50;
 const MAX_BYTES = 32 * 1024 * 1024;
 const TEMPORARY_FILES = new Map([['instagram-feed', 'instagram-image.jpg'], ['social-video', 'social-video.mp4']]);
-const SKIPPED = new Set(['skipped_closed', 'skipped_disabled', 'skipped_before_activation']);
 
 function invalid() { throw new Error('Invalid Openings R2 cleanup state'); }
 function plain(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
@@ -24,9 +23,8 @@ export function validateR2CleanupState(value) {
 }
 
 function consumerCompleted(consumer, item, deadline) {
-  if (!timestamp(consumer.updatedAt) || Date.parse(consumer.updatedAt) > deadline) return false;
+  if (!timestamp(consumer.updatedAt) || Date.parse(consumer.updatedAt) >= deadline) return false;
   const stage = item[consumer.channel];
-  if (consumer.state === 'skipped') return SKIPPED.has(stage?.status);
   return consumer.state === 'completed' && stage?.status === 'published'
     && typeof consumer.remoteId === 'string' && consumer.remoteId.length > 0
     && consumer.remoteId === stage.result?.id;
@@ -52,7 +50,7 @@ export function planCompletedR2Cleanup({ queueState, cleanupState, publicOrigin,
         if (existing && (existing.file.sha256 !== file.sha256 || existing.file.byteSize !== file.byteSize)) invalid();
         const safe = index === 0 && manifest.publicOrigin === publicOrigin
           && TEMPORARY_FILES.get(file.role) === file.fileName && file.uploadState === 'verified'
-          && Date.parse(manifest.createdAt) <= deadline
+          && Date.parse(manifest.createdAt) < deadline
           && file.consumers.length > 0
           && file.consumers.every((consumer) => consumerCompleted(consumer, item, deadline));
         references.set(file.objectKey, { file, safe: safe && (existing?.safe ?? true) });
@@ -103,6 +101,10 @@ export async function cleanupCompletedR2Media({ queueState, cleanupState, config
     if (head) {
       if (head.ContentLength !== file.byteSize || head.ContentType !== file.mediaType
         || head.Metadata?.sha256 !== file.sha256) throw new Error('R2 cleanup object does not match its immutable manifest');
+      if (!(head.LastModified instanceof Date) || !Number.isFinite(head.LastModified.getTime())
+        || head.LastModified.getTime() >= now.getTime() - WEEK_MS) {
+        throw new Error('R2 cleanup could not verify object age');
+      }
       await storage.remove(file.objectKey);
       if (await checkedHead(storage, file.objectKey)) throw new Error('R2 cleanup could not verify deletion');
       summary.deleted += 1;
