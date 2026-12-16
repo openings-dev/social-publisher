@@ -1,0 +1,76 @@
+name: Sync withdrawn publications
+
+on:
+  repository_dispatch:
+    types: [openings_source_committed_v1, openings_source_removed_v1]
+  push:
+    branches: [main]
+    paths: [state/queue.json, state/publications.json, state/intake.json]
+  # Intake also commits with GITHUB_TOKEN, which does not generate a push run.
+  workflow_run:
+    workflows: [Publish social jobs]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    if: >-
+      github.repository == 'openings-dev/social-publisher' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'schedule'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SOCIAL_WITHDRAWAL_MODE: ${{ vars.SOCIAL_WITHDRAWAL_MODE }}
+    steps:
+      - name: Read trusted publisher state
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read source history and current catalog
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: openings-dev/data-pipeline
+          ref: main
+          path: dependencies/data-pipeline
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify withdrawal rules offline
+        run: node --test test/post-coverage.test.mjs test/withdraw-*.test.mjs
+      - name: Count historical receipts without taking action
+        if: github.event_name == 'workflow_dispatch'
+        run: node src/cli/audit-post-coverage.mjs
+      - name: Match only changes from this event
+        id: preview
+        if: github.event_name != 'workflow_dispatch'
+        run: node src/cli/withdraw-posts.mjs --preview
+      - name: Withdraw verified publications
+        if: >-
+          github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
+          (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed')
+        env:
+          BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BLUESKY_SERVICE_URL: ${{ secrets.BLUESKY_SERVICE_URL }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          MASTODON_BASE_URL: ${{ secrets.MASTODON_BASE_URL }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
+          INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN }}
+          INSTAGRAM_FACEBOOK_USER_ID: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ID }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_API_ORIGIN: ${{ secrets.LINKEDIN_API_ORIGIN }}
+          LINKEDIN_API_VERSION: ${{ secrets.LINKEDIN_API_VERSION }}
+          LINKEDIN_ORGANIZATION_ID: ${{ secrets.LINKEDIN_ORGANIZATION_ID }}
+        run: node src/cli/withdraw-posts.mjs --apply

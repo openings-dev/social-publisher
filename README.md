@@ -128,6 +128,14 @@ Manual editorial modes:
 
 Editorial progress is stored in `state/editorial.json`. Job intake, provider results, and the non-backfilled Story stage remain in the schema-3 `state/queue.json` and `state/publications.json` files.
 
+### Withdrawn job listings
+
+`Sync withdrawn publications` listens for source events, pushes that remove publisher records on main, and completion of the existing scheduled intake. It compares Git revisions and checks the current catalog again. Manual runs only count historical receipts. There is no new timer or backlog sweep.
+
+The Actions variable `SOCIAL_WITHDRAWAL_MODE` defaults to preview. Set it to `removed` for verified removals and new catalog exclusions, or `closed` to include confirmed open-to-closed transitions. Active aliases, feed rotation and an empty board prevent automatic deletion based on disappearance alone. A source exclusion is the reliable signal when the board is also rotating.
+
+Only the final step receives provider credentials. Bluesky and Mastodon use their publishing credentials. Threads requires delete access. Instagram requires a separate `INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN` with media management access and the matching account ID. LinkedIn requires a native `LINKEDIN_ACCESS_TOKEN` with organization access. Sent X posts cannot be retracted with the current Buffer integration. Check the per-channel counts for blocked or unsupported operations. Re-running an event rechecks the current listings and verifies the remote posts again.
+
 ## Configuration
 
 Store workflow configuration as individual repository secrets so GitHub masks each
