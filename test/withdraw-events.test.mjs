@@ -7,6 +7,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const cli = fileURLToPath(new URL('../src/cli/withdraw-posts.mjs', import.meta.url));
+const workflow = readFileSync(new URL('../.github/workflows/post-coverage.yml', import.meta.url), 'utf8');
+const schedule = '47 1-23/2 * * *';
 const publisher = 'openings-dev/social-publisher';
 const repository = 'example/jobs';
 const id = 'gh_' + 'a'.repeat(24);
@@ -29,7 +31,18 @@ function commit(cwd, folder) {
   return git(cwd, 'rev-parse', 'HEAD');
 }
 
-test('independent catalog cursor catches a missed exclusion even with an unchanged manifest', t => {
+test('withdrawals run independently of social delivery and retain the catalog and manual triggers', () => {
+  assert.ok(workflow.includes(`  schedule:\n    - cron: '${schedule}'`));
+  assert.doesNotMatch(workflow, /workflow_run|Publish social jobs|npm run publish/u);
+  assert.match(workflow, /repository_dispatch:\s+types: \[openings_source_committed_v1, openings_source_removed_v1\]/u);
+  assert.match(workflow, /push:\s+branches: \[main\]\s+paths: \[state\/queue.json, state\/publications.json, state\/intake.json\]/u);
+  assert.match(workflow, /workflow_dispatch:\s+inputs:\s+check_accounts:/u);
+  assert.ok(workflow.includes("github.repository == 'openings-dev/social-publisher'"));
+  assert.ok(workflow.includes("github.ref == 'refs/heads/main'"));
+  assert.match(workflow, /permissions:\s+contents: read/u);
+});
+
+test('the withdrawal schedule catches a missed exclusion even with an unchanged manifest', t => {
   const root = mkdtempSync(join(tmpdir(), 'publisher-events-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const data = join(root, 'dependencies/data-pipeline');
@@ -50,39 +63,41 @@ test('independent catalog cursor catches a missed exclusion even with an unchang
   write(data, catalog, { repositories: [{ repository, excludedIssues: [{ number: 1 }] }] });
   const removed = commit(data, '.');
   const last = commit(data, '.');
-  const event = { workflow_run: { name: 'Publish social jobs', event: 'schedule', conclusion: 'success',
-    head_repository: { full_name: publisher }, head_branch: 'main', head_sha: head } };
+  const event = { schedule };
 
-  function preview(name, body, cursor = '', checked = '', baseline = start) {
+  function preview(name, body, cursor = '', checked = '', baseline = start, sha = head) {
     write(root, 'event', { ...body, repository: { full_name: publisher } });
     const output = join(root, 'counts');
     writeFileSync(output, '');
     execFileSync(process.execPath, [cli, '--preview'], { cwd: root, stdio: 'pipe', env: {
       PATH: process.env.PATH, GITHUB_EVENT_NAME: name, GITHUB_EVENT_PATH: join(root, 'event.json'),
-      GITHUB_REF: 'refs/heads/main', GITHUB_REPOSITORY: publisher, GITHUB_OUTPUT: output,
+      GITHUB_REF: 'refs/heads/main', GITHUB_REPOSITORY: publisher, GITHUB_OUTPUT: output, GITHUB_SHA: sha,
       PREVIOUS_CATALOG: cursor && 'catalog-cursor-v1-preview-' + cursor, CHECKED_REVISION: checked, CATALOG_BASELINE: baseline, PUBLISHER_BASELINE: head,
     } });
     return readFileSync(output, 'utf8').trim();
   }
 
-  assert.equal(preview('workflow_run', event), 'matched=0');
-  assert.equal(preview('workflow_run', event, start), 'matched=1');
-  assert.equal(preview('workflow_run', event, last), 'matched=0');
+  assert.equal(preview('schedule', event), 'matched=0');
+  assert.equal(preview('schedule', event, start), 'matched=1');
+  assert.equal(preview('schedule', event, last), 'matched=0');
   const dispatch = { action: 'openings_source_removed_v1', client_payload: {
     schema_version: 1, source_repository: 'openings-dev/data-pipeline',
     previous_commit: start, source_commit: removed, data_hash: hash, event_id: 'openings:data:' + removed,
   } };
   assert.equal(preview('repository_dispatch', dispatch), 'matched=1');
+  assert.equal(preview('repository_dispatch', { ...dispatch, action: 'openings_source_committed_v1' }), 'matched=1');
   assert.throws(() => preview('repository_dispatch', dispatch, '', '', removed));
-  assert.throws(() => preview('workflow_run', event, start, '', last));
+  assert.throws(() => preview('schedule', event, start, '', last));
   assert.throws(() => preview('repository_dispatch', { ...dispatch, client_payload: {
     ...dispatch.client_payload, data_hash: '0'.repeat(64),
   } }));
-  assert.throws(() => preview('workflow_run', { workflow_run: { ...event.workflow_run, event: 'pull_request' } }, start));
+  assert.throws(() => preview('workflow_run', event, start));
+  assert.throws(() => preview('schedule', { schedule: '17 */2 * * *' }, start));
+  assert.throws(() => preview('schedule', event, start, '', start, removed));
 
   write(data, api + 'aliases', { ids: { [other]: other, [id]: other } });
   commit(data, '.');
-  assert.equal(preview('workflow_run', event, start, last), 'matched=0');
+  assert.equal(preview('schedule', event, start, last), 'matched=0');
   assert.equal(preview('repository_dispatch', dispatch), 'matched=0');
 });
 
@@ -119,15 +134,13 @@ test('large closed groups resume with a fresh catalog check and only opaque manu
   write(root, 'state/publications', { schemaVersion: 3, jobs: {} });
   write(root, 'state/intake', { schemaVersion: 3, removedJobs: [] });
   const head = commit(root, 'state');
-  write(root, 'event', { repository: { full_name: publisher },
-    workflow_run: { name: 'Publish social jobs', event: 'schedule', conclusion: 'success',
-      head_repository: { full_name: publisher }, head_branch: 'main', head_sha: head } });
+  write(root, 'event', { repository: { full_name: publisher }, schedule });
   const summary = join(root, 'summary');
   const output = join(root, 'outputs');
   function run(cursor, batch) {
     writeFileSync(output, '');
     execFileSync(process.execPath, [cli, batch ? '--apply' : '--preview'], { cwd: root, stdio: 'pipe', env: {
-      PATH: process.env.PATH, GITHUB_EVENT_NAME: 'workflow_run', GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: summary,
+      PATH: process.env.PATH, GITHUB_EVENT_NAME: 'schedule', GITHUB_SHA: head, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: summary,
       GITHUB_EVENT_PATH: join(root, 'event.json'), GITHUB_REF: 'refs/heads/main', GITHUB_REPOSITORY: publisher,
       GITHUB_OUTPUT: output, PREVIOUS_CATALOG: 'catalog-cursor-v1-closed-' + cursor, PREVIEW_BATCH: batch,
       SOCIAL_WITHDRAWAL_MODE: 'closed', CATALOG_BASELINE: start, PUBLISHER_BASELINE: head,
