@@ -36,17 +36,17 @@ function publisher(commit) {
   return { intake: state('intake'), queue: state('queue'), publications: state('publications') };
 }
 
-function snapshot(commit) {
-  const file = name => read(data, commit, api + name + '.json');
+function snapshot(commit, directory = data) {
+  const file = name => read(directory, commit, api + name + '.json');
   const result = { manifest: file('manifest'), jobs: file('job-ids'), aliases: file('aliases'),
-    status: file('status'), catalog: read(data, commit, catalog) };
+    status: file('status'), catalog: read(directory, commit, catalog) };
   if (commit === 'HEAD') {
     result.shards = new Map();
     result.holds = new Set();
-    const paths = git(data, 'ls-tree', '-r', '--name-only', commit, 'snapshots/opportunities/countries')
+    const paths = git(directory, 'ls-tree', '-r', '--name-only', commit, 'snapshots/opportunities/countries')
       .split('\n').filter(path => /^snapshots\/opportunities\/countries\/[a-z]{2}\/repositories\/[\w.-]+\.json$/u.test(path));
     for (const path of paths) {
-      const shard = read(data, commit, path);
+      const shard = read(directory, commit, path);
       result.shards.set(path, shard);
       for (const [key, item] of records(shard)) {
         if (item.publicationHold) {
@@ -59,11 +59,19 @@ function snapshot(commit) {
   return result;
 }
 
+export function closedInventory(directory = data) {
+  return {
+    state: publisher('HEAD'), current: snapshot('HEAD', directory),
+    visibility: read(directory, 'HEAD', api + 'visibility.json'),
+    publisherHead: git('.', 'rev-parse', 'HEAD'), catalogHead: git(directory, 'rev-parse', 'HEAD'),
+  };
+}
+
 const exclusions = s => new Set(s.catalog.repositories.flatMap(r =>
   (r.excludedIssues ?? []).map(i => lower(r.repository + '#' + i.number))));
 const aliases = s => new Map(Object.entries(s.aliases.ids).map(([key, id]) => [lower(key), id]));
 
-function guard(s) {
+export function guard(s) {
   const active = new Set(s.jobs.ids);
   const links = aliases(s);
   check(active.size && [...active].every(id => links.get(id) === id)

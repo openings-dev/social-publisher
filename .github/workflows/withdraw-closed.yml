@@ -1,0 +1,56 @@
+name: Review selected closed listings
+
+on:
+  workflow_dispatch:
+    inputs:
+      selection:
+        description: 'Count followed by a colon and 1 to 40 comma-separated receipt references'
+        type: string
+        required: true
+      confirmation:
+        description: 'Leave blank for preview. To withdraw, enter the exact WITHDRAW_ digest from the reviewed preview.'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: review-closed-listings
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'openings-dev/social-publisher' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read the requested publisher revision
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Read the current catalog
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: openings-dev/data-pipeline
+          ref: main
+          path: dependencies/data-pipeline
+          persist-credentials: false
+      - name: Verify receipts and issue closures without social credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node src/cli/withdraw-closed.mjs --preview
+      - name: Withdraw the confirmed selection
+        if: inputs.confirmation != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BLUESKY_SERVICE_URL: ${{ secrets.BLUESKY_SERVICE_URL }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          MASTODON_BASE_URL: ${{ secrets.MASTODON_BASE_URL }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_WITHDRAWAL_TOKEN }}
+          THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
+        run: node src/cli/withdraw-closed.mjs --apply
