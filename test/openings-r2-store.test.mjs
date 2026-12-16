@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { sha256 as digest } from '../src/shared/hash.mjs';
-import { ensureOpeningsR2Objects, readOpeningsR2Config } from '../src/modules/publishing/openings-r2-store.mjs';
+import { createOpeningsR2Client, ensureOpeningsR2Objects, readOpeningsR2Config } from '../src/modules/publishing/openings-r2-store.mjs';
 import { buildOpeningsR2Manifest } from '../src/modules/publishing/openings-r2-manifest.mjs';
 
 const jobId = `gh_${'a'.repeat(24)}`;
@@ -23,6 +23,12 @@ test('requires dedicated bucket configuration and keeps credentials out of the r
   assert.equal(config.publicOrigin, 'https://media.openings.dev');
   assert.equal(JSON.stringify(config).includes('secret-key'), false);
   for (const change of [{ OPENINGS_R2_BUCKET_PURPOSE: undefined }, { OPENINGS_R2_BUCKET: 'entities-private' }, { OPENINGS_R2_PUBLIC_ORIGIN: 'http://media.openings.dev' }, { OPENINGS_R2_ACCOUNT_ID: 'bad' }]) assert.throws(() => readOpeningsR2Config({ ...configEnv(), ...change }), /R2 configuration/u);
+});
+
+test('keeps provider calls within the planned operation budget without automatic SDK retries', async (t) => {
+  const client = createOpeningsR2Client(readOpeningsR2Config(configEnv()));
+  t.after(() => client.destroy());
+  assert.equal(await client.config.maxAttempts(), 1);
 });
 
 test('observes capacity then heads and create-only uploads a missing object', async (t) => {
@@ -57,6 +63,9 @@ test('fails closed when an existing immutable object conflicts', async () => {
 test('fails closed on truncated or malformed bounded listings before HEAD', async () => {
   const malformed = [
     ['truncated', { IsTruncated: true, Contents: [] }],
+    ['uncounted objects', { IsTruncated: false, KeyCount: 2, Contents: [] }],
+    ['continuation token', { IsTruncated: false, NextContinuationToken: 'more' }],
+    ['repeated object', { IsTruncated: false, Contents: [{ Key: 'same', Size: 0 }, { Key: 'same', Size: 0 }] }],
     ['missing truncation flag', { Contents: [] }],
     ['non-boolean truncation flag', { IsTruncated: 'false', Contents: [] }],
     ['non-array contents', { IsTruncated: false, Contents: {} }],
