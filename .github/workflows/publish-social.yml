@@ -302,6 +302,7 @@ jobs:
         id: publication
         if: steps.preflight.outputs.should_run == 'true' && (env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'controlled')
         env:
+          OPENINGS_SOURCE_TOKEN: ${{ github.token }}
           STATE_GIT_CHECKPOINT_ENABLED: 'true'
           WEB_DEPLOY_TOKEN: ${{ secrets.WEB_DEPLOY_TOKEN }}
           BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
@@ -344,6 +345,7 @@ jobs:
       - name: Replace legacy Instagram and Threads publications
         if: steps.preflight.outputs.should_run == 'true' && env.RUN_MODE == 'migrate-meta'
         env:
+          OPENINGS_SOURCE_TOKEN: ${{ github.token }}
           WEB_DEPLOY_TOKEN: ${{ secrets.WEB_DEPLOY_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -408,6 +410,7 @@ jobs:
         id: instagram_story
         if: steps.preflight.outputs.should_run == 'true' && (env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'controlled') && env.INSTAGRAM_STORY_AUTO_PUBLISH == 'true' && steps.instagram_story_intent.outcome == 'success'
         env:
+          OPENINGS_SOURCE_TOKEN: ${{ github.token }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           REQUEST_JOB_ID: ${{ inputs.job_id }}
         run: |

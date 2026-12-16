@@ -74,7 +74,7 @@ export function formatInstagramCaption(job, post) {
   return [
     'New opening on openings.dev',
     post.title,
-    [post.metadataLine, post.salaryLine].filter(Boolean).join('\n'),
+    post.metadataLine,
     `Open the full role:\n${post.canonicalUrl}`,
     'Know someone who fits? Tag them below.',
     'Follow @openingshq for more jobs from public communities.',

@@ -12,7 +12,7 @@ const job = (id, overrides = {}) => ({
   id,
   sourceId: `source#${id}`,
   title: `Role ${id}`,
-  createdAt: '2026-09-16T12:00:00.000Z',
+  createdAt: '2026-09-16T12:05:00.000Z',
   contentHash: 'c'.repeat(64),
   issueState: 'open',
   ...overrides,
@@ -68,4 +68,16 @@ test('closure skips an unsent alert and never rewrites an accepted result', () =
   const queued = ingestPushSnapshots(initial, [before, addedSnapshot], { uuid: () => '123e4567-e89b-42d3-a456-426614174000' });
   const closed = ingestPushSnapshots(queued, [addedSnapshot, removedSnapshot]);
   assert.equal(closed.intents[0].status, 'skipped_closed');
+});
+
+test('an old job restored to the index and a held job do not become new notifications', () => {
+  const before = snapshot('a'.repeat(40), []);
+  const after = snapshot('b'.repeat(40), [
+    job('gh_abcdefabcdefabcdefabcdef', { createdAt: before.generatedAt }),
+    job('gh_1234567890abcdef12345678', { publicationHold: true }),
+  ], '2026-09-16T14:00:00.000Z');
+  const initial = createPushState(before, {
+    activatedAt: '2026-09-16T13:00:00.000Z', audienceVersion: 'android-consent-v1', dailyCap: 10, maxAgeHours: 24,
+  });
+  assert.deepEqual(ingestPushSnapshots(initial, [before, after]).intents, []);
 });

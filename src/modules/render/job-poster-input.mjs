@@ -3,7 +3,7 @@ import { createJobPosterSvg as createLegacyJobPosterSvg } from './job-poster-v4.
 import { createJobPosterSvg as createRevisionTwoJobPosterSvg } from './job-poster-v6.mjs';
 import { decodeArtworkModel } from './job-poster-model.mjs';
 
-// Select only known canonical render revisions; historical queued SVGs stay valid.
+// Replay only known render revisions with the current public fields.
 export function decodeJobPosterInput(svg) {
   const root = typeof svg === 'string' ? /^<svg\b[^>]*>/u.exec(svg)?.[0] : null;
   if (!root) throw new Error('Missing artwork root');

@@ -244,7 +244,10 @@ export function validateOpeningsMediaOwnerRecord(value, target) {
   requireOwner(record(target) && value.jobId === target.jobId && /^gh_[a-f0-9]{24}$/u.test(value.jobId));
   requireOwner(typeof value.sourceId === 'string' && value.sourceId.length > 0
     && typeof value.dataCommit === 'string' && /^[0-9a-f]{7,64}$/iu.test(value.dataCommit)
-    && hash(value.dataHash) && hash(value.contentHash) && value.entityRevision === value.contentHash
+    && hash(value.dataHash) && hash(value.contentHash)
+    && (value.entityRevision === value.contentHash || (target.indexPolicyVersion === 1
+      && value.entityRevision === value.entityContentSha256 && value.contentHash === target.contentHash
+      && value.sourceId === target.sourceId))
     && hash(value.entityContentSha256) && positiveInteger(value.generation)
     && fixedTimestamp(value.preparedAt) && fixedTimestamp(value.expiresAt)
     && Date.parse(value.expiresAt) > Date.parse(value.preparedAt)

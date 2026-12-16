@@ -1,3 +1,4 @@
+import { factualDigest } from '../data/public-facts.mjs';
 import { randomUUID } from 'node:crypto';
 
 import { buildSignedHeaders } from '@trebla/publishing';
@@ -193,6 +194,15 @@ export async function readOpeningsMediaMetadata({
   return validateOpeningsMediaMetadata(parseJson(bytes), { jobId, gatewayOrigin });
 }
 
+// The issue revision identifies the source post. The factual web revision identifies
+// the complete published JSON, including field changes independent of issue edits.
+export function matchesEntityRevision(job, metadata) {
+  if (job.publicationHold) return false;
+  if (job.factualVersion === undefined) return metadata.entityRevision === job.contentHash;
+  return job.factualVersion === 1 && metadata.entityRevision === metadata.entityContentSha256
+    && factualDigest(job) === metadata.entityContentSha256;
+}
+
 export async function readOpeningsJobContent({
   selectedJob,
   metadata,
@@ -210,7 +220,7 @@ export async function readOpeningsJobContent({
     jobId: selectedJob.id,
     gatewayOrigin: metadata?.bridge === null ? undefined : gatewayOrigin,
   });
-  if (checkedMetadata.entityRevision !== selectedJob.contentHash) {
+  if (!matchesEntityRevision(selectedJob, checkedMetadata)) {
     throw new Error('Openings source identity changed');
   }
   const path = `/v1/openings/jobs/${selectedJob.id}/content/${checkedMetadata.entityContentSha256}`;
@@ -219,7 +229,8 @@ export async function readOpeningsJobContent({
   const content = parseJson(bytes);
   if (!record(content) || content.id !== selectedJob.id || content.issueState !== 'open'
     || content.sourceId !== selectedJob.sourceId || content.sourceType !== selectedJob.sourceType
-    || content.contentHash !== selectedJob.contentHash) {
+    || content.contentHash !== selectedJob.contentHash || content.factualVersion !== selectedJob.factualVersion
+    || !matchesEntityRevision(content, checkedMetadata)) {
     throw new Error('Openings source identity changed');
   }
   return content;

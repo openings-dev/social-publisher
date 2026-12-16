@@ -48,12 +48,8 @@ export function fitPosterText(value, { sizes, maxWidth, maxLines = 2, maxHeight 
 }
 
 export function dominantFactTypography(fact, width) {
-  const salary = fact.label === 'SALARY';
-  const match = salary ? /^(.*)\/(hour|day|week|month|year)$/u.exec(fact.value) : null;
-  const value = match?.[1] ?? fact.value;
-  const period = match ? `per ${match[2]}` : null;
   return {
-    ...fitPosterText(value, { sizes: [88, 80, 72, 64, 56, 48, 40], maxWidth: width, maxLines: salary ? 1 : 2, maxHeight: 160 }),
-    period,
+    ...fitPosterText(fact.value, { sizes: [88, 80, 72, 64, 56, 48, 40], maxWidth: width, maxLines: 2, maxHeight: 160 }),
+    period: null,
   };
 }

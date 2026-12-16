@@ -399,6 +399,7 @@ test('an interrupted real-adapter configuration error remains a terminal hold ac
     writeFile(join(stateDirectory, 'publications.json'), `${JSON.stringify(publications(), null, 2)}\n`),
   ]);
   await assert.rejects(runPublication({
+    checkSource: async () => 'active',
     request: {
       mode: 'retry-stage',
       jobId: job.id,
@@ -747,6 +748,7 @@ test('generic interrupted publication stages report bounded review work without 
   let providerCalls = 0;
   const forbidden = async () => { providerCalls += 1; throw new Error('provider must not run'); };
   const direct = await runPublication({
+    checkSource: async () => 'active',
     request: { mode: 'scheduled' },
     dataRepositoryPath: '/fixture/data',
     stateDirectory,
@@ -855,6 +857,7 @@ test('a generic interrupted job remains intact while a separate ready job publis
   let mastodonCalls = 0;
   let blueskyCalls = 0;
   const result = await runPublication({
+    checkSource: async () => 'active',
     request: { mode: 'scheduled' },
     dataRepositoryPath: '/fixture/data',
     stateDirectory,
@@ -939,6 +942,7 @@ test('scheduled preflight selects ledger-repair-only work and the normal CLI per
   let providerCalls = 0;
   const forbidden = async () => { providerCalls += 1; throw new Error('provider must not run'); };
   const result = await runPublication({
+    checkSource: async () => 'active',
     request: { mode: 'scheduled' },
     dataRepositoryPath: '/fixture/data',
     stateDirectory,
@@ -1011,6 +1015,7 @@ test('the CLI atomically saves each queue transition before its injected durable
   };
 
   const result = await runPublication({
+    checkSource: async () => 'active',
     request: { mode: 'controlled', jobId: job.id, confirmation: 'PUBLISH_ONE_JOB' },
     repositoryRoot,
     dataRepositoryPath: '/fixture/data',

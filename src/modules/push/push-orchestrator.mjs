@@ -38,6 +38,17 @@ export function preparePushSubmission(state, currentSnapshot, { now = new Date()
   if (!next.enabled) return { state: next, intent: null, reason: 'disabled' };
   if (next.paused) return { state: next, intent: null, reason: 'paused' };
 
+  next.intents = next.intents.map(intent => {
+    if (!['pending', 'retryable', 'submitting', 'uncertain'].includes(intent.status)) return intent;
+    const current = currentSnapshot.jobsById.get(intent.jobId);
+    const missing = !current || current.issueState !== 'open';
+    const revisionChanged = !missing && (current.sourceId !== intent.sourceId || current.contentHash !== intent.contentHash);
+    if (!missing && !revisionChanged && !current.publicationHold && intent.indexPolicyVersion === 1) return intent;
+    if (['submitting', 'uncertain'].includes(intent.status)) {
+      return { ...intent, status: 'failed', updatedAt: now, result: { code: 'reconciliation_required', providerStatus: 'uncertain' } };
+    }
+    return { ...intent, status: missing ? 'skipped_closed' : 'skipped_stale', updatedAt: now };
+  });
   const activeSubmission = next.intents.find(({ status }) => status === 'submitting');
   if (activeSubmission) return { state: next, intent: activeSubmission, reason: 'resume' };
 

@@ -201,6 +201,7 @@ test('routes the verified bridge JPEG from the ordinary CLI stage to the image a
       writeFile(join(directory, 'publications.json'), JSON.stringify({ schemaVersion: 3, jobs: {} })),
     ]);
     const result = await runPublication({
+      checkSource: async () => 'active',
       request: {
         mode: 'controlled',
         jobId: job.id,

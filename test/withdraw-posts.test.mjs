@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { affectedSources, execute, plan, previousCatalog } from '../src/cli/withdraw-posts.mjs';
+import { affectedSources, execute, plan, previousCatalog, selectBatch } from '../src/cli/withdraw-posts.mjs';
 
 const repository = 'Example/Board';
 const job = 'gh_' + 'a'.repeat(24);
@@ -57,9 +57,14 @@ test('only newly added catalog exclusions still in effect qualify, even without 
   assert.deepEqual(plan({ ...event, current: snapshot() }), []);
 });
 
-test('a verified removal from the same healthy board selects the published receipt only once', () => {
+function confirmedClose() {
+  return { ...change(), shards: [[shard(1, 2), shard(-1, 2), shard(-1, 2)]], includeClosed: true };
+}
+
+test('a same-generation disappearance alone cannot distinguish a removal from a policy migration', () => {
   const event = change();
-  assert.deepEqual(plan(event), expected);
+  assert.deepEqual(plan(event), []);
+  assert.deepEqual(plan({ ...event, includeClosed: true }), []);
   assert.deepEqual(plan({ ...event, shards: [[shard(1, 2), shard(2), shard(1, 2)]] }), []);
 });
 
@@ -99,7 +104,7 @@ test('failed crawls, unhealthy sources and malformed snapshots fail closed', () 
   for (const phase of ['before', 'after', 'current']) {
     const event = change();
     event[phase].status.items[0].state = 'failed';
-    assert.deepEqual(plan(event), []);
+    assert.throws(() => plan(event));
     event[phase].status.totals.errors = 1;
     assert.throws(() => plan(event));
   }
@@ -109,19 +114,21 @@ test('failed crawls, unhealthy sources and malformed snapshots fail closed', () 
   assert.throws(() => plan({ ...change(), current: snapshot({ links: { [other]: fresh } }) }));
 });
 
-test('publisher push qualifies only when the row vanished in the push and stays absent and inactive', () => {
+test('publisher queue maintenance only qualifies with independently verified explicit exclusions', () => {
   const removedState = { before: state(), after: new Set() };
   const event = {
-    state: state(false), before: snapshot(), after: snapshot(), current: snapshot(), removedState,
+    state: state(false), before: snapshot(), after: snapshot(), current: snapshot({ excluded: true }), removedState,
   };
   assert.deepEqual(plan(event), expected);
+  assert.deepEqual(plan({ ...event, current: snapshot() }), []);
+  assert.deepEqual(plan({ ...event, current: snapshot(), includeClosed: true }), []);
   assert.deepEqual(plan({ ...event, state: state() }), []);
   assert.deepEqual(plan({ ...event, removedState: { ...removedState, after: new Set([job]) } }), []);
   assert.deepEqual(plan({ ...event, current: snapshot({ links: { [source]: other } }) }), []);
 });
 
 test('retained prior versions and reconciled receipts are deduplicated by channel and provider ID', () => {
-  const event = change();
+  const event = confirmedClose();
   const previous = { id: '40', status: 'reconciled' };
   const revision = { threads: { previous, cleanup: 'retained', replacement: receipt } };
   Object.assign(event.state.publications.jobs[job], {
@@ -139,7 +146,7 @@ test('one remote post attributed to two jobs blocks the plan', () => {
 });
 
 test('execution retries only transient errors once and treats repeated absence as terminal', async () => {
-  const posts = plan(change());
+  const posts = plan(confirmedClose());
   const calls = [];
   const waits = [];
   const handlers = { threads: async (channel, value) => {
@@ -156,7 +163,7 @@ test('execution retries only transient errors once and treats repeated absence a
 test('execution bounds persistent retries and keeps unsupported and blocked results distinct', async () => {
   for (const result of ['retry', 'deleted', 'blocked', 'unsupported']) {
     let calls = 0;
-    const observed = await execute(plan(change()), { threads: async () => { calls++; return result; } }, async () => {});
+    const observed = await execute(plan(confirmedClose()), { threads: async () => { calls++; return result; } }, async () => {});
     assert.deepEqual(observed, { threads: { [result]: 1 } });
     assert.equal(calls, result === 'retry' ? 2 : 1);
   }
@@ -203,4 +210,51 @@ test('refuse malformed previous aliases before comparing sibling records', () =>
   const event = change();
   delete event.before.aliases.ids[job];
   assert.throws(() => plan(event));
+});
+
+test('holds and changing IDs protect even a matching prior publication', () => {
+  for (let i = 0; i < 3; i++) {
+    const event = confirmedClose();
+    event.shards[0][i].items[0].publicationHold = true;
+    assert.deepEqual(plan(event), []);
+  }
+  const changed = confirmedClose();
+  changed.shards[0][1].items[0].id = fresh;
+  assert.deepEqual(plan(changed), []);
+  const current = { ...snapshot({ excluded: true }), holds: new Set([source.toLowerCase()]) };
+  assert.deepEqual(plan({ ...change(), after: snapshot({ excluded: true }), current }), []);
+  const sibling = confirmedClose();
+  sibling.before.aliases.ids['Another/Board#10'] = job;
+  sibling.current.holds = new Set(['another/board#10']);
+  assert.deepEqual(plan(sibling), []);
+});
+
+test('scheduled batches continue by stable job hash, preserving all receipts and skipping reopened jobs', () => {
+  const jobs = Array.from({ length: 12 }, (_, i) => 'gh_' + String(i).padStart(24, '0'));
+  const posts = jobs.flatMap(jobId => ['instagram', 'threads'].map(channel => ({ channel, receipt: { jobId } })));
+  const first = selectBatch(posts);
+  const second = selectBatch([...posts].reverse(), first.resumeAfter);
+  const last = selectBatch(posts, second.resumeAfter);
+  assert.equal(first.posts.length, 10);
+  assert.equal(second.posts.length, 10);
+  assert.equal(last.posts.length, 4);
+  assert.equal(last.resumeAfter, null);
+  assert.equal(new Set([...first.posts, ...second.posts, ...last.posts]).size, posts.length);
+  const reopened = second.posts[0].receipt.jobId;
+  const resume = selectBatch(posts.filter(p => p.receipt.jobId !== reopened), first.resumeAfter);
+  assert.ok(!resume.posts.some(p => p.receipt.jobId === reopened));
+  const before = 'a'.repeat(40);
+  const after = 'b'.repeat(40);
+  const prefix = 'catalog-cursor-v1-closed-' + before + '.' + after + '.';
+  assert.equal(previousCatalog(prefix + first.resumeAfter, 'closed', after), before);
+  assert.throws(() => previousCatalog(prefix + 'not-a-digest', 'closed', after));
+  assert.throws(() => previousCatalog(prefix + first.resumeAfter, 'removed', after));
+});
+
+test('Instagram, Stories and X always go to manual review, even if credentials are configured', async () => {
+  const posts = ['instagram', 'instagramStory', 'twitter'].map(channel => ({ channel, receipt: { jobId: job } }));
+  const reviews = [];
+  const result = await execute(posts, undefined, undefined, (post, reason) => reviews.push([post, reason]));
+  assert.deepEqual(result, { instagram: { unsupported: 1 }, instagramStory: { unsupported: 1 }, twitter: { unsupported: 1 } });
+  assert.deepEqual(reviews, posts.map(post => [post, 'unsupported']));
 });

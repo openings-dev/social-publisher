@@ -1,3 +1,4 @@
+import { sourceVerifier } from '../modules/data/verify-source.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -87,12 +88,18 @@ export async function runIntake({
       outputRoot: outputPath,
     })
     : undefined;
+  const checkSource = dependencies.checkSource ?? sourceVerifier(env.OPENINGS_SOURCE_TOKEN);
   const result = await processIntakeSnapshots({
     intakeState,
     queueState,
     publicationsState,
     snapshots,
-    publishBridge,
+    publishBridge: publishBridge && (async (input) => {
+      const { job } = input;
+      const state = await checkSource({ jobId: job.id, sourceId: job.sourceId, contentHash: job.contentHash, indexPolicyVersion: 1 }, job);
+      if (state !== 'active') throw new Error('Source not verified for publication');
+      return publishBridge(input);
+    }),
     enabledChannels: config.enabledChannels,
     instagramStoryEnabled: config.instagramStoryEnabled,
     maxBridgeAttempts,

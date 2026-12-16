@@ -1,3 +1,4 @@
+import { sourceVerifier } from '../modules/data/verify-source.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -92,10 +93,12 @@ export async function runMetaMigration({
   }));
   const deleteThreads = dependencies.deleteThreads;
 
+  const checkSource = sourceVerifier(env.OPENINGS_SOURCE_TOKEN);
   const migrated = [];
   const skipped = [];
   for (const jobId of parsed.jobIds) {
     const result = await migrateMetaPublication({
+      checkSource,
       queueState,
       publicationsState,
       currentSnapshot,

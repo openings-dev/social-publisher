@@ -1,3 +1,5 @@
+import { publicJob } from '../data/public-facts.mjs';
+import { formatSocialPost } from '../render/format-job.mjs';
 import { sha256 } from '../../shared/hash.mjs';
 
 const EXTENSIONS = Object.freeze({
@@ -23,6 +25,8 @@ export function toPlatformShadowEnvelope({ job, socialPost, artifacts }) {
   if (!Array.isArray(artifacts) || artifacts.length === 0) {
     throw new Error('Platform opening requires verified social media');
   }
+  job = publicJob(job);
+  socialPost = formatSocialPost(job);
   const platformArtifacts = artifacts.map((artifact) => {
     const extension = EXTENSIONS[artifact.mediaType];
     if (!extension || !/^[a-f0-9]{64}$/u.test(artifact.sha256)

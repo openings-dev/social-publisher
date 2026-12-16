@@ -7,7 +7,7 @@ import {
 } from '../src/modules/push/push-orchestrator.mjs';
 import { createPushState, ingestPushSnapshots } from '../src/modules/push/push-state.mjs';
 
-const job = { id: 'gh_abcdefabcdefabcdefabcdef', sourceId: 'source#1', title: 'Platform Engineer', createdAt: '2026-09-16T12:00:00.000Z', contentHash: 'c'.repeat(64), issueState: 'open' };
+const job = { id: 'gh_abcdefabcdefabcdefabcdef', sourceId: 'source#1', title: 'Platform Engineer', createdAt: '2026-09-16T12:05:00.000Z', contentHash: 'c'.repeat(64), issueState: 'open' };
 const snapshot = (commit, jobs, generatedAt) => ({ commit, generatedAt, dataHash: commit[0].repeat(64), jobsById: new Map(jobs.map((item) => [item.id, item])) });
 
 function queuedState({ dailyCap = 10, maxAgeHours = 24 } = {}) {

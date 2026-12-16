@@ -61,7 +61,7 @@ jobs:
           echo "commit=$(cat "$RUNNER_TEMP/catalog-revision")" >> "$GITHUB_OUTPUT"
       - name: Look up the last verified source revision without restoring any files
         id: checkpoint
-        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}/catalog-revision
@@ -70,8 +70,7 @@ jobs:
           lookup-only: true
       - name: Verify withdrawal rules offline
         run: node --test test/post-coverage.test.mjs test/withdraw-*.test.mjs
-      - name: Count historical receipts without taking action
-        if: github.event_name == 'workflow_dispatch'
+      - name: Audit receipts and flag edited or suspended listings without taking action
         run: node src/cli/audit-post-coverage.mjs
       - name: Match only changes from this event
         id: preview
@@ -91,12 +90,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check accounts or withdraw verified publications
+        id: withdrawal
         if: >-
           (github.event_name == 'workflow_dispatch' && inputs.check_accounts) ||
           (github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
            (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed'))
         env:
           PREVIOUS_CATALOG: ${{ steps.checkpoint.outputs.cache-matched-key }}
+          PREVIEW_BATCH: ${{ steps.preview.outputs.batch }}
           CHECKED_REVISION: ${{ steps.revision.outputs.commit }}
           BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
@@ -105,10 +106,6 @@ jobs:
           MASTODON_BASE_URL: ${{ secrets.MASTODON_BASE_URL }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_WITHDRAWAL_TOKEN }}
           THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
-          INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN }}
-          INSTAGRAM_FACEBOOK_USER_ID: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ID }}
-          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
-          META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_API_ORIGIN: ${{ secrets.LINKEDIN_API_ORIGIN }}
           LINKEDIN_API_VERSION: ${{ secrets.LINKEDIN_API_VERSION }}
@@ -119,11 +116,12 @@ jobs:
           else
             node src/cli/withdraw-posts.mjs --apply
           fi
-      - name: Remember only the inspected catalog revision
+      - name: Remember the verified cursor and resume large batches on subsequent schedules
         if: >-
-          (github.event_name == 'workflow_run' && steps.checkpoint.outputs.cache-hit != 'true') ||
-          (github.event_name == 'workflow_dispatch' && !steps.checkpoint.outputs.cache-matched-key)
+          (success() || steps.withdrawal.outputs.review_recorded == 'true') && !cancelled() &&
+          ((steps.preview.outputs.checkpoint && steps.checkpoint.outputs.cache-hit != 'true') ||
+          (github.event_name == 'workflow_dispatch' && !steps.checkpoint.outputs.cache-matched-key))
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}/catalog-revision
-          key: ${{ env.CURSOR_PREFIX }}${{ steps.revision.outputs.commit }}
+          key: ${{ env.CURSOR_PREFIX }}${{ steps.preview.outputs.checkpoint || steps.revision.outputs.commit }}

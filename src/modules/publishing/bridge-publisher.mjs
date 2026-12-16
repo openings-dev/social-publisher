@@ -70,6 +70,9 @@ export function createBridgePublisher({
     throw new Error('Instagram feed media kind is invalid');
   }
   return async function publishBridge({ job, reason, direction = defaultArtworkDirection(job.id) }) {
+    if (job.factualVersion === 1) {
+      throw new Error('Factual jobs need verified R2 media. Legacy deployment is disabled for those jobs.');
+    }
     const artifacts = await renderBridgeArtifacts(job, {
       wordmarkSvg,
       outputRoot,

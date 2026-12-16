@@ -21,8 +21,8 @@ test('editorial variants use the exact web palette and keep a contrasting plain 
     const svg = concepts.createConceptPosterSvg(PREVIEW_SAMPLES[1].job, { direction, format: 'feed', wordmarkSvg });
     assert.ok(svg.includes(`<rect width="1080" height="1350" fill="${color}"/>`), direction);
     assert.ok(svg.includes('data-block="action"'), `${direction}: plain action`);
-    assert.ok(svg.includes('$60–$110'));
-    assert.ok(svg.includes('per hour · USD'));
+    assert.ok(!svg.includes('$60–$110'));
+    assert.ok(!svg.includes('per hour · USD'));
     assert.ok(svg.includes('data-safe="108,144,864,1062"'));
   }
 });
@@ -48,8 +48,8 @@ test('Story separates work model and location, and makes its action readable', (
     assert.match(svg, /font-size="44"[^>]*>Brazil · South America<\/text>/u);
     assert.match(svg, /font-size="48"[^>]*>→ Link in bio<\/text>/u);
     assert.match(svg, /data-block="action"/u);
-    assert.ok(svg.includes('$60–$110'));
-    assert.ok(svg.includes('per hour · USD'));
+    assert.ok(!svg.includes('$60–$110'));
+    assert.ok(!svg.includes('per hour · USD'));
     assert.equal(svg.includes('From '), false);
   }
 });

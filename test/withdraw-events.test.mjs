@@ -85,3 +85,68 @@ test('independent catalog cursor catches a missed exclusion even with an unchang
   assert.equal(preview('workflow_run', event, start, last), 'matched=0');
   assert.equal(preview('repository_dispatch', dispatch), 'matched=0');
 });
+
+test('large closed groups resume with a fresh catalog check and only opaque manual references', t => {
+  const root = mkdtempSync(join(tmpdir(), 'publisher-batches-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const data = join(root, 'dependencies/data-pipeline');
+  mkdirSync(data, { recursive: true });
+  for (const dir of [root, data]) git(dir, 'init', '--quiet', '-b', 'main');
+  const api = 'snapshots/opportunities/api/';
+  const sources = Array.from({ length: 8 }, (_, i) => ({
+    sourceId: repository + '#' + (i + 1),
+    id: 'gh_' + String(i).padStart(24, '0'),
+    issueState: 'open',
+  }));
+  const shard = 'snapshots/opportunities/countries/br/repositories/example-jobs';
+  function snapshot(items) {
+    const ids = [other, ...items.filter(i => i.issueState === 'open' && !i.publicationHold).map(i => i.id)];
+    write(data, api + 'manifest', { dataHash: hash, totals: { openOpportunities: ids.length, repositories: 1 } });
+    write(data, api + 'job-ids', { ids });
+    write(data, api + 'aliases', { ids: Object.fromEntries(ids.map(id => [id, id])) });
+    write(data, api + 'status', { totals: { errors: 0 }, items: [{ repository, state: 'healthy' }] });
+    write(data, 'src/modules/catalog/repositories', { repositories: [{ repository }] });
+    write(data, shard, { repository, totals: { opportunities: items.length }, items });
+    return commit(data, '.');
+  }
+  const start = snapshot(sources);
+  const until = snapshot(sources.map((s, i) => i === 0
+    ? { ...s, publicationHold: true } : { ...s, issueState: 'closed' }));
+  const items = sources.map(({ id, sourceId }, i) => ({ jobId: id, sourceId, instagram: {
+    status: 'published', result: { id: String(i + 1), status: 'published', url: 'https://instagram.com/p/Reel' + i },
+  } }));
+  write(root, 'state/queue', { schemaVersion: 3, items });
+  write(root, 'state/publications', { schemaVersion: 3, jobs: {} });
+  write(root, 'state/intake', { schemaVersion: 3, removedJobs: [] });
+  const head = commit(root, 'state');
+  write(root, 'event', { repository: { full_name: publisher },
+    workflow_run: { name: 'Publish social jobs', event: 'schedule', conclusion: 'success',
+      head_repository: { full_name: publisher }, head_branch: 'main', head_sha: head } });
+  const summary = join(root, 'summary');
+  const output = join(root, 'outputs');
+  function run(cursor, batch) {
+    writeFileSync(output, '');
+    execFileSync(process.execPath, [cli, batch ? '--apply' : '--preview'], { cwd: root, stdio: 'pipe', env: {
+      PATH: process.env.PATH, GITHUB_EVENT_NAME: 'workflow_run', GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: summary,
+      GITHUB_EVENT_PATH: join(root, 'event.json'), GITHUB_REF: 'refs/heads/main', GITHUB_REPOSITORY: publisher,
+      GITHUB_OUTPUT: output, PREVIOUS_CATALOG: 'catalog-cursor-v1-closed-' + cursor, PREVIEW_BATCH: batch,
+      SOCIAL_WITHDRAWAL_MODE: 'closed', CATALOG_BASELINE: start, PUBLISHER_BASELINE: head,
+    } });
+    return Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').map(s => s.split('=')));
+  }
+  const first = run(start);
+  assert.equal(first.matched, '5');
+  assert.ok(first.checkpoint.startsWith(start + '.' + until + '.'));
+  assert.throws(() => run(start, '0'.repeat(64)));
+  run(start, first.batch);
+  const second = run(first.checkpoint);
+  assert.equal(second.matched, '2');
+  assert.equal(second.checkpoint, until);
+  run(first.checkpoint, second.batch);
+  const text = readFileSync(summary, 'utf8');
+  assert.doesNotMatch(text, /gh_|http|Reel/u);
+  assert.equal(new Set(text.match(/[0-9a-f]{24}/gu)).size, 7);
+  snapshot(sources);
+  assert.equal(run(first.checkpoint).matched, '0');
+  assert.throws(() => run(first.checkpoint, second.batch));
+});

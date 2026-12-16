@@ -1,3 +1,4 @@
+import { sha256 } from '../src/shared/hash.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -86,13 +87,13 @@ test('prepares one immutable owner, exact handoff, and checkpoint before archive
   assert.equal(result.mediaOwner.preparedAt, preparedAt);
   assert.equal(result.mediaOwner.expiresAt, expiresAt);
   assert.equal(result.mediaOwner.canonical.title, 'Software Engineer');
-  assert.equal(result.mediaOwner.canonical.summary, 'Authoritative description.');
+  assert.equal(result.mediaOwner.canonical.summary, 'Software Engineer');
   assert.equal(result.mediaOwner.socialTitle, 'Software Engineer');
   assert.deepEqual(result.mediaOwner.files.map(({ role, fileName, renderVersion }) => ({ role, fileName, renderVersion })), [
     { role: 'opengraph', fileName: 'opengraph-image.png', renderVersion: '2' },
     { role: 'instagram-feed', fileName: 'instagram-image.jpg', renderVersion: '7' },
   ]);
-  assert.deepEqual(calls, ['metadata', 'content', 'render:Authoritative description.', 'checkpoint']);
+  assert.deepEqual(calls, ['metadata', 'content', 'render:Software Engineer', 'checkpoint']);
   assert.equal(result.preparationDirectory, join(outputRoot, 'openings-media-owner', result.requestDigest));
   assert.equal(result.handoffPath, join(result.preparationDirectory, 'handoff.json'));
   const handoff = JSON.parse(await readFile(result.handoffPath, 'utf8'));
@@ -141,7 +142,7 @@ test('requires the existing Story MP4 and preserves checkpoint failures without 
     },
     dependencies: dependencies(calls, { story: true }),
   }), /queue checkpoint failed/u);
-  assert.deepEqual(calls, ['metadata', 'content', 'render:Authoritative description.', 'story']);
+  assert.deepEqual(calls, ['metadata', 'content', 'render:Software Engineer', 'story']);
   const savedOwner = persistedQueue.items[0].mediaOwner;
   const finalized = join(outputRoot, 'openings-media-owner', savedOwner.requestDigest);
   assert.deepEqual(JSON.parse(await readFile(join(finalized, 'handoff.json'), 'utf8')).envelope, savedOwner.envelope);
@@ -296,4 +297,31 @@ test('fails closed when required Story output is absent or finalized bytes chang
         byteSize: 100, mediaType: format[0], width: format[1], height: format[2], renderVersion: format[3] };
     } },
   }), /changed after finalization/u);
+});
+
+test('factual entity revisions bind the full public job without changing the issue digest', async t => {
+  const outputRoot = await mkdtemp(join(tmpdir(), 'openings-owner-factual-'));
+  t.after(() => rm(outputRoot, { recursive: true, force: true }));
+  const facts = { ...job, factualVersion: 1, description: job.title };
+  const digest = sha256(JSON.stringify(facts));
+  const input = {
+    queueState: queued(), currentSnapshot: { ...snapshot, jobsById: new Map([[jobId, { ...facts, freshness: { ageDays: 3 } }]]) },
+    gatewayOrigin: 'https://media.openings.dev', expiresAt, outputRoot, wordmarkSvg: '<svg/>',
+    now: () => new Date(preparedAt),
+    dependencies: {
+      ...dependencies([]),
+      readMetadata: async () => ({ ...metadata, entityRevision: digest, entityContentSha256: digest }),
+      readContent: async () => facts,
+    },
+  };
+  const { queueState, mediaOwner } = await prepareNextOpeningsMediaOwner(input);
+  assert.equal(mediaOwner.contentHash, job.contentHash);
+  assert.equal(mediaOwner.entityRevision, digest);
+  assert.doesNotThrow(() => validateQueueState(queueState));
+  const tampered = structuredClone(queueState);
+  tampered.items[0].mediaOwner.contentHash = '1'.repeat(64);
+  assert.throws(() => validateQueueState(tampered), /owner contract/u);
+  await assert.rejects(prepareNextOpeningsMediaOwner({
+    ...input, dependencies: { ...input.dependencies, readContent: async () => ({ ...facts, title: 'Drift' }) },
+  }), /identity changed/u);
 });

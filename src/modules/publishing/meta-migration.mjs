@@ -49,6 +49,7 @@ export function parseMetaMigrationRequest({ jobIds, confirmation } = {}) {
 
 export async function migrateMetaPublication({
   queueState,
+  checkSource,
   publicationsState,
   currentSnapshot,
   jobId,
@@ -100,6 +101,7 @@ export async function migrateMetaPublication({
 
   const result = await processOnePublication({
     queueState: resetQueue,
+    checkSource,
     publicationsState: publications,
     currentSnapshot,
     publishBridge,

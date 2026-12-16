@@ -65,3 +65,13 @@ test('rejects failed crawls, empty feeds and mismatched records', () => {
     assert.throws(() => audit(data));
   }
 });
+
+test('the manifest distinguishes active repositories from all monitored communities', () => {
+  const data = sample();
+  data.status.items.push({ repository: 'silent/jobs', state: 'no-openings' });
+  data.manifest.totals.communities = 2;
+  data.status.totals.communities = 2;
+  assert.equal(audit(data).historicalReceipts, 1);
+  data.status.items.pop();
+  assert.throws(() => audit(data));
+});

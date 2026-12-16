@@ -1,14 +1,8 @@
+import { publicJob } from '../data/public-facts.mjs';
 import { buildCanonicalJobUrl } from '../../shared/job-id.mjs';
 
 const MAX_POST_GRAPHEMES = 300;
 const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-const PERIOD_LABELS = Object.freeze({
-  hour: 'hour',
-  day: 'day',
-  week: 'week',
-  month: 'month',
-  year: 'year',
-});
 const STACK_HASHTAGS = new Map([
   ['android', 'Android'],
   ['angular', 'Angular'],
@@ -62,53 +56,6 @@ function truncateGraphemes(value, limit) {
   return `${parts.slice(0, limit - 1).join('')}…`;
 }
 
-function isPositiveNumber(value) {
-  return typeof value === 'number' && Number.isFinite(value) && value > 0;
-}
-
-function formatMoney(value, currency) {
-  try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency,
-      currencyDisplay: 'narrowSymbol',
-      maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
-    }).format(value).replace(/\s+/g, '');
-  } catch {
-    return null;
-  }
-}
-
-export function formatSalary(salary) {
-  if (!salary || typeof salary.currency !== 'string' || !PERIOD_LABELS[salary.period]) {
-    return null;
-  }
-  const minimum = isPositiveNumber(salary.min) ? salary.min : null;
-  const maximum = isPositiveNumber(salary.max) ? salary.max : null;
-  if (minimum === null && maximum === null) {
-    return null;
-  }
-  if (minimum !== null && maximum !== null && minimum > maximum) {
-    return null;
-  }
-  const period = PERIOD_LABELS[salary.period];
-  const formattedMinimum = minimum === null ? null : formatMoney(minimum, salary.currency);
-  const formattedMaximum = maximum === null ? null : formatMoney(maximum, salary.currency);
-  if ((minimum !== null && !formattedMinimum) || (maximum !== null && !formattedMaximum)) {
-    return null;
-  }
-  if (formattedMinimum && formattedMaximum) {
-    if (minimum === maximum) {
-      return `${formattedMinimum}/${period}`;
-    }
-    return `${formattedMinimum}–${formattedMaximum}/${period}`;
-  }
-  if (formattedMinimum) {
-    return `From ${formattedMinimum}/${period}`;
-  }
-  return `Up to ${formattedMaximum}/${period}`;
-}
-
 function usableValue(value) {
   if (typeof value !== 'string') {
     return null;
@@ -154,11 +101,11 @@ function selectStackHashtag(tags) {
   return null;
 }
 
-function composePost({ title, metadataLine, salaryLine, canonicalUrl, hashtags }) {
+function composePost({ title, metadataLine, canonicalUrl, hashtags }) {
   const paragraphs = [
     'New job on openings.dev',
     title,
-    [metadataLine, salaryLine].filter(Boolean).join('\n'),
+    metadataLine,
     `View the listing:\n${canonicalUrl}`,
     hashtags,
   ].filter(Boolean);
@@ -167,18 +114,14 @@ function composePost({ title, metadataLine, salaryLine, canonicalUrl, hashtags }
 
 function fitPost(title, fields, maxGraphemes) {
   let metadataLine = fields.metadataLine;
-  let salaryLine = fields.salaryLine;
   const minimumTitleLength = Math.min(24, countGraphemes(title));
 
   while (countGraphemes(composePost({
     ...fields,
     title: truncateGraphemes(title, minimumTitleLength),
     metadataLine,
-    salaryLine,
   })) > maxGraphemes) {
-    if (salaryLine) {
-      salaryLine = null;
-    } else if (metadataLine) {
+    if (metadataLine) {
       metadataLine = null;
     } else {
       break;
@@ -194,7 +137,6 @@ function fitPost(title, fields, maxGraphemes) {
       ...fields,
       title: truncateGraphemes(title, middle),
       metadataLine,
-      salaryLine,
     });
     if (countGraphemes(candidate) <= maxGraphemes) {
       best = middle;
@@ -205,11 +147,11 @@ function fitPost(title, fields, maxGraphemes) {
   }
 
   const fittedTitle = truncateGraphemes(title, best);
-  const text = composePost({ ...fields, title: fittedTitle, metadataLine, salaryLine });
+  const text = composePost({ ...fields, title: fittedTitle, metadataLine });
   if (countGraphemes(text) > maxGraphemes) {
     throw new Error('Required social post content exceeds the provider limit');
   }
-  return { text, title: fittedTitle, metadataLine, salaryLine };
+  return { text, title: fittedTitle, metadataLine };
 }
 
 export function formatSocialPost(job, { origin, maxGraphemes = MAX_POST_GRAPHEMES } = {}) {
@@ -219,13 +161,13 @@ export function formatSocialPost(job, { origin, maxGraphemes = MAX_POST_GRAPHEME
   if (!Number.isInteger(maxGraphemes) || maxGraphemes < 1 || maxGraphemes > MAX_POST_GRAPHEMES) {
     throw new Error('maxGraphemes must be a positive integer within the provider limit');
   }
+  job = publicJob(job);
   const originalTitle = (job.socialTitle ?? job.title).trim();
   const canonicalUrl = buildCanonicalJobUrl(job.id, origin);
   const metadataLine = formatMetadataLine(job);
-  const salaryLine = formatSalary(job.salary);
   const stackHashtag = selectStackHashtag(job.tags);
   const hashtags = ['#TechJobs', stackHashtag].filter(Boolean).join(' ');
-  const fitted = fitPost(originalTitle, { metadataLine, salaryLine, canonicalUrl, hashtags }, maxGraphemes);
+  const fitted = fitPost(originalTitle, { metadataLine, canonicalUrl, hashtags }, maxGraphemes);
   return Object.freeze({
     ...fitted,
     canonicalUrl,

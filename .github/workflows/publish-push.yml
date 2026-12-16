@@ -160,7 +160,7 @@ jobs:
           echo "job_id=$job_id" >> "$GITHUB_OUTPUT"
 
       - name: Checkpoint push intent before the provider request
-        if: steps.prepare.outputs.job_id != ''
+        if: env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'canary'
         run: |
           git -C "$PUSH_STATE_PATH" add -- state/push.json
           if git -C "$PUSH_STATE_PATH" diff --cached --quiet; then exit 0; fi
@@ -176,6 +176,7 @@ jobs:
       - name: Send one push request
         if: steps.prepare.outputs.job_id != ''
         env:
+          OPENINGS_SOURCE_TOKEN: ${{ github.token }}
           PUSH_TEST_SUBSCRIPTION_IDS: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'canary') && inputs.subscription_ids || '' }}
         run: npm run push -- --mode deliver --data "$DATA_PATH" --state "$PUSH_STATE_PATH/state"
 

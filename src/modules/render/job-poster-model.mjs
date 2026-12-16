@@ -1,9 +1,9 @@
-import { formatSalary } from './format-job.mjs';
+import { publicField, publicJob } from '../data/public-facts.mjs';
 
 export const ARTWORK_VERSION = 4;
 export const ARTWORK_ROTATION = Object.freeze(['night', 'editorial', 'night', 'lavender', 'night', 'peach']);
 export const ARTWORK_DIRECTIONS = Object.freeze(['night', 'editorial', 'lavender', 'peach']);
-const KEYS = ['version', 'direction', 'title', 'company', 'mode', 'place', 'salary', 'period'];
+const KEYS = ['version', 'direction', 'title', 'company', 'mode', 'place'];
 
 export function artworkAt(index) {
   if (!Number.isSafeInteger(index) || index < 0) throw new Error('Artwork sequence must be a non-negative integer');
@@ -29,11 +29,13 @@ export function validateArtworkModel(model) {
     if (typeof model[key] !== 'string' || model[key].length > (key === 'title' ? 800 : 220)
       || /[\u0000-\u001F\u007F]/u.test(model[key])) throw new Error(`Artwork ${key} is invalid`);
   }
+  if (['company', 'title', 'place', 'mode'].some(key => model[key] && !publicField(model[key]))) throw new Error('Unsafe artwork');
   if (!model.title.trim()) throw new Error('Artwork title is required');
   return Object.freeze(model);
 }
 
 export function createArtworkModel(job, { direction = defaultArtworkDirection(job.id) } = {}) {
+  job = publicJob(job);
   const company = useful(job.companyName).slice(0, 220);
   const resolvedSocialTitle = useful(job.socialTitle);
   let title = resolvedSocialTitle || useful(job.title).replace(/\s*\|\s*/gu, '—') || 'Open role';
@@ -47,11 +49,7 @@ export function createArtworkModel(job, { direction = defaultArtworkDirection(jo
   }
   const locations = [job.country, job.region].map(useful).filter(value => value && !/^(remote|remoto)$/iu.test(value));
   const place = [...new Map(locations.map(value => [value.toLowerCase(), value])).values()].join(' · ').slice(0, 220);
-  const salary = formatSalary(job.salary);
-  return validateArtworkModel({ version: ARTWORK_VERSION, direction, title: title.slice(0, 800), company, mode, place,
-    salary: salary?.replace(/\/(hour|day|week|month|year)$/u, '') || '',
-    period: salary ? `per ${job.salary.period} · ${job.salary.currency}` : '',
-  });
+  return validateArtworkModel({ version: ARTWORK_VERSION, direction, title: title.slice(0, 800), company, mode, place });
 }
 
 export function encodeArtworkModel(model) {
