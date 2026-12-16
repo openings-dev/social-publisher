@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "0bc54adf7dd252fb0ba5ed75d5229797f0286818",
-    "generatedAt": "2026-12-16T05:26:26.047Z",
-    "dataHash": "1dc5a19b6ff1b616b6ccefe38d46843122ebe190614706cbafd8c3fb9c9ee6c1"
+    "commit": "333c902114d2cc7bb4e72e47d09004e20f4c732b",
+    "generatedAt": "2026-12-16T23:40:06.372Z",
+    "dataHash": "faeb37431ce2af4a58e8ba5d220f4d05e1c59fc5f23cbf308486e6027f52e316"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -15782,6 +15782,31 @@
       "attempts": 0,
       "firstSubmittedAt": null,
       "updatedAt": "2026-12-16T23:12:03.235Z",
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_c0d2ff9c8abdd704da68ba12",
+      "sourceId": "DevOps-Brasil/Vagas#510",
+      "dataCommit": "333c902114d2cc7bb4e72e47d09004e20f4c732b",
+      "dataHash": "faeb37431ce2af4a58e8ba5d220f4d05e1c59fc5f23cbf308486e6027f52e316",
+      "contentHash": "166c4414930cf434375b2f78480a6ef4431b5361116a2fa32806348409592e2c",
+      "sourceCreatedAt": "2026-12-16T21:12:16Z",
+      "createdAt": "2026-12-16T23:40:06.372Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "c59faa11-eb61-4a72-a508-e5d7f315fde3",
+      "indexPolicyVersion": 1,
+      "payload": {
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_c0d2ff9c8abdd704da68ba12"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
       "retryAfter": null,
       "result": null
     }
