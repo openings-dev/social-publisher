@@ -1,11 +1,10 @@
-import { HeadObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { HeadObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 
 import { sha256 } from '../../shared/hash.mjs';
+import { createOpeningsR2Client, MAX_ACTIVE_OBJECTS, MAX_RETAINED_BYTES, observeCapacity } from './openings-r2-store.mjs';
 
 const MAX_RUN_BYTES = 32 * 1024 * 1024;
-const MAX_RETAINED_BYTES = 512 * 1024 * 1024;
-const MAX_ACTIVE_OBJECTS = 1_000;
 const MAX_RUN_STORAGE_OPERATIONS = 22;
 
 function fail(message) {
@@ -23,23 +22,6 @@ function precondition(error) {
 function matches(head, asset) {
   return head?.ContentLength === asset.byteSize && head?.ContentType === 'image/jpeg'
     && head?.Metadata?.sha256 === asset.sha256;
-}
-
-async function observeCapacity(storage, bucket) {
-  const result = await storage.send(new ListObjectsV2Command({ Bucket: bucket, MaxKeys: MAX_ACTIVE_OBJECTS }));
-  if (!result || result.IsTruncated === true || (result.Contents !== undefined && !Array.isArray(result.Contents))) {
-    fail('Editorial R2 bounded observation could not establish safe capacity');
-  }
-  const contents = result.Contents ?? [];
-  let retainedBytes = 0;
-  for (const object of contents) {
-    if (typeof object?.Key !== 'string' || !Number.isSafeInteger(object.Size) || object.Size < 0) {
-      fail('Editorial R2 bounded observation could not establish safe capacity');
-    }
-    retainedBytes += object.Size;
-    if (!Number.isSafeInteger(retainedBytes)) fail('Editorial R2 bounded observation could not establish safe capacity');
-  }
-  return { activeObjectCount: contents.length, retainedBytes };
 }
 
 function validateCapacity(capacity, missingAssets) {
@@ -111,7 +93,7 @@ export async function publishEditorialAssetsToR2({
     const objectKey = `${prefix}/${fileName}`;
     return { body, byteSize: body.byteLength, sha256: sha256(body), objectKey, url: `${origin.origin}/${objectKey}` };
   });
-  const storage = client ?? new S3Client({ region: config.region, endpoint: config.endpoint, credentials: config.credentials });
+  const storage = client ?? createOpeningsR2Client(config);
   const capacity = await observeCapacity(storage, config.bucket);
   const missingAssets = [];
   for (const asset of assets) {

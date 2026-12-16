@@ -273,31 +273,6 @@ jobs:
           git commit -m 'chore(state): claim Cloudflare Mastodon ownership [skip ci]'
           git push origin "HEAD:refs/heads/${STATE_REF}"
 
-      - name: Clean up consumed Instagram media before admitting new uploads
-        id: r2_cleanup
-        if: steps.preflight.outputs.should_run == 'true' && env.RUN_MODE == 'scheduled' && env.SOCIAL_AUTO_PUBLISH == 'true' && env.OPENINGS_R2_ENABLED == 'true'
-        env:
-          OPENINGS_R2_ACCESS_KEY_ID: ${{ secrets.OPENINGS_R2_ACCESS_KEY_ID }}
-          OPENINGS_R2_SECRET_ACCESS_KEY: ${{ secrets.OPENINGS_R2_SECRET_ACCESS_KEY }}
-        run: |
-          mkdir -p .tmp
-          node src/cli/cleanup-r2.mjs --state state --apply | tee .tmp/r2-cleanup-summary.json
-          {
-            echo '### R2 media cleanup'
-            echo '```json'
-            cat .tmp/r2-cleanup-summary.json
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Checkpoint verified R2 deletions even after partial failure
-        if: always() && steps.r2_cleanup.outcome != 'skipped' && steps.r2_cleanup.outcome != ''
-        run: |
-          if [[ ! -f state/r2-cleanup.json ]]; then exit 0; fi
-          git add -- state/r2-cleanup.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore(state): record verified R2 cleanup [skip ci]'
-          git push origin "HEAD:refs/heads/${STATE_REF}"
-
       - name: Publish at most one queued job
         id: publication
         if: steps.preflight.outputs.should_run == 'true' && (env.RUN_MODE == 'scheduled' || env.RUN_MODE == 'controlled')

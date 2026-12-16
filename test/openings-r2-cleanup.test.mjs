@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import { sha256 } from '../src/shared/hash.mjs';
 import { runR2Cleanup } from '../src/cli/cleanup-r2.mjs';
 import { cleanupCompletedR2Media, planCompletedR2Cleanup } from '../src/modules/publishing/openings-r2-cleanup.mjs';
 import { buildOpeningsR2Manifest, updateOpeningsR2Consumer, updateOpeningsR2FileState } from '../src/modules/publishing/openings-r2-manifest.mjs';
@@ -85,7 +86,7 @@ test('verifies immutable bytes before deletion and confirms absence before check
     head: async () => { calls.push('head'); if (absent) throw notFound(); return { ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
     remove: async () => { calls.push('remove'); absent = true; },
   };
-  const result = await cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, storage, now, apply: true,
+  const result = await cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, storage, now, apply: true, confirmation: plan([item()]).confirmation,
     checkpoint: async () => { calls.push('checkpoint'); } });
   assert.deepEqual(calls, ['head', 'remove', 'head', 'checkpoint']);
   assert.equal(result.summary.deleted, 1); assert.equal(result.summary.freedBytes, 100);
@@ -93,15 +94,15 @@ test('verifies immutable bytes before deletion and confirms absence before check
 });
 
 test('reconciles an already absent object without another deletion', async () => {
-  const result = await cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true,
+  const result = await cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
     storage: { head: async () => { throw notFound(); }, remove: () => assert.fail('already absent') } });
   assert.equal(result.summary.alreadyAbsent, 1); assert.equal(result.summary.deleted, 0);
 });
 
 test('never deletes mismatched objects or checkpoints an unverified deletion', async () => {
-  await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true,
+  await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
     storage: { head: async () => ({ ContentLength: 999 }), remove: () => assert.fail('mismatch') } }), /immutable manifest/u);
-  await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true,
+  await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
     storage: { head: async () => ({ ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }), remove: async () => {} },
     checkpoint: () => assert.fail('unverified deletion') }), /verify deletion/u);
 });
@@ -114,7 +115,7 @@ test('CLI defaults to dry run without credentials and saves partial receipts bef
   assert.equal(dry.summary.outcome, 'dry_run'); assert.equal(dry.summary.selected, 2);
   await assert.rejects(runR2Cleanup({ args: ['--state', directory, '--apply'], env: {}, log: () => {} }), /disabled/u);
   const absent = new Set();
-  await assert.rejects(runR2Cleanup({ args: ['--state', directory, '--apply'], env: { OPENINGS_R2_ENABLED: 'true', SOCIAL_AUTO_PUBLISH: 'true' }, log: () => {},
+  await assert.rejects(runR2Cleanup({ args: ['--state', directory, '--apply'], env: { OPENINGS_R2_ENABLED: 'true', R2_CLEANUP_CONFIRMATION: dry.summary.confirmation }, log: () => {},
     dependencies: { now, config, storage: {
       head: async (key) => { if (absent.has(key)) throw notFound(); if (key.includes('000000000000000000000001')) throw new Error('provider unavailable');
         return { ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } }; },
@@ -122,4 +123,67 @@ test('CLI defaults to dry run without credentials and saves partial receipts bef
     } } }), /provider unavailable/u);
   const receipts = JSON.parse(await readFile(join(directory, 'r2-cleanup.json'), 'utf8'));
   assert.equal(Object.keys(receipts.deleted).length, 1);
+});
+
+test('a preview binds approval to the exact files without exposing paths or publication IDs', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'openings-approval-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const setQueue = items => writeFile(join(directory, 'queue.json'), JSON.stringify(queue(items)));
+  await setQueue([item(0), item(1, 'social-video')]);
+  const state = ['--state', directory];
+  const args = [...state, '--apply'];
+  const env = { OPENINGS_R2_ENABLED: 'true' };
+  const forbidden = () => assert.fail('no storage request before approval');
+  const dependencies = { config, now, storage: { head: forbidden, remove: forbidden } };
+  const log = () => {};
+  const run = (values = {}) => runR2Cleanup({ args, env: { ...env, ...values }, log, dependencies });
+  const dry = await runR2Cleanup({ args: state, env: {}, dependencies, log });
+  const { confirmation } = dry.summary;
+  assert.match(confirmation, /^CLEANUP_[a-f0-9]{64}$/u);
+  assert.equal(dry.summary.selectedBytes, 200);
+  assert.equal(dry.summary.images, 1);
+  assert.equal(dry.summary.videos, 1);
+  assert.doesNotMatch(JSON.stringify(dry.summary), /gh_|openings\/jobs|provider-id/u);
+  await assert.rejects(run({ SOCIAL_AUTO_PUBLISH: 'true' }), /confirmation/u);
+  await assert.rejects(run({ R2_CLEANUP_CONFIRMATION: 'CLEANUP_' + '0'.repeat(64) }), /confirmation/u);
+  const approved = { R2_CLEANUP_CONFIRMATION: confirmation };
+  const dispatch = { GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: 'openings-dev/social-publisher',
+    GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/main', GITHUB_RUN_ATTEMPT: '1' };
+  for (const override of [{ GITHUB_EVENT_NAME: 'schedule' }, { GITHUB_REF: 'refs/heads/test' },
+    { GITHUB_REPOSITORY: 'fork/social-publisher' }, { GITHUB_RUN_ATTEMPT: '2' }]) {
+    await assert.rejects(run({ ...approved, ...dispatch, ...override }), /dispatch/u);
+  }
+  await setQueue([item(0), item(2, 'social-video')]);
+  await assert.rejects(run(approved), /confirmation/u);
+  await setQueue([]);
+  const none = await runR2Cleanup({ args: state, env: {}, dependencies, log });
+  assert.equal(none.summary.confirmation, null);
+  await assert.rejects(run(approved), /confirmation/u);
+  await setQueue([item(0), item(1, 'social-video')]);
+  dependencies.storage.head = async () => { throw notFound(); };
+  const applied = await run({ ...approved, ...dispatch });
+  assert.equal(applied.summary.alreadyAbsent, 2);
+  await assert.rejects(run(approved), /confirmation/u);
+});
+
+test('rejects misleading temporary filenames and inconclusive object lookups', async () => {
+  const candidate = item();
+  const manifest = { ...candidate.r2Media };
+  delete manifest.manifestDigest;
+  const file = manifest.files[0];
+  file.fileName = 'opengraph-image.png';
+  file.objectKey = file.objectKey.replace('instagram-image.jpg', file.fileName);
+  file.url = origin + '/' + file.objectKey;
+  candidate.r2Media.manifestDigest = sha256(JSON.stringify(manifest));
+  assert.equal(plan([candidate]).files.length, 0);
+  for (const head of [async () => undefined, async () => null, async () => {
+    throw Object.assign(new Error('check failed'), { name: 'NotFound', $metadata: { httpStatusCode: 403 } });
+  }, async () => {
+    throw Object.assign(new Error('wrong bucket'), { name: 'NoSuchBucket', $metadata: { httpStatusCode: 404 } });
+  }]) {
+    let calls = 0;
+    await assert.rejects(cleanupCompletedR2Media({ queueState: queue([item()]), cleanupState: empty(), config, now, apply: true, confirmation: plan([item()]).confirmation,
+      storage: { head, remove: () => { calls++; } }, checkpoint: () => { calls++; } }));
+    assert.equal(calls, 0);
+  }
 });

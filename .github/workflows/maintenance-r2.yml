@@ -1,0 +1,94 @@
+name: Review temporary media retention
+
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Leave blank for a preview. Enter its exact CLEANUP_ digest to permanently remove only that batch.'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.repository == 'openings-dev/social-publisher' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the queue and previous receipts
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+
+      - name: Preview only verified temporary media older than seven days
+        env:
+          REQUESTED_BATCH: ${{ inputs.confirmation }}
+        shell: bash
+        run: |
+          node src/cli/cleanup-r2.mjs --state state | tee "$RUNNER_TEMP/preview.json"
+          {
+            echo '### Temporary job media'
+            echo 'This offline preview covers completed or skipped JPEG and video deliveries. It excludes shared previews, historical versions and editorial slides.'
+            echo 'Each batch is limited to 50 files and 32 MiB. Review the counts and bytes before requesting permanent removal.'
+            echo '```json'
+            cat "$RUNNER_TEMP/preview.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$REQUESTED_BATCH" ]]; then
+            node -e 'if (require(process.argv[1]).confirmation !== process.env.REQUESTED_BATCH) throw Error("Batch changed. Review the latest preview.")' "$RUNNER_TEMP/preview.json"
+          fi
+
+  cleanup:
+    needs: preview
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.confirmation != '' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    permissions:
+      contents: write
+    concurrency:
+      group: social-publisher-publication
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the reviewed revision
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify retention rules and reject stale revisions
+        shell: bash
+        run: |
+          node --test test/openings-r2-cleanup.test.mjs
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+      - name: Remove the confirmed temporary media batch
+        id: cleanup
+        env:
+          R2_CLEANUP_CONFIRMATION: ${{ inputs.confirmation }}
+          OPENINGS_R2_ENABLED: ${{ secrets.OPENINGS_R2_ENABLED }}
+          OPENINGS_R2_ACCOUNT_ID: ${{ secrets.OPENINGS_R2_ACCOUNT_ID }}
+          OPENINGS_R2_BUCKET: ${{ secrets.OPENINGS_R2_BUCKET }}
+          OPENINGS_R2_BUCKET_PURPOSE: ${{ secrets.OPENINGS_R2_BUCKET_PURPOSE }}
+          OPENINGS_R2_PUBLIC_ORIGIN: ${{ secrets.OPENINGS_R2_PUBLIC_ORIGIN }}
+          OPENINGS_R2_ACCESS_KEY_ID: ${{ secrets.OPENINGS_R2_ACCESS_KEY_ID }}
+          OPENINGS_R2_SECRET_ACCESS_KEY: ${{ secrets.OPENINGS_R2_SECRET_ACCESS_KEY }}
+        shell: bash
+        run: node src/cli/cleanup-r2.mjs --state state --apply | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkpoint only verified receipts even after partial failure
+        if: always() && (steps.cleanup.outcome == 'success' || steps.cleanup.outcome == 'failure')
+        run: |
+          if [[ ! -f state/r2-cleanup.json ]]; then exit 0; fi
+          git add -- state/r2-cleanup.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m 'chore(state): record verified R2 cleanup [skip ci]' -- state/r2-cleanup.json
+          git push origin HEAD:refs/heads/main

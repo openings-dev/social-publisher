@@ -11,8 +11,8 @@ import {
 
 const PURPOSE = 'openings-public-social-media-v1';
 const MAX_RUN_BYTES = 60 * 1024 * 1024;
-const MAX_RETAINED_BYTES = 512 * 1024 * 1024;
-const MAX_ACTIVE_OBJECTS = 1_000;
+export const MAX_RETAINED_BYTES = 512 * 1024 * 1024;
+export const MAX_ACTIVE_OBJECTS = 1_000;
 const MAX_RUN_STORAGE_OPERATIONS = 10;
 
 function fail(message = 'Openings R2 configuration is invalid') {
@@ -45,22 +45,28 @@ export function readOpeningsR2Config(env) {
 }
 
 export function createOpeningsR2Client(config) {
-  return new S3Client({ region: config.region, endpoint: config.endpoint, credentials: config.credentials });
+  // Recovery verifies the immutable object first. Do not replay writes under the SDK retry policy.
+  return new S3Client({ region: config.region, endpoint: config.endpoint, credentials: config.credentials, maxAttempts: 1 });
 }
 
-async function observeCapacity(client, bucket) {
+export async function observeCapacity(client, bucket) {
   const result = await client.send(new ListObjectsV2Command({ Bucket: bucket, MaxKeys: MAX_ACTIVE_OBJECTS }));
-  if (!result || result.IsTruncated !== false
+  if (!result || result.IsTruncated !== false || result.NextContinuationToken
     || (result.Contents !== undefined && !Array.isArray(result.Contents))) {
     fail('Openings R2 bounded observation could not establish safe capacity');
   }
   const contents = result.Contents ?? [];
+  if (contents.length > MAX_ACTIVE_OBJECTS || (result.KeyCount !== undefined && result.KeyCount !== contents.length)) {
+    fail('Openings R2 bounded observation could not establish safe capacity');
+  }
+  const keys = new Set();
   let retainedBytes = 0;
   for (const object of contents) {
-    if (typeof object?.Key !== 'string' || object.Key.length === 0
+    if (typeof object?.Key !== 'string' || object.Key.length === 0 || keys.has(object.Key)
       || !Number.isSafeInteger(object.Size) || object.Size < 0) {
       fail('Openings R2 bounded observation could not establish safe capacity');
     }
+    keys.add(object.Key);
     retainedBytes += object.Size;
     if (!Number.isSafeInteger(retainedBytes)) {
       fail('Openings R2 bounded observation could not establish safe capacity');

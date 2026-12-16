@@ -25,7 +25,11 @@ export async function runR2Cleanup({ args = process.argv.slice(2), env = process
   let config = { publicOrigin: 'https://media.openings.dev' };
   let storage;
   if (apply) {
-    if (env.OPENINGS_R2_ENABLED !== 'true' || env.SOCIAL_AUTO_PUBLISH !== 'true') throw new Error('R2 cleanup is disabled');
+    if (env.OPENINGS_R2_ENABLED !== 'true') throw new Error('R2 cleanup is disabled');
+    if (env.GITHUB_ACTIONS && (env.GITHUB_ACTIONS !== 'true' || env.GITHUB_REPOSITORY !== 'openings-dev/social-publisher'
+      || env.GITHUB_EVENT_NAME !== 'workflow_dispatch' || env.GITHUB_REF !== 'refs/heads/main' || env.GITHUB_RUN_ATTEMPT !== '1')) {
+      throw new Error('R2 cleanup requires a new manual dispatch on main');
+    }
     if (dependencies.storage) { config = dependencies.config; storage = dependencies.storage; }
     else {
       const { createOpeningsR2Client, readOpeningsR2Config } = await import('../modules/publishing/openings-r2-store.mjs');
@@ -44,7 +48,7 @@ export async function runR2Cleanup({ args = process.argv.slice(2), env = process
     await rename(`${statePath}.tmp`, statePath);
   };
   const result = await cleanupCompletedR2Media({ queueState, cleanupState, config, storage,
-    checkpoint, apply, now: dependencies.now ?? new Date() });
+    checkpoint, apply, confirmation: env.R2_CLEANUP_CONFIRMATION, now: dependencies.now ?? new Date() });
   log(JSON.stringify(result.summary));
   return result;
 }
