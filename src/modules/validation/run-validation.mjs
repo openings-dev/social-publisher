@@ -94,7 +94,6 @@ import {
 import { selectEditorialItem, slotForDate } from '../editorial/editorial-scheduler.mjs';
 import {
   countGraphemes,
-  formatSalary,
   formatSocialPost,
 } from '../render/format-job.mjs';
 import { createBridgeHtml, opportunityDescription } from '../render/html-page.mjs';
@@ -349,6 +348,7 @@ validation('resets a failed snapshot-intake bridge without publishing', async ()
       }, validatePublicationsState),
     ]);
     const result = await runPublication({
+      checkSource: async () => 'active',
       request: {
         mode: 'retry-stage',
         jobId,
@@ -400,6 +400,7 @@ validation('wires LinkedIn through the publication CLI', async () => {
       }, validatePublicationsState),
     ]);
     const result = await runPublication({
+      checkSource: async () => 'active',
       request: {
         mode: 'controlled',
         jobId: job.id,
@@ -482,6 +483,7 @@ validation('routes the LinkedIn queue stage through Buffer with the verified bri
       }, validatePublicationsState),
     ]);
     const result = await runPublication({
+      checkSource: async () => 'active',
       request: {
         mode: 'controlled',
         jobId: job.id,
@@ -569,6 +571,7 @@ validation('routes the Twitter queue stage through Buffer with the verified brid
       }, validatePublicationsState),
     ]);
     const result = await runPublication({
+      checkSource: async () => 'active',
       request: {
         mode: 'controlled',
         jobId: job.id,
@@ -2224,6 +2227,7 @@ validation('selects and publishes only a ready job Story', async () => {
     await saveStateFile(publicationsPath, publications, validatePublicationsState);
     let storyCalls = 0;
     const prepared = await runJobStoryPublication({
+      checkSource: async () => 'active',
       stateDirectory: directory,
       mode: 'intent',
       jobId: job.id,
@@ -2239,6 +2243,7 @@ validation('selects and publishes only a ready job Story', async () => {
       await saveStateFile(join(interruptedDirectory, 'queue.json'), prepared.queueState, validateQueueState);
       await saveStateFile(join(interruptedDirectory, 'publications.json'), publications, validatePublicationsState);
       const interrupted = await runJobStoryPublication({
+        checkSource: async () => 'active',
         stateDirectory: interruptedDirectory,
         mode: 'intent',
         jobId: job.id,
@@ -2253,6 +2258,7 @@ validation('selects and publishes only a ready job Story', async () => {
       await rm(interruptedDirectory, { recursive: true, force: true });
     }
     const result = await runJobStoryPublication({
+      checkSource: async () => 'active',
       stateDirectory: directory,
       mode: 'publish',
       jobId: job.id,
@@ -2297,6 +2303,7 @@ validation('selects and publishes only a ready job Story', async () => {
         await saveStateFile(join(repairDirectory, 'queue.json'), partial.queueState, validateQueueState);
         await saveStateFile(join(repairDirectory, 'publications.json'), partial.publicationsState, validatePublicationsState);
         const repaired = await runJobStoryPublication({
+          checkSource: async () => 'active',
           stateDirectory: repairDirectory,
           mode: 'intent',
           operationKey: 'repair-state-only',
@@ -2314,6 +2321,7 @@ validation('selects and publishes only a ready job Story', async () => {
     }
 
     const idle = await runJobStoryPublication({
+      checkSource: async () => 'active',
       stateDirectory: directory,
       mode: 'publish',
       operationKey: 'test-run-2',
@@ -2378,6 +2386,7 @@ validation('publishes a Story before the job\'s other channels have completed', 
       validatePublicationsState,
     );
     const prepared = await runJobStoryPublication({
+      checkSource: async () => 'active',
       stateDirectory: directory,
       mode: 'intent',
       jobId: job.id,
@@ -2388,6 +2397,7 @@ validation('publishes a Story before the job\'s other channels have completed', 
     });
     assert.equal(prepared.outcome, 'prepared');
     const result = await runJobStoryPublication({
+      checkSource: async () => 'active',
       stateDirectory: directory,
       mode: 'publish',
       jobId: job.id,
@@ -3291,14 +3301,6 @@ validation('marks a closed queued job without publishing either channel', () => 
   assert.equal(selectNextQueueItem(queue, '2026-08-20T14:00:00.000Z'), null);
 });
 
-validation('formats salary bounds without turning a maximum into an exact salary', () => {
-  assert.equal(formatSalary({ currency: 'USD', min: 9000, period: 'month' }), 'From $9,000/month');
-  assert.equal(formatSalary({ currency: 'USD', max: 12000, period: 'month' }), 'Up to $12,000/month');
-  assert.equal(formatSalary({ currency: 'USD', min: 9000, max: 12000, period: 'month' }), '$9,000–$12,000/month');
-  assert.equal(formatSalary({ currency: 'USD', min: 12000, max: 9000, period: 'month' }), null);
-  assert.equal(formatSalary(null), null);
-});
-
 validation('writes concise English framing while preserving the original title', () => {
   const post = formatSocialPost(makeJob({
     title: 'Desenvolvedor(a) TypeScript Sênior',
@@ -3311,7 +3313,7 @@ validation('writes concise English framing while preserving the original title',
   assert.equal(post.title, 'Desenvolvedor(a) TypeScript Sênior');
   assert.match(post.text, /^New job on openings\.dev\n\nDesenvolvedor\(a\) TypeScript Sênior/);
   assert.match(post.text, /Openings Fixtures · Brazil · South America/);
-  assert.match(post.text, /R\$12,000–R\$18,000\/month/);
+  assert.doesNotMatch(post.text, /R\$12,000–R\$18,000\/month/);
   assert.match(post.text, /View the listing:\nhttps:\/\/openings\.dev\/jobs\/gh_0123456789abcdef01234567/);
   assert.match(post.text, /#TechJobs #TypeScript$/);
 });
@@ -3325,7 +3327,7 @@ validation('omits unknown metadata and unsafe stack hashtags', () => {
     salary: null,
   }));
   assert.equal(post.metadataLine, null);
-  assert.equal(post.salaryLine, null);
+  assert.equal(post.salaryLine, undefined);
   assert.equal(post.hashtags, '#TechJobs');
   assert.doesNotMatch(post.text, /Unknown|undefined|null|#C/);
 });
@@ -3466,15 +3468,15 @@ validation('renders the production social-card system to a bounded PNG', async (
   assert.ok(dispatch.body.length <= MAX_REPOSITORY_DISPATCH_BODY_CHARACTERS);
 });
 
-validation('keeps a long salary period intact in the social-card sidebar', () => {
+validation('omits legacy salary metadata from the social-card sidebar', () => {
   const job = makeJob({
     salary: { currency: 'BRL', min: 7000, max: 12000, period: 'month' },
   });
   const wordmarkSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1202 219"><rect width="1202" height="219"/></svg>';
   const svg = createSocialCardSvg(job, { wordmarkSvg });
 
-  assert.match(svg, />R\$7,000–R\$12,000<\/text>/u);
-  assert.match(svg, />per month · BRL<\/text>/u);
+  assert.doesNotMatch(svg, />R\$7,000–R\$12,000<\/text>/u);
+  assert.doesNotMatch(svg, />per month · BRL<\/text>/u);
   assert.doesNotMatch(svg, />mon<\/text>.*>th<\/text>/su);
 });
 
@@ -3552,10 +3554,10 @@ validation('builds a compact immutable full-canvas poster model', async () => {
     community: { name: 'Awesome Jobs' },
   });
   const salary = posterModule.createSocialPosterModel(salaryJob);
-  assert.equal(salary.dominantFact.label, 'SALARY');
-  assert.equal(salary.dominantFact.value, '$9,000–$12,000/month');
+  assert.equal(salary.dominantFact.label, 'WORK MODE');
+  assert.doesNotMatch(JSON.stringify(salary), /SALARY|9,000|12,000/u);
   assert.deepEqual(salary.theme, resolveSocialTheme(salaryJob.id));
-  assert.deepEqual(salary.supportingFacts.map(({ label }) => label), ['WORK MODE', 'LOCATION']);
+  assert.deepEqual(salary.supportingFacts.map(({ label }) => label), ['LOCATION', 'SOURCE']);
   assert.equal(Object.isFrozen(salary), true);
   assert.equal(Object.isFrozen(salary.theme), true);
   assert.equal(Object.isFrozen(salary.layouts.instagram), true);
@@ -3635,8 +3637,8 @@ validation('defines approved Night and Editorial Instagram posters', async () =>
     assert.match(svg, /data-social-poster-version="4"/u);
     assert.match(svg, /data-safe="108,144,864,1062"/u);
     assert.ok(svg.includes('→ Link in bio'));
-    assert.ok(svg.includes('>$60–$110</text>'));
-    assert.ok(svg.includes('per hour · USD'));
+    assert.ok(!svg.includes('>$60–$110</text>'));
+    assert.ok(!svg.includes('per hour · USD'));
     assert.ok(!svg.includes('Openings Fixtures'));
     assert.ok(!svg.includes('data:font/'));
     assert.ok(!svg.includes('font-weight="900"'));
@@ -3670,7 +3672,7 @@ validation('uses the complete approved Story layout for all four Reel frames', a
       assert.equal(stage, story);
       assert.ok(stage.includes('data-safe="108,280,864,1256"'));
       assert.ok(stage.includes('width="1080" height="1920"'));
-      assert.ok(stage.includes('>$9,000–$12,000</text>'));
+      assert.ok(!stage.includes('>$9,000–$12,000</text>'));
       assert.ok(stage.includes('>Remote</text>'));
       assert.ok(stage.includes('>Worldwide</text>'));
       assert.ok(stage.includes('>→ Link in bio</text>'));
@@ -5489,6 +5491,7 @@ validation('persists one bounded intake attempt through the CLI', async () => {
       maxBridgeAttempts: 1,
       log: (message) => logs.push(message),
       dependencies: {
+        checkSource: async () => 'active',
         resolveGitCommit: async () => current.commit,
         listSnapshotCommits: async () => [previous.commit, current.commit],
         loadSnapshot: async (_repository, commit) => (
@@ -5568,6 +5571,7 @@ validation('persists a failed CLI intake attempt without logging its diagnostic'
       maxBridgeAttempts: 1,
       log: (message) => logs.push(message),
       dependencies: {
+        checkSource: async () => 'active',
         resolveGitCommit: async () => current.commit,
         listSnapshotCommits: async () => [previous.commit, current.commit],
         loadSnapshot: async (_repository, commit) => (

@@ -1,3 +1,4 @@
+import { publicField } from '../data/public-facts.mjs';
 import { isValidJobId } from '../../shared/job-id.mjs';
 
 const HASH_PATTERN = /^[0-9a-f]{64}$/;
@@ -17,7 +18,7 @@ export function isEligibleNewJob(job, previousGeneratedAt, publications) {
   if (!job || !isValidJobId(job.id) || job.issueState !== 'open' || job.sourceType !== 'github-issue') {
     return false;
   }
-  if (typeof job.title !== 'string' || job.title.trim() === '' || typeof job.repository !== 'string' || job.repository.trim() === '') {
+  if (job.publicationHold === true || !publicField(job.title) || typeof job.repository !== 'string' || job.repository.trim() === '') {
     return false;
   }
   if (!HASH_PATTERN.test(job.contentHash) || !isPublicGithubIssueUrl(job.url)) {

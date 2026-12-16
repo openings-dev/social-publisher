@@ -1,3 +1,4 @@
+import { sourceVerifier } from '../modules/data/verify-source.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -6,7 +7,7 @@ import { loadSnapshot } from '../modules/data/load-snapshot.mjs';
 import { readPushConfig } from '../modules/push/push-config.mjs';
 import { sendOneSignalPush } from '../modules/push/onesignal-client.mjs';
 import { applyPushResult, preparePushSubmission } from '../modules/push/push-orchestrator.mjs';
-import { ingestPushSnapshots, validatePushState } from '../modules/push/push-state.mjs';
+import { ingestPushSnapshots, localizedPayload, minimizePushState, validatePushState } from '../modules/push/push-state.mjs';
 import { loadStateFile } from '../modules/state/load-state.mjs';
 import { saveStateFile } from '../modules/state/save-state.mjs';
 
@@ -26,7 +27,7 @@ function parseArguments(values) {
 export async function runPush({ mode, dataRepositoryPath, stateDirectory, dataReference = 'HEAD', confirmation, env = process.env, now = new Date().toISOString(), log = console.log, dependencies = {} }) {
   if (!MODES.has(mode)) throw new Error('Push mode is invalid');
   const statePath = resolve(stateDirectory, 'push.json');
-  let state = await (dependencies.loadStateFile ?? loadStateFile)(statePath, validatePushState);
+  let state = minimizePushState(await (dependencies.loadStateFile ?? loadStateFile)(statePath, validatePushState));
   const commit = await (dependencies.resolveGitCommit ?? resolveGitCommit)(dataRepositoryPath, dataReference);
   const current = await (dependencies.loadSnapshot ?? loadSnapshot)(dataRepositoryPath, commit);
 
@@ -39,7 +40,10 @@ export async function runPush({ mode, dataRepositoryPath, stateDirectory, dataRe
     if (confirmation !== 'DISABLE_NEW_JOB_PUSH') throw new Error('Push disable requires the exact confirmation phrase');
     state = { ...state, enabled: false };
   } else if (mode === 'intake') {
-    if (!state.enabled) return { outcome: 'disabled' };
+    if (!state.enabled) {
+      await (dependencies.saveStateFile ?? saveStateFile)(statePath, state, validatePushState);
+      return { outcome: 'disabled' };
+    }
     const commits = await (dependencies.listSnapshotCommits ?? listSnapshotCommits)(dataRepositoryPath, state.processedSnapshot.commit, commit);
     const snapshots = [];
     for (const snapshotCommit of commits) snapshots.push(await (dependencies.loadSnapshot ?? loadSnapshot)(dataRepositoryPath, snapshotCommit));
@@ -53,10 +57,22 @@ export async function runPush({ mode, dataRepositoryPath, stateDirectory, dataRe
     return result;
   } else {
     const intent = state.intents.find(({ status }) => status === 'submitting');
-    if (!intent) return { outcome: 'up_to_date' };
+    if (!intent || !state.enabled || state.paused) return { outcome: 'up_to_date' };
+    const job = current.jobsById.get(intent.jobId);
+    const status = job ? await (dependencies.checkSource ?? sourceVerifier(env.OPENINGS_SOURCE_TOKEN))(intent, job) : 'held';
+    if (status !== 'active') {
+      if (status !== 'unavailable') {
+        state = applyPushResult(state, intent.jobId, { status: 'failed', code: 'source_review_required' }, { now });
+        await (dependencies.saveStateFile ?? saveStateFile)(statePath, state, validatePushState);
+      }
+      console.warn('::warning::Push not sent. The source could not be confirmed.');
+      const outcome = status === 'unavailable' ? 'source_unavailable' : 'source_review_required';
+      log(JSON.stringify({ outcome, jobId: intent.jobId }));
+      return { outcome };
+    }
     const config = readPushConfig(env, { now });
     if (config.audienceVersion !== intent.audienceVersion) throw new Error('Push audience version does not match persisted intent');
-    const result = await (dependencies.sendOneSignalPush ?? sendOneSignalPush)(intent, config);
+    const result = await (dependencies.sendOneSignalPush ?? sendOneSignalPush)({ ...intent, payload: localizedPayload(job) }, config);
     state = applyPushResult(state, intent.jobId, result, { now });
   }
 

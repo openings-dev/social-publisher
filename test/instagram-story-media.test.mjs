@@ -46,7 +46,7 @@ async function stateFixture(t, queue, publications = { schemaVersion: 3, jobs: {
   await saveStateFile(join(directory, 'queue.json'), queue, validateQueueState);
   await saveStateFile(join(directory, 'publications.json'), publications, validatePublicationsState);
   const bytes = () => Promise.all(['queue.json', 'publications.json'].map(file => readFile(join(directory, file), 'utf8')));
-  return { bytes, run: overrides => runJobStoryPublication({ stateDirectory: directory, mode: 'intent', operationKey: 'operation', env, now, log: () => {}, ...overrides }) };
+  return { bytes, run: overrides => runJobStoryPublication({ checkSource: async () => 'active', stateDirectory: directory, mode: 'intent', operationKey: 'operation', env, now, log: () => {}, ...overrides }) };
 }
 
 for (const mode of ['intent', 'publish']) {

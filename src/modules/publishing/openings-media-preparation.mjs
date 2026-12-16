@@ -1,3 +1,4 @@
+import { publicJob } from '../data/public-facts.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -28,6 +29,7 @@ import {
   validateOpeningsMediaOwnerRecord,
 } from './openings-media-owner.mjs';
 import {
+  matchesEntityRevision,
   readOpeningsJobContent,
   readOpeningsMediaMetadata,
   validateOpeningsMediaMetadata,
@@ -70,7 +72,8 @@ function requireAuthoritativeContent(content, selected, sourceJob, metadata) {
   if (!content || typeof content !== 'object' || Array.isArray(content)
     || content.id !== selected.jobId || content.issueState !== 'open'
     || content.sourceId !== selected.sourceId || content.sourceType !== sourceJob.sourceType
-    || content.contentHash !== selected.contentHash || metadata.entityRevision !== selected.contentHash) {
+    || content.contentHash !== selected.contentHash || content.factualVersion !== sourceJob.factualVersion
+    || !matchesEntityRevision(sourceJob, metadata) || !matchesEntityRevision(content, metadata)) {
     throw new Error('Openings source identity changed');
   }
   return content;
@@ -127,10 +130,10 @@ export async function prepareNextOpeningsMediaOwner({
     selectedJob: sourceJob, metadata, transport, gatewayOrigin, now, nonce: dependencies.nonce,
   }), selected, sourceJob, metadata);
   const started = startedPublication(selected);
-  const preparedJob = started
+  const preparedJob = publicJob(started
     ? { ...content, ...(selected.bridge.result?.socialTitle
       ? { socialTitle: selected.bridge.result.socialTitle } : {}) }
-    : (dependencies.prepareSocialJob ?? prepareSocialJob)(content);
+    : (dependencies.prepareSocialJob ?? prepareSocialJob)(content));
   const post = formatSocialPost(preparedJob);
   nextQueue = reservePublicationArtwork(nextQueue, selected.jobId);
   const direction = queuedArtworkDirection(nextQueue, selected.jobId);
@@ -169,7 +172,7 @@ export async function prepareNextOpeningsMediaOwner({
     const socialTitle = preparedJob.socialTitle ?? preparedJob.title;
     const canonical = {
       title: socialTitle,
-      ...(typeof content.description === 'string' ? { summary: content.description } : {}),
+      summary: preparedJob.description,
       canonicalUrl: post.canonicalUrl,
       language: 'en',
     };

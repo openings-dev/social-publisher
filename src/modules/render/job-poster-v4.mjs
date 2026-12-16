@@ -55,29 +55,13 @@ function story(data, wordmarkSvg, { dark }) {
   const ink = dark ? '#F2F4F1' : '#21302E', muted = dark ? '#B7BFBB' : '#5E6663';
   const anchor = dark ? 'middle' : 'start';
   const location = fitPosterText(data.place, { sizes: [44], maxWidth: width, maxHeight: 106, maxLines: 2 });
-  const salary = fitPosterText(data.salary, { sizes: [96, 88, 80, 72, 64, 56], maxWidth: width, maxHeight: 112, maxLines: 1 });
   return `${logo(wordmarkSvg, dark ? 365 : left, 304, 350, dark)}
     ${!dark ? rule(left, 405, width) : ''}
     <g data-block="role">${lines(data.title, x, 440, width - 16, 400, { size: 124, maxLines: 4, weight: dark ? 500 : 550, color: ink, anchor, spacing: -2.4 }).svg}</g>
     ${data.company ? `<g data-block="company">${text(fitSingleLine(data.company, width, 42), x, 918, 42, { color: muted, anchor })}</g>` : ''}
     <g data-block="work">${data.mode ? text(data.mode, x, 1010, 48, { weight: 550, color: ink, anchor }) : ''}
     ${location.lines.map((line, index) => text(line, x, 1080 + index * 54, 44, { color: muted, anchor })).join('')}</g>
-    ${data.salary ? `<g data-block="compensation">${rule(dark ? 452 : left, 1170, dark ? 176 : width, dark)}
-    ${text(salary.lines[0], x, 1178 + salary.fontSize, salary.fontSize, { weight: 500, color: ink, anchor })}
-    ${text(data.period, x, 1338, 38, { color: muted, anchor })}</g>` : ''}
     ${verticalAction(dark ? 180 : left, 1396, { width: dark ? 720 : width, height: 120, size: 48 })}`;
-}
-
-function facts(data, x, y, width, { dark = false, center = false, compact = false } = {}) {
-  const ink = dark ? '#F2F4F1' : '#21302E', muted = dark ? '#B7BFBB' : '#5E6663';
-  const anchor = center ? 'middle' : 'start';
-  let svg = '';
-  if (data.salary) {
-    const fit = fitPosterText(data.salary, { maxWidth: width, maxHeight: 90, maxLines: 1, sizes: compact ? [52, 46, 40, 34, 28, 24, 20] : [76, 68, 60, 52, 44, 36] });
-    svg += text(fit.lines[0], x, y + fit.fontSize, fit.fontSize, { weight: 500, color: ink, anchor });
-    svg += text(data.period, x, y + (compact ? 87 : 114), compact ? 24 : 28, { color: muted, anchor });
-  }
-  return svg;
 }
 
 function editorial(data, format, wordmarkSvg) {
@@ -86,7 +70,6 @@ function editorial(data, format, wordmarkSvg) {
       ${rule(72, 132, 1056)}
       ${lines(data.title, 72, 174, 670, 235, { size: 72, maxLines: 3, weight: 550, spacing: -1.7 }).svg}
       ${text(fitSingleLine(data.company, 640, 27), 72, 446, 27, { color: '#5E6663' })}
-      ${data.salary ? rule(798, 201, 330) : ''}${facts(data, 798, 232, 330, { compact: true })}
       ${text(fitSingleLine([data.mode, data.place].filter(Boolean).join(' · '), 650, 25), 72, 531, 25)}
       ${action(798, 474, 330, 28)}`;
   }
@@ -94,14 +77,11 @@ function editorial(data, format, wordmarkSvg) {
   const brandY = reel ? 338 : 160, titleY = reel ? 470 : 316;
   const titleBlock = lines(data.title, x, titleY, width - 20, reel ? 282 : 320, { size: reel ? 92 : 112, maxLines: reel ? 3 : 4, weight: 550, spacing: -2.4 });
   const companyY = reel ? 820 : 775;
-  const salaryY = reel ? 924 : 919;
   return `${logo(wordmarkSvg, x, brandY, 290)}
     ${rule(x, brandY + 96, width)}
     ${titleBlock.svg}
     ${text(fitSingleLine(data.company, width, 34), x, companyY, 34, { color: '#5E6663' })}
     ${text(fitSingleLine([data.mode, data.place].filter(Boolean).join(' · '), width, reel ? 38 : 29), x, companyY + 53, reel ? 38 : 29)}
-    ${data.salary ? rule(x, salaryY - 22, width) : ''}
-    ${facts(data, x, salaryY, width)}
     ${reel ? verticalAction(x, 1140, { width: 460, height: 96, size: 40 }) : action(x, 1115)}
     ${text('openings.dev', x + width, reel ? 1195 : 1160, 28, { anchor: 'end', color: '#5E6663' })}`;
 }
@@ -113,7 +93,6 @@ function night(data, format, wordmarkSvg) {
       ${lines(data.title, 72, 177, 710, 222, { size: 76, maxLines: 3, weight: 500, spacing: -1.7, color: ink }).svg}
       ${text(fitSingleLine([data.company, data.mode].filter(Boolean).join(' · '), 710, 27), 72, 450, 27, { color: muted })}
       ${text(fitSingleLine(data.place, 700, 25), 72, 502, 25, { color: muted })}
-      ${facts(data, 830, 236, 298, { dark: true, compact: true })}
       ${action(798, 474, 330, 28)}`;
   }
   const reel = format === 'reel', cx = reel ? 513 : 540, width = reel ? 810 : 864;
@@ -121,8 +100,6 @@ function night(data, format, wordmarkSvg) {
   return `${logo(wordmarkSvg, cx - 145, brandY, 290, true)}
     ${lines(data.title, cx, titleY, width - 64, reel ? 285 : 335, { size: reel ? 90 : 108, maxLines: reel ? 3 : 4, weight: 500, color: ink, spacing: -2.2, anchor: 'middle' }).svg}
     ${text(fitSingleLine(data.company, width, 32), cx, reel ? 847 : 792, 32, { color: muted, anchor: 'middle' })}
-    ${data.salary ? rule(cx - 88, reel ? 905 : 850, 176, true) : ''}
-    ${facts(data, cx, reel ? 922 : 888, width, { dark: true, center: true })}
     ${text(fitSingleLine([data.mode, data.place].filter(Boolean).join(' · '), width, reel ? 38 : 28), cx, reel ? 1090 : 1060, reel ? 38 : 28, { color: muted, anchor: 'middle' })}
     ${reel ? verticalAction(cx - 230, 1140, { width: 460, height: 96, size: 40 }) : action(cx - 160, 1115)}`;
 }
@@ -141,7 +118,7 @@ export function createJobPosterSvg(model, { format, wordmarkSvg }) {
   // Only paper edges extend into the bleed. Essential content stays in the guide.
   const bleed = !dark && format !== 'link' ? `<path d="M${width - 26} 0v${height}M0 ${height - 32}h${width}" stroke="#21302E" stroke-opacity=".10"/>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(data.title)}" ${format === 'feed' ? `data-instagram-card="true" data-social-poster-version="4" data-poster-model="${encodeArtworkModel(data)}" ` : ''}data-direction="${direction}" data-safe="${safe.x},${safe.y},${safe.width},${safe.height}">
-    <title>${escapeHtml([data.title, data.company, data.salary, data.period, data.mode, data.place].filter(Boolean).join(' · '))}</title>
+    <title>${escapeHtml([data.title, data.company, data.mode, data.place].filter(Boolean).join(' · '))}</title>
     <rect width="${width}" height="${height}" fill="${background}"/>${bleed}
     <g data-essential="true">${['story', 'reel'].includes(format) ? story(data, wordmarkSvg, { dark }) : dark ? night(data, format, wordmarkSvg) : editorial(data, format, wordmarkSvg)}</g>
   </svg>`;

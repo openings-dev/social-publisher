@@ -1,3 +1,4 @@
+import { factualDigest, publicJob } from '../data/public-facts.mjs';
 import { collectBridgeJobs, collectDelta } from '../intake/collect-delta.mjs';
 import {
   DEFAULT_SOCIAL_CHANNELS,
@@ -636,6 +637,7 @@ export async function processOnePublication({
   disabledChannels = [],
   instagramStoryEnabled = false,
   preparePublicationJob = (job) => job,
+  checkSource,
   now = new Date().toISOString(),
   jobId,
   checkpoint = async () => {},
@@ -766,24 +768,37 @@ export async function processOnePublication({
     };
   }
 
-  const started = SOCIAL_CHANNELS.some(channel => selected[channel].attempts > 0 || selected[channel].status === 'published');
-  if (started) {
-    // Keep already-started publication copy stable, including legacy originals.
-    if (selected.bridge.result?.socialTitle) job = { ...job, socialTitle: selected.bridge.result.socialTitle };
-  } else {
-    try {
-      job = preparePublicationJob(job);
-    } catch (error) {
-      if (error?.code !== 'social_title_review_required') throw error;
-      for (const stage of ['bridge', ...SOCIAL_CHANNELS, 'instagramStory']) {
-        if (READY_STATUSES.has(selected[stage].status)) {
-          nextQueue = transitionQueueStage(nextQueue, selected.jobId, stage, 'failed', {
-            at: now, errorCode: 'social_title_review_required',
-          });
-        }
-      }
-      return { queueState: nextQueue, publicationsState: nextPublications, outcome: 'title_review_required', selectedJobId };
+  // Do not repurpose a receipt for a new revision or trust pre-policy media.
+  // A transient failure defers this attempt without consuming provider retries.
+  const stop = (reason) => {
+    if (reason === 'unavailable') {
+      return { queueState: nextQueue, publicationsState: nextPublications, outcome: 'source_unavailable', selectedJobId };
     }
+    for (const stage of ['bridge', ...SOCIAL_CHANNELS, 'instagramStory']) {
+      if (READY_STATUSES.has(selected[stage].status)) {
+        nextQueue = transitionQueueStage(nextQueue, selectedJobId, stage, 'failed', {
+          at: now, errorCode: reason === 'title_review_required' ? 'social_title_review_required' : 'source_review_required',
+        });
+      }
+    }
+    return { queueState: nextQueue, publicationsState: nextPublications,
+      outcome: reason === 'title_review_required' ? reason : 'source_review_required', selectedJobId };
+  };
+  const source = job;
+  if (checkSource) {
+    const status = await checkSource(selected, source);
+    if (status !== 'active') return stop(status);
+  }
+  const started = SOCIAL_CHANNELS.some(channel => selected[channel].attempts > 0 || selected[channel].status === 'published');
+  try {
+    if (started) {
+      job = publicJob({ ...job, socialTitle: selected.bridge.result?.socialTitle });
+    } else {
+      job = preparePublicationJob(job);
+    }
+  } catch (error) {
+    if (error?.code !== 'social_title_review_required') throw error;
+    return stop('title_review_required');
   }
 
   if (job.socialTitle && selected.bridge.status === 'published' && selected.bridge.result?.socialTitle !== job.socialTitle) {
@@ -847,6 +862,7 @@ export async function processOnePublication({
       }) });
       nextQueue = transitionQueueStage(nextQueue, selected.jobId, 'bridge', 'published', {
         at: now, result: { ...bridgeResult, ...storyMedia, visualDirection: direction,
+          ...(source.factualVersion === 1 ? { factualDigest: factualDigest(source) } : {}),
           ...(job.socialTitle ? { socialTitle: job.socialTitle } : {}) },
       });
     } catch (error) {
@@ -884,6 +900,10 @@ export async function processOnePublication({
   };
   for (const channel of SOCIAL_CHANNELS) {
     selected = findQueueItem(nextQueue, selected.jobId);
+    if (checkSource && READY_STATUSES.has(selected[channel].status)) {
+      const status = await checkSource(selected, source);
+      if (status !== 'active') return stop(status);
+    }
     nextQueue = await publishQueueStage({
       queueState: nextQueue,
       item: selected,

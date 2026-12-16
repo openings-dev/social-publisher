@@ -1,10 +1,12 @@
+import { publicField, publicJob } from '../data/public-facts.mjs';
+
 function normalizeSourceTitle(value) {
   if (typeof value !== 'string') return null;
   const title = value.normalize('NFKC')
     .replace(/[\u0000-\u001F\u007F]/gu, ' ')
     .replace(/\s+/gu, ' ')
     .trim();
-  return title && title.length <= 800 ? title : null;
+  return title.length <= 800 ? publicField(title) : null;
 }
 
 export function resolveSocialTitle(job) {
@@ -20,5 +22,5 @@ export function prepareSocialJob(job) {
     error.code = 'social_title_review_required';
     throw error;
   }
-  return Object.freeze({ ...job, socialTitle: resolved.title });
+  return Object.freeze({ ...publicJob(job), socialTitle: resolved.title });
 }

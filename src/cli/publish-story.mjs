@@ -1,3 +1,4 @@
+import { sourceVerifier } from '../modules/data/verify-source.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -121,6 +122,7 @@ export function reconcileJobStoryState(queueState, publicationsState, {
 
 export async function runJobStoryPublication({
   stateDirectory,
+  checkSource,
   mode = 'publish',
   jobId = null,
   operationKey,
@@ -196,6 +198,21 @@ export async function runJobStoryPublication({
     const result = { outcome: 'blocked', selectedJobId: selected.jobId, queueState, publicationsState };
     log(JSON.stringify({ outcome: result.outcome, selected: selected.jobId }));
     return result;
+  }
+  const status = await (checkSource ?? sourceVerifier(env.OPENINGS_SOURCE_TOKEN))(selected);
+  if (status !== 'active') {
+    const deferred = status === 'unavailable';
+    // No request was sent. Restore the intent for a temporary outage.
+    queueState = validateQueueState({ ...queueState, items: queueState.items.map(item => item.jobId !== selected.jobId ? item : {
+      ...item, instagramStory: { ...currentStory, status: deferred ? 'pending' : 'failed',
+        attempts: Math.max(0, currentStory.attempts - 1), updatedAt: now,
+        lastError: deferred ? null : { code: 'source_review_required', at: now } },
+    }) });
+    await saveStateFile(queuePath, queueState, validateQueueState);
+    console.warn('::warning::Story not sent. Review current source and media.');
+    const outcome = deferred ? 'source_unavailable' : 'source_review_required';
+    log(JSON.stringify({ outcome, selected: selected.jobId }));
+    return { outcome, selectedJobId: selected.jobId, queueState, publicationsState };
   }
   const config = readEnvironment({ env, mode: 'story' });
   const publishStory = dependencies.publishStory ?? ((input) => publishStoryToInstagram({

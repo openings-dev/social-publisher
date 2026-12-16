@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { publicJob } from '../data/public-facts.mjs';
 
 import { collectDelta } from '../intake/collect-delta.mjs';
 import { isValidJobId } from '../../shared/job-id.mjs';
@@ -29,7 +30,20 @@ function validateSnapshotReference(value, label) {
   assertIso(reference.generatedAt, `${label}.generatedAt`);
 }
 
-function localizedPayload(job) {
+function payloadIdentity(jobId) {
+  return { data: { type: 'openings.job', version: 1, jobId } };
+}
+
+// Only the immutable delivery identity belongs in Git. Materialize copy at send time.
+export function minimizePushState(state) {
+  validatePushState(state);
+  return { ...state, intents: state.intents.map(intent => ({
+    ...intent, payload: payloadIdentity(intent.jobId),
+  })) };
+}
+
+export function localizedPayload(job) {
+  const { title } = publicJob(job);
   const headings = {
     en: 'New job on Openings',
     'pt-BR': 'Nova vaga no Openings',
@@ -40,8 +54,8 @@ function localizedPayload(job) {
   };
   return {
     headings,
-    contents: Object.fromEntries(Object.keys(headings).map((locale) => [locale, job.title.trim()])),
-    data: { type: 'openings.job', version: 1, jobId: job.id },
+    contents: Object.fromEntries(Object.keys(headings).map((locale) => [locale, title.trim()])),
+    ...payloadIdentity(job.id),
   };
 }
 
@@ -117,6 +131,8 @@ export function ingestPushSnapshots(state, snapshots, { uuid = randomUUID } = {}
     }
     const delta = collectDelta(previous, snapshot);
     for (const candidate of delta.new) {
+      if (candidate.publicationHold || candidate.issueState !== 'open'
+        || !(Date.parse(candidate.createdAt) > Date.parse(previous.generatedAt))) continue;
       if (next.intents.some(({ jobId }) => jobId === candidate.id)) continue;
       next.intents.push({
         jobId: candidate.id,
@@ -128,7 +144,8 @@ export function ingestPushSnapshots(state, snapshots, { uuid = randomUUID } = {}
         createdAt: snapshot.generatedAt,
         audienceVersion: next.audienceVersion,
         idempotencyKey: uuid(),
-        payload: localizedPayload(candidate),
+        indexPolicyVersion: 1,
+        payload: payloadIdentity(candidate.id),
         status: 'pending',
         attempts: 0,
         firstSubmittedAt: null,

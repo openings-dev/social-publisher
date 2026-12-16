@@ -8,10 +8,10 @@ import { PREVIEW_SAMPLES } from '../preview/sample-jobs.mjs';
 const wordmarkSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1202 219"><rect width="1202" height="219" fill="#21302E"/></svg>';
 const job = PREVIEW_SAMPLES.find(sample => sample.key === 'hourly').job;
 
-test('long salary amounts stay complete in narrow horizontal cards', () => {
+test('legacy salary data never reaches the public card', () => {
   for (const direction of ['night', 'editorial']) {
     const svg = createSocialCardSvg({ ...job, salary: { currency: 'BRL', min: 7000, max: 12000, period: 'month' } }, { direction, wordmarkSvg });
-    assert.ok(svg.includes('>R$7,000–R$12,000</text>'), direction);
+    assert.doesNotMatch(svg, /R\$|7,000|12,000|compensation|BRL/u, direction);
   }
 });
 

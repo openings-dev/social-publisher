@@ -1,3 +1,4 @@
+import { sourceVerifier } from '../modules/data/verify-source.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -81,6 +82,7 @@ export function parsePublicationRequest({ mode = 'scheduled', jobId, stage, conf
 
 export async function runPublication({
   request,
+  checkSource,
   repositoryRoot = process.cwd(),
   dataRepositoryPath,
   stateDirectory,
@@ -290,6 +292,7 @@ export async function runPublication({
   });
   const result = await processOnePublication({
     preparePublicationJob: prepareSocialJob,
+    checkSource: checkSource ?? (config.r2Enabled ? sourceVerifier(env.OPENINGS_SOURCE_TOKEN) : async () => 'held'),
     queueState,
     publicationsState,
     currentSnapshot: snapshot,
@@ -331,6 +334,9 @@ export async function runPublication({
     ]
       .some((stage) => stage.status === 'pending' || stage.status === 'retryable')).length,
   };
+  if (['source_unavailable', 'source_review_required'].includes(result.outcome)) {
+    console.warn('::warning::Job not sent. Verify current source revision and R2 media before retrying.');
+  }
   log(JSON.stringify(summary));
   return result;
 }

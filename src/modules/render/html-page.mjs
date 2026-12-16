@@ -1,3 +1,4 @@
+import { publicJob } from '../data/public-facts.mjs';
 import {
   IMAGE_HEIGHT,
   IMAGE_WIDTH,
@@ -27,10 +28,7 @@ function truncate(value, maximum) {
 }
 
 export function opportunityDescription(job) {
-  const excerpt = plainText(job.excerpt);
-  if (excerpt) {
-    return truncate(excerpt, MAX_DESCRIPTION_LENGTH);
-  }
+  job = publicJob(job);
   const community = plainText(job.community?.name) || plainText(job.repository);
   return truncate(
     `Review this job shared through ${community}, then open the original public listing for current details.`,
@@ -46,6 +44,7 @@ function versionedOpenGraphImageUrl(canonicalUrl, imageHash) {
 }
 
 export function createBridgeHtml(job, { origin = OPENINGS_ORIGIN, imageHash } = {}) {
+  job = publicJob(job);
   const canonicalUrl = buildCanonicalJobUrl(job.id, origin);
   const imageUrl = versionedOpenGraphImageUrl(canonicalUrl, imageHash);
   const redirectUrl = `${origin.replace(/\/$/u, '')}/?job=${job.id}`;

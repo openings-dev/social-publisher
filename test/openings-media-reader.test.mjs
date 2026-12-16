@@ -192,3 +192,16 @@ test('rejects content overflow, hash failure, malformed JSON, and source drift',
       metadataFixture({ entityContentSha256: sha256(bytes) })), /identity/u);
   }
 });
+
+test('factual media reads the exact public JSON revision and rejects an outdated entity', async () => {
+  const facts = { ...selectedJob, factualVersion: 1 };
+  const digest = sha256(JSON.stringify(facts));
+  const input = {
+    selectedJob: { ...facts, freshness: { ageDays: 4 } },
+    metadata: metadataFixture({ entityRevision: digest, entityContentSha256: digest }),
+    transport: { ...transport, fetch: async () => Response.json(facts) },
+  };
+  assert.deepEqual(await readOpeningsJobContent(input), facts);
+  await assert.rejects(readOpeningsJobContent({ ...input, metadata: metadataFixture({ entityContentSha256: digest }) }), /identity changed/u);
+  await assert.rejects(readOpeningsJobContent({ ...input, selectedJob: { ...facts, publicationHold: true } }), /identity changed/u);
+});

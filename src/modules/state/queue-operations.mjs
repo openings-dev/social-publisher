@@ -153,6 +153,7 @@ export function enqueueJob(queueState, {
   assertIsoDate(job.createdAt, 'job.createdAt');
   const enabled = new Set(enabledChannels);
   const item = {
+    indexPolicyVersion: 1,
     jobId: job.id,
     sourceId: job.sourceId,
     dataCommit: snapshot.commit,

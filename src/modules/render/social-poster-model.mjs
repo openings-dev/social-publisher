@@ -1,4 +1,4 @@
-import { formatSalary } from './format-job.mjs';
+import { publicField, publicJob } from '../data/public-facts.mjs';
 import { resolveSocialTheme, SOCIAL_THEMES } from './social-theme.mjs';
 
 export const SOCIAL_POSTER_MODEL_VERSION = 3;
@@ -201,6 +201,7 @@ function assertFact(value, label) {
   assertPlainKeys(value, ['label', 'value'], label);
   assertString(value.label, `${label}.label`, 40);
   assertString(value.value, `${label}.value`, 180);
+  if (value.label === 'SALARY' || !publicField(value.value)) throw new Error('Unsafe poster fact');
 }
 
 function assertLayout(value, label) {
@@ -250,15 +251,14 @@ export function validateSocialPosterModel(value) {
 }
 
 export function createSocialPosterModel(job) {
+  job = publicJob(job);
   const community = useful(job.community?.name) || repositoryOwner(job.repository);
   const title = normalizeTitle(job.title);
-  const salary = useful(formatSalary(job.salary));
   const workMode = findWorkMode(job);
   const location = formatLocation(job.country, job.region);
 
   let dominantFact;
-  if (salary) dominantFact = fact('SALARY', salary);
-  else if (workMode) dominantFact = fact('WORK MODE', workMode);
+  if (workMode) dominantFact = fact('WORK MODE', workMode);
   else if (location) dominantFact = fact('LOCATION', location);
   else dominantFact = fact('STATUS', 'OPEN ROLE');
 
