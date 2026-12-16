@@ -13,12 +13,14 @@ permissions:
 jobs:
   validate:
     name: Validate source and dry run
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Check out social-publisher
         # actions/checkout v4.3.1
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
 
       - name: Check out the canonical openings.dev wordmark
         # actions/checkout v4.3.1
@@ -36,7 +38,9 @@ jobs:
           cache: npm
 
       - name: Install CJK rendering fonts
-        run: sudo apt-get update && sudo apt-get install --yes fonts-noto-cjk ffmpeg
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get install --yes fonts-noto-cjk ffmpeg --no-install-recommends -o Acquire::Retries=2
 
       - name: Install exact dependencies
         run: npm ci

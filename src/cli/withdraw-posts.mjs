@@ -68,18 +68,25 @@ function records(shard) {
 export function affectedSources(before, after, current, shards, includeClosed) {
   const prior = exclusions(before);
   const latest = exclusions(current);
-  const targets = new Set([...exclusions(after)].filter(x => !prior.has(x) && latest.has(x)));
+  const oldAliases = aliases(before);
+  const targets = new Set([...exclusions(after)].filter(key =>
+    latest.has(key) && (!prior.has(key) || oldAliases.has(key))));
   for (const [oldShard, newShard, liveShard] of shards) {
     const name = lower(oldShard.repository);
     check([newShard, liveShard].every(s => lower(s.repository) === name));
-    if (![before, after, current].every(s => s.status.items.some(r =>
-      lower(r.repository) === name && r.state === 'healthy'))) continue;
+    const states = [before, after, current].map(s =>
+      s.status.items.find(r => lower(r.repository) === name)?.state);
+    if (!states.every(state => ['healthy', 'no-openings'].includes(state))) continue;
     const old = records(oldShard);
     const updated = records(newShard);
     const now = records(liveShard);
-    const rotating = [...updated.keys()].some(key => !old.has(key));
+    // A refresh may drop an issue even without adding one (e.g. a PR took its place).
+    // Only infer a direct edit on the same generation of a healthy, nonempty shard.
+    const edited = states.every(state => state === 'healthy') && updated.size && now.size
+      && typeof oldShard.generatedAt === 'string' && Number.isFinite(Date.parse(oldShard.generatedAt))
+      && oldShard.generatedAt === newShard.generatedAt && [...updated.keys()].every(key => old.has(key));
     for (const [key, item] of old) {
-      if (!updated.has(key) && !now.has(key) && !rotating && updated.size && now.size) targets.add(key);
+      if (edited && !updated.has(key) && !now.has(key)) targets.add(key);
       if (includeClosed && item.issueState === 'open' && updated.get(key)?.issueState === 'closed'
         && now.get(key)?.issueState === 'closed') targets.add(key);
     }
@@ -89,6 +96,7 @@ export function affectedSources(before, after, current, shards, includeClosed) {
 
 export function plan({ state, before, after, current, shards = [], removedState, includeClosed = false }) {
   for (const s of [before, after, current]) audit({ ...state, ...s });
+  guard(before);
   const was = aliases(before);
   const inEvent = guard(after);
   const live = guard(current);
@@ -121,7 +129,20 @@ export function plan({ state, before, after, current, shards = [], removedState,
   return [...posts.values()];
 }
 
-function sourceRange(eventName, event, state) {
+// Only the last successfully inspected catalog revision is cached. Never restore
+// files or infer a historical batch from an empty/expired checkpoint.
+export function previousCatalog(cacheKey, mode, head) {
+  check(sha(head));
+  if (!cacheKey) return head;
+  const scope = ['removed', 'closed'].includes(mode) ? mode : 'preview';
+  const prefix = 'catalog-cursor-v1-' + scope + '-';
+  check(cacheKey.startsWith(prefix));
+  const previous = cacheKey.slice(prefix.length);
+  check(sha(previous));
+  return previous;
+}
+
+function sourceRange(eventName, event, mode, cursor) {
   if (eventName === 'repository_dispatch') {
     check(['openings_source_committed_v1', 'openings_source_removed_v1'].includes(event.action));
     const metadata = buildRuntimeMetadata({ kind: 'social', eventName,
@@ -134,8 +155,8 @@ function sourceRange(eventName, event, state) {
     check(run.head_branch === 'main' && run.head_repository.full_name === repo && run.conclusion === 'success'
       && run.name === 'Publish social jobs' && run.event === 'schedule' && sha(run.head_sha));
     git('.', 'merge-base', '--is-ancestor', run.head_sha, 'HEAD');
-    return { before: read('.', run.head_sha, 'state/intake.json').processedSnapshot.commit,
-      after: state.intake.processedSnapshot.commit, hash: state.intake.processedSnapshot.dataHash };
+    const after = process.env.CHECKED_REVISION || git(data, 'rev-parse', 'HEAD');
+    return { before: previousCatalog(cursor, mode, after), after };
   }
   check(eventName === 'push' && event.ref === 'refs/heads/main' && !event.forced && !event.deleted);
   verifyRange('.', event.before, event.after);
@@ -145,16 +166,37 @@ function sourceRange(eventName, event, state) {
   return { removedState: { before: publisher(event.before), after: new Set(after.queue.items.map(i => i.jobId)) } };
 }
 
-export function eventPosts(eventName, event, mode) {
+export function eventPosts(eventName, event, mode, cursor) {
   check(event.repository.full_name === repo);
   const state = publisher('HEAD');
   const current = snapshot('HEAD');
-  const range = sourceRange(eventName, event, state);
+  const range = sourceRange(eventName, event, mode, cursor);
   if (range.removedState) return plan({ state, current, before: current, after: current, removedState: range.removedState });
   const { before, after, hash } = range;
   verifyRange(data, before, after);
+  if (eventName === 'repository_dispatch') check(snapshot(after).manifest.dataHash === hash);
+  if (before === after) {
+    audit({ ...state, ...current });
+    guard(current);
+    return [];
+  }
+  const commits = git(data, 'rev-list', '--first-parent', '--reverse', before + '..' + after).split('\n');
+  check(commits.length <= 64 && commits.every(sha) && git(data, 'rev-parse', commits[0] + '^') === before);
+  const matched = new Map();
+  let previous = before;
+  for (const commit of commits) {
+    for (const post of matchRevision(state, current, previous, commit, mode)) {
+      const key = post.channel + ':' + (post.receipt.uri || post.receipt.id);
+      check(!matched.has(key) || matched.get(key).receipt.jobId === post.receipt.jobId);
+      matched.set(key, post);
+    }
+    previous = commit;
+  }
+  return [...matched.values()];
+}
+
+function matchRevision(state, current, before, after, mode) {
   const next = snapshot(after);
-  check(next.manifest.dataHash === hash);
   const files = (commit) => git(data, 'ls-tree', '-r', '--name-only', commit, 'snapshots/opportunities/countries')
     .split('\n').filter(path => /^snapshots\/opportunities\/countries\/[a-z]{2}\/repositories\/[\w.-]+\.json$/u.test(path));
   const paths = new Set(files('HEAD'));
@@ -186,7 +228,7 @@ async function run() {
   const { GITHUB_EVENT_NAME: name, GITHUB_EVENT_PATH: path, GITHUB_OUTPUT: output,
     GITHUB_REPOSITORY, GITHUB_REF, SOCIAL_WITHDRAWAL_MODE: mode } = process.env;
   check(GITHUB_REPOSITORY === repo && GITHUB_REF === 'refs/heads/main');
-  const posts = eventPosts(name, JSON.parse(readFileSync(path, 'utf8')), mode);
+  const posts = eventPosts(name, JSON.parse(readFileSync(path, 'utf8')), mode, process.env.PREVIOUS_CATALOG);
   if (process.argv[2] === '--preview') {
     console.log('Matched receipts:', posts.length);
     appendFileSync(output, 'matched=' + posts.length + '\n');
@@ -195,7 +237,10 @@ async function run() {
   check(process.argv[2] === '--apply' && ['removed', 'closed'].includes(mode));
   const totals = await execute(posts);
   console.log(JSON.stringify(totals));
-  if (Object.values(totals).some(c => c.blocked || c.unsupported || c.retry)) process.exitCode = 1;
+  if (Object.values(totals).some(c => c.unsupported)) {
+    console.log('::warning::Some channels require manual removal. See the counts by channel.');
+  }
+  if (Object.values(totals).some(c => c.blocked || c.retry)) process.exitCode = 1;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 12
     env:
       SOCIAL_WITHDRAWAL_MODE: ${{ vars.SOCIAL_WITHDRAWAL_MODE }}
+      CURSOR_PREFIX: catalog-cursor-v1-${{ (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed') && vars.SOCIAL_WITHDRAWAL_MODE || 'preview' }}-
     steps:
       - name: Read trusted publisher state
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -44,6 +45,20 @@ jobs:
           path: dependencies/data-pipeline
           fetch-depth: 0
           persist-credentials: false
+      - name: Identify the catalog revision
+        id: revision
+        run: |
+          git -C dependencies/data-pipeline rev-parse HEAD > "$RUNNER_TEMP/catalog-revision"
+          echo "commit=$(cat "$RUNNER_TEMP/catalog-revision")" >> "$GITHUB_OUTPUT"
+      - name: Look up the last verified source revision without restoring any files
+        id: checkpoint
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/catalog-revision
+          key: ${{ env.CURSOR_PREFIX }}${{ steps.revision.outputs.commit }}
+          restore-keys: ${{ env.CURSOR_PREFIX }}
+          lookup-only: true
       - name: Verify withdrawal rules offline
         run: node --test test/post-coverage.test.mjs test/withdraw-*.test.mjs
       - name: Count historical receipts without taking action
@@ -52,12 +67,27 @@ jobs:
       - name: Match only changes from this event
         id: preview
         if: github.event_name != 'workflow_dispatch'
+        env:
+          PREVIOUS_CATALOG: ${{ steps.checkpoint.outputs.cache-matched-key }}
         run: node src/cli/withdraw-posts.mjs --preview
+      - name: Recheck the latest catalog before using credentials
+        if: >-
+          github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
+          (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed')
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: openings-dev/data-pipeline
+          ref: main
+          path: dependencies/data-pipeline
+          fetch-depth: 0
+          persist-credentials: false
       - name: Withdraw verified publications
         if: >-
           github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
           (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed')
         env:
+          PREVIOUS_CATALOG: ${{ steps.checkpoint.outputs.cache-matched-key }}
+          CHECKED_REVISION: ${{ steps.revision.outputs.commit }}
           BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BLUESKY_SERVICE_URL: ${{ secrets.BLUESKY_SERVICE_URL }}
@@ -74,3 +104,11 @@ jobs:
           LINKEDIN_API_VERSION: ${{ secrets.LINKEDIN_API_VERSION }}
           LINKEDIN_ORGANIZATION_ID: ${{ secrets.LINKEDIN_ORGANIZATION_ID }}
         run: node src/cli/withdraw-posts.mjs --apply
+      - name: Remember only the inspected catalog revision
+        if: >-
+          (github.event_name == 'workflow_run' && steps.checkpoint.outputs.cache-hit != 'true') ||
+          (github.event_name == 'workflow_dispatch' && !steps.checkpoint.outputs.cache-matched-key)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/catalog-revision
+          key: ${{ env.CURSOR_PREFIX }}${{ steps.revision.outputs.commit }}

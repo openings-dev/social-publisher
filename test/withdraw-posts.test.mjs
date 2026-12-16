@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { affectedSources, execute, plan } from '../src/cli/withdraw-posts.mjs';
+import { affectedSources, execute, plan, previousCatalog } from '../src/cli/withdraw-posts.mjs';
 
 const repository = 'Example/Board';
 const job = 'gh_' + 'a'.repeat(24);
@@ -39,7 +39,7 @@ function shard(...numbers) {
     id: [null, job, other, fresh][Math.abs(n)],
     issueState: n < 0 ? 'closed' : 'open',
   }));
-  return { repository, items, totals: { opportunities: items.length } };
+  return { repository, generatedAt: '2026-01-01T00:00:00Z', items, totals: { opportunities: items.length } };
 }
 
 function change() {
@@ -162,4 +162,45 @@ test('execution bounds persistent retries and keeps unsupported and blocked resu
   }
   assert.deepEqual(await execute([], {}), {});
   await assert.rejects(execute(expected, { threads: async () => 'unknown' }));
+});
+
+test('only trust a cursor for the current mode, and initialize a missing one at the tip', () => {
+  const tip = 'a'.repeat(40);
+  const before = 'b'.repeat(40);
+  assert.equal(previousCatalog('', 'removed', tip), tip);
+  assert.equal(previousCatalog('catalog-cursor-v1-preview-' + before, '', tip), before);
+  assert.equal(previousCatalog('catalog-cursor-v1-removed-' + before, 'removed', tip), before);
+  assert.throws(() => previousCatalog('catalog-cursor-v1-preview-' + before, 'removed', tip));
+  assert.throws(() => previousCatalog('catalog-cursor-v1-removed-main', 'removed', tip));
+});
+
+test('a refreshed rolling window losing a job without a new issue is ambiguous', () => {
+  const event = change();
+  event.shards[0][1].generatedAt = '2026-01-02T00:00:00Z';
+  assert.deepEqual(plan(event), []);
+  delete event.shards[0][0].generatedAt;
+  assert.deepEqual(plan(event), []);
+});
+
+test('a healthy final issue can close on a board with no openings left', () => {
+  const event = change();
+  event.after.status.items[0].state = event.current.status.items[0].state = 'no-openings';
+  assert.deepEqual(plan(event), []);
+  event.shards = [[shard(1), shard(-1), shard(-1)]];
+  assert.deepEqual(plan({ ...event, includeClosed: true }), expected);
+  assert.deepEqual(plan(event), []);
+});
+
+test('a catalog exclusion followed by a later index update is honored only after deactivation', () => {
+  const first = snapshot({ open: true, excluded: true });
+  const second = snapshot({ excluded: true });
+  assert.deepEqual(plan({ state: state(), before: snapshot({ open: true }), after: first, current: first }), []);
+  assert.deepEqual(plan({ state: state(), before: first, after: second, current: second }), expected);
+  assert.deepEqual(plan({ state: state(), before: second, after: second, current: second }), []);
+});
+
+test('refuse malformed previous aliases before comparing sibling records', () => {
+  const event = change();
+  delete event.before.aliases.ids[job];
+  assert.throws(() => plan(event));
 });
