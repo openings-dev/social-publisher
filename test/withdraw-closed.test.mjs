@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { reviewClosed, selectClosed } from '../src/cli/withdraw-closed.mjs';
+import { inspectThreads, reviewClosed, selectClosed } from '../src/cli/withdraw-closed.mjs';
 import { postReference } from '../src/modules/publishing/withdraw-registry.mjs';
 import { sha256 } from '../src/shared/hash.mjs';
 
@@ -140,7 +140,28 @@ test('a reopened, redirected or missing issue blocks the selection, including a 
   assert.equal(sends, 0);
 });
 
-test('manual workflow keeps previews credential-free and cannot be used by a schedule or rerun', () => {
+test('selected Threads checks stop at the write boundary and report only safe categories', async () => {
+  const { posts } = selectClosed(selection, fixture());
+  const identity = { id: '900', username: 'openingshq' };
+  const media = { id: '42', username: identity.username, owner: { id: identity.id },
+    text: 'https://openings.dev/jobs/' + jobId, permalink: records.threads.url };
+  for (const [response, reason] of [
+    [Response.json(media), 'verified'],
+    [Response.json({ ...media, owner: {} }), 'media_identity'],
+    [Response.json({ ...media, text: 'private' }), 'job_link'],
+    [Response.json({ error: { code: 100, error_subcode: 33, message: 'private' } }, {status: 400}), 'media_400_100_33'],
+  ]) {
+    const calls = [];
+    const result = await inspectThreads(posts, { THREADS_ACCESS_TOKEN: 'private' }, async (url, options) => {
+      calls.push(options.method);
+      return url.includes('/me?') ? Response.json(identity) : response;
+    });
+    assert.deepEqual(calls, ['GET', 'GET']);
+    assert.deepEqual(result, { [reason]: 1 });
+  }
+});
+
+test('manual workflow keeps source checks credential-free and cannot be used by a schedule or rerun', () => {
   const workflow = readFileSync(new URL('../.github/workflows/withdraw-closed.yml', import.meta.url), 'utf8');
   assert.match(workflow, /workflow_dispatch:/u);
   assert.doesNotMatch(workflow, /schedule:|push:|repository_dispatch:|workflow_run:|contents: write|INSTAGRAM|TWITTER|LINKEDIN/u);

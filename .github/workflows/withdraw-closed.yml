@@ -54,3 +54,10 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_WITHDRAWAL_TOKEN }}
           THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
         run: node src/cli/withdraw-closed.mjs --apply
+      - name: Verify selected Threads links without sending any deletion requests
+        if: inputs.confirmation == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_WITHDRAWAL_TOKEN }}
+          THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
+        run: node src/cli/withdraw-closed.mjs --check-threads

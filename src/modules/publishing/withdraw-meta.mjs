@@ -40,7 +40,11 @@ function configuration(channel, env) {
   return { base: 'https://graph.facebook.com/' + version, token, profile };
 }
 
-export async function withdrawMeta(channel, receipt, { env = process.env, fetchImpl = fetch } = {}) {
+export async function withdrawMeta(channel, receipt, { env = process.env, fetchImpl = fetch, onBlock } = {}) {
+  function block(reason) {
+    onBlock?.(reason);
+    return 'blocked';
+  }
   const config = configuration(channel, env);
   if (typeof config === 'string') return config;
   const id = receipt?.id;
@@ -68,27 +72,31 @@ export async function withdrawMeta(channel, receipt, { env = process.env, fetchI
     let body;
     try { body = await response.json(); } catch { /* A 404 may have an empty body. */ }
     const error = body?.error;
-    if ([401, 403].includes(response.status) || [10, 102, 190, 200].includes(error?.code)) return 'blocked';
+    // Never expose account data, post identifiers or raw provider messages in checks.
+    const step = !fields ? 'delete' : target === config.profile ? 'profile' : 'media';
+    const failure = () => block([step, response.status, error?.code, error?.error_subcode]
+      .filter(v => v === step || (Number.isInteger(v) && v >= 0 && v < 1e8)).join('_'));
+    if ([401, 403].includes(response.status) || [10, 102, 190, 200].includes(error?.code)) return failure();
     if (response.status === 429 || response.status === 408 || response.status >= 500
       || error?.is_transient || [4, 17, 32, 613].includes(error?.code)) return 'retry';
     if (channel !== 'threads' && error?.error_subcode === 2207073) return 'unsupported';
     // Graph 100/33 can also mean insufficient permissions. Never count it as removal.
     if (response.status === 404 && target === id && target !== config.profile && !error) return 'absent';
-    if (!response.ok || error || !body || typeof body !== 'object') return 'blocked';
+    if (!response.ok || error || !body || typeof body !== 'object') return failure();
     return body;
   }
 
   const identity = await request(config.profile, 'id,username');
   if (typeof identity === 'string') return identity;
   if (!validId(identity.id) || identity.username !== account || identity.id === id
-    || (channel !== 'threads' && identity.id !== config.profile)) return 'blocked';
+    || (channel !== 'threads' && identity.id !== config.profile)) return block('profile_identity');
 
   const fields = 'id,owner,username,permalink' + (channel === 'threads'
     ? ',text,link_attachment_url' : ',media_product_type,caption');
   const media = await request(id, fields);
   if (typeof media === 'string') return media;
   if (media.id !== id || media.owner?.id !== identity.id || media.username !== account
-    || postKey(channel, media.permalink) !== key) return 'blocked';
+    || postKey(channel, media.permalink) !== key) return block('media_identity');
   if (channel !== 'threads') {
     if (media.media_product_type === 'AD') return 'unsupported';
     const allowed = channel === 'instagramStory' ? ['STORY'] : ['FEED', 'REELS'];
@@ -96,13 +104,13 @@ export async function withdrawMeta(channel, receipt, { env = process.env, fetchI
   }
   // Stories have no job link in the caption. Their provider ID, story URL, owner and type must all match.
   if (channel === 'threads' && media.link_attachment_url != null) {
-    if (media.link_attachment_url !== canonical) return 'blocked';
+    if (media.link_attachment_url !== canonical) return block('attachment_link');
   } else if (channel !== 'instagramStory') {
     const text = channel === 'threads' ? media.text : media.caption;
-    if (typeof text !== 'string' || !text.split(/\s+/u).includes(canonical)) return 'blocked';
+    if (typeof text !== 'string' || !text.split(/\s+/u).includes(canonical)) return block('job_link');
   }
 
   const result = await request(id);
   if (typeof result === 'string') return result;
-  return result.success === true && result.deleted_id === id ? 'deleted' : 'blocked';
+  return result.success === true && result.deleted_id === id ? 'deleted' : block('delete_unconfirmed');
 }
