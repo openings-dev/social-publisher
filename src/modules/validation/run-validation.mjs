@@ -1873,6 +1873,7 @@ validation('selects Buffer for LinkedIn without requiring direct LinkedIn creden
   };
   const enabled = readEnvironment({ env: base, mode: 'scheduled' });
   assert.deepEqual(enabled.enabledChannels, ['bluesky', 'twitter', 'linkedin']);
+  assert.equal(enabled.twitter.channelId, base.BUFFER_TWITTER_CHANNEL_ID);
   assert.deepEqual(enabled.linkedin, {
     provider: 'buffer',
     apiKey: 'buffer-secret',
@@ -1909,6 +1910,10 @@ validation('selects Buffer for LinkedIn without requiring direct LinkedIn creden
     mode: 'dry-run',
   });
   assert.equal(disabled.linkedin, null);
+
+  const preview = readEnvironment({ env: base, mode: 'dry-run' });
+  assert.equal(preview.linkedin, null);
+  assert.equal(preview.twitter, null);
 });
 
 validation('configures Twitter through Buffer using the shared organization credentials', () => {
@@ -6094,10 +6099,9 @@ validation('retries LinkedIn without republishing a completed provider', async (
 
 validation('keeps validation read-only and production publishing explicitly gated', async () => {
   const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
-  const [validationWorkflow, productionWorkflow, readme] = await Promise.all([
+  const [validationWorkflow, productionWorkflow] = await Promise.all([
     readFile(join(repositoryRoot, '.github/workflows/validate.yml'), 'utf8'),
     readFile(join(repositoryRoot, '.github/workflows/publish-social.yml'), 'utf8'),
-    readFile(join(repositoryRoot, 'README.md'), 'utf8'),
   ]);
   assert.match(validationWorkflow, /pull_request:/u);
   assert.match(validationWorkflow, /push:/u);
@@ -6148,29 +6152,6 @@ validation('keeps validation read-only and production publishing explicitly gate
     productionWorkflow,
     /inputs\.publish_linkedin\) && 'true' \|\| secrets\.LINKEDIN_AUTO_PUBLISH/u,
   );
-  for (const value of [
-    'LinkedIn Page',
-    'w_organization_social',
-    'r_organization_social',
-    'LINKEDIN_AUTO_PUBLISH',
-    'LINKEDIN_ACCESS_TOKEN',
-    'LINKEDIN_ORGANIZATION_ID',
-    'LINKEDIN_API_VERSION',
-    'LINKEDIN_API_ORIGIN',
-    'LINKEDIN_PROVIDER',
-    'BUFFER_API_ORIGIN',
-    'BUFFER_ORGANIZATION_ID',
-    'BUFFER_LINKEDIN_CHANNEL_ID',
-    'BUFFER_API_KEY',
-    'shareNow',
-    'Buffer Free plan',
-    'direct provider fallback',
-    'publish_linkedin',
-    'skipped_before_activation',
-  ]) {
-    assert.match(readme, new RegExp(value, 'u'));
-  }
-  assert.doesNotMatch(readme, /BUFFER_API_KEY\s*=\s*[A-Za-z0-9_-]{12,}/u);
   assert.doesNotMatch(productionWorkflow, /BUFFER_API_KEY:\s*(?!\$\{\{ secrets\.BUFFER_API_KEY \}\})\S+/u);
   assert.match(productionWorkflow, /id:\s*preflight/u);
   assert.match(productionWorkflow, /src\/cli\/preflight\.mjs/u);
@@ -6185,6 +6166,8 @@ validation('keeps validation read-only and production publishing explicitly gate
     /- name: Publish at most one queued job(?<block>[\s\S]*?)(?=\n\s+- name:)/u,
   )?.groups?.block ?? '';
   assert.match(publicationStep, /id:\s*publication/u);
+  assert.match(publicationStep, /^ +LINKEDIN_ACCESS_TOKEN: \$\{\{ secrets\.LINKEDIN_ACCESS_TOKEN \}\}$/mu);
+  assert.match(publicationStep, /^ +BUFFER_API_KEY: \$\{\{ secrets\.BUFFER_API_KEY \}\}$/mu);
   assert.match(publicationStep, /mkdir -p \.tmp/u);
   assert.ok(publicationStep.indexOf('mkdir -p .tmp') < publicationStep.indexOf('tee .tmp/publication-summary.txt'));
   assert.match(publicationStep, /JSON\.parse/u);
@@ -6279,15 +6262,10 @@ validation('exposes guarded intake-bridge recovery in the production workflow', 
   );
 });
 
-validation('documents the Twitter Buffer configuration and rollout sequence', async () => {
-  const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
-  const readme = await readFile(join(repositoryRoot, 'README.md'), 'utf8');
-  for (const value of [
-    'BUFFER_TWITTER_CHANNEL_ID',
-    'For Twitter/X through Buffer',
-  ]) {
-    assert.match(readme, new RegExp(value, 'u'));
-  }
+validation('links to the public documentation without exposing workflow settings', async () => {
+  const readme = await readFile(new URL('../../../README.md', import.meta.url), 'utf8');
+  assert.ok(readme.includes('[Openings docs](https://github.com/openings-dev/web/tree/main/docs)'));
+  assert.doesNotMatch(readme, /[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+/u);
 });
 
 validation('ships a complete, source-grounded 12-week Instagram editorial catalog', () => {

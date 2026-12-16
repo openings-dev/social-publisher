@@ -10,7 +10,6 @@ import { buildRuntimeMetadata } from '../src/cli/mask-workflow-runtime.mjs';
 const repositoryRoot = new URL('../', import.meta.url);
 const socialWorkflow = readFileSync(new URL('.github/workflows/publish-social.yml', repositoryRoot), 'utf8');
 const editorialWorkflow = readFileSync(new URL('.github/workflows/publish-editorial.yml', repositoryRoot), 'utf8');
-const readme = readFileSync(new URL('README.md', repositoryRoot), 'utf8');
 
 function jobEnvironment(workflow) {
   return workflow.match(/^    env:\n(?<block>[\s\S]*?)(?=^    steps:)/mu)?.groups?.block ?? '';
@@ -81,15 +80,17 @@ test('preserves manual overrides, triggers, concurrency, and the editorial job g
   assert.match(step(socialWorkflow, 'Check out immutable data history'), /ref: \$\{\{ env\.SOURCE_EVENT_COMMIT \|\| 'main' \}\}/u);
 });
 
-test('documents fixed workflow configuration as individually named repository secrets', () => {
-  const configuration = readme.match(/^## Configuration\n(?<block>[\s\S]*?)(?=^## Rollout)/mu)?.groups?.block ?? '';
-  assert.match(configuration, /individual repository secrets/u);
-  assert.doesNotMatch(configuration, /Repository variables:/u);
-  for (const name of ['DATA_PATH', 'WEB_PATH', 'DATA_MANIFEST_URL', 'PUBLIC_SITE_ORIGIN', 'PUBLISHING_CLIENT_ID']) {
-    assert.match(configuration, new RegExp(`\\b${name}\\b`, 'u'));
+test('gates editorial writes on the runtime flag even after the job starts', () => {
+  for (const name of [
+    'Enqueue one editorial guide',
+    'Publish editorial assets to R2',
+    'Publish editorial carousel',
+    'Prepare editorial Story intent',
+    'Publish editorial Story',
+  ]) {
+    assert.match(step(editorialWorkflow, name),
+      /^ +if: \(env\.RUN_MODE == 'scheduled' \|\| env\.RUN_MODE == 'controlled'\) && env\.INSTAGRAM_EDITORIAL_AUTO_PUBLISH == 'true'(?: && steps\.\w+\.outcome == 'success')?$/mu);
   }
-  assert.match(configuration, /INSTAGRAM_EDITORIAL_AUTO_PUBLISH[\s\S]{0,120}job-level gate[\s\S]{0,120}mirrors[\s\S]{0,120}secret/iu);
-  assert.doesNotMatch(configuration, /(?:PUBLIC_SITE_ORIGIN|DATA_PATH|WEB_PATH|DATA_MANIFEST_URL|PUBLISHING_CLIENT_ID)\s*=\s*\S+/u);
 });
 
 test('bootstraps masked runtime metadata after checkout and before conditional work', () => {
