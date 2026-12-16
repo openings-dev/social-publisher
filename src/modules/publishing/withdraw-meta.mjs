@@ -19,6 +19,7 @@ function postKey(channel, url) {
 function configuration(channel, env) {
   if (channel === 'threads') {
     // https://developers.facebook.com/documentation/threads/posts/delete-posts
+    if (!env.THREADS_ACCESS_TOKEN) return 'unsupported';
     const base = env.THREADS_API_URL || THREADS_API_URL;
     if (![THREADS_API_URL, 'https://graph.threads.com/v1.0'].includes(base)
       || !validToken(env.THREADS_ACCESS_TOKEN)) return 'blocked';

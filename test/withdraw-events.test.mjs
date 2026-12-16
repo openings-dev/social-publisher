@@ -53,14 +53,14 @@ test('independent catalog cursor catches a missed exclusion even with an unchang
   const event = { workflow_run: { name: 'Publish social jobs', event: 'schedule', conclusion: 'success',
     head_repository: { full_name: publisher }, head_branch: 'main', head_sha: head } };
 
-  function preview(name, body, cursor = '', checked = '') {
+  function preview(name, body, cursor = '', checked = '', baseline = start) {
     write(root, 'event', { ...body, repository: { full_name: publisher } });
     const output = join(root, 'counts');
     writeFileSync(output, '');
     execFileSync(process.execPath, [cli, '--preview'], { cwd: root, stdio: 'pipe', env: {
       PATH: process.env.PATH, GITHUB_EVENT_NAME: name, GITHUB_EVENT_PATH: join(root, 'event.json'),
       GITHUB_REF: 'refs/heads/main', GITHUB_REPOSITORY: publisher, GITHUB_OUTPUT: output,
-      PREVIOUS_CATALOG: cursor && 'catalog-cursor-v1-preview-' + cursor, CHECKED_REVISION: checked,
+      PREVIOUS_CATALOG: cursor && 'catalog-cursor-v1-preview-' + cursor, CHECKED_REVISION: checked, CATALOG_BASELINE: baseline, PUBLISHER_BASELINE: head,
     } });
     return readFileSync(output, 'utf8').trim();
   }
@@ -73,6 +73,8 @@ test('independent catalog cursor catches a missed exclusion even with an unchang
     previous_commit: start, source_commit: removed, data_hash: hash, event_id: 'openings:data:' + removed,
   } };
   assert.equal(preview('repository_dispatch', dispatch), 'matched=1');
+  assert.throws(() => preview('repository_dispatch', dispatch, '', '', removed));
+  assert.throws(() => preview('workflow_run', event, start, '', last));
   assert.throws(() => preview('repository_dispatch', { ...dispatch, client_payload: {
     ...dispatch.client_payload, data_hash: '0'.repeat(64),
   } }));

@@ -39,6 +39,7 @@ export async function withdrawBuffer(channel, receipt, { env = process.env, fetc
   const urn = linkedInUrn(receipt);
   const { LINKEDIN_ACCESS_TOKEN: token, LINKEDIN_ORGANIZATION_ID: org, LINKEDIN_API_VERSION: version } = env;
   const origin = env.LINKEDIN_API_ORIGIN || LINKEDIN_API_ORIGIN;
+  if (!token) return 'unsupported';
   if (!urn || ![LINKEDIN_API_ORIGIN, `${LINKEDIN_API_ORIGIN}/`].includes(origin)
     || typeof token !== 'string' || !/^[\x21-\x7e]{1,4096}$/u.test(token)
     || typeof org !== 'string' || !/^[1-9]\d{0,19}$/u.test(org)

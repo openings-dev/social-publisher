@@ -88,7 +88,7 @@ test('invalid IDs, ambiguous URLs and non-provider API overrides stop before any
   for (const THREADS_API_URL of ['https://evil.test', 'https://graph.threads.net/v1.0?x', 'https://name@graph.threads.net/v1.0']) {
     await run('threads', [], 'blocked', { env: { THREADS_API_URL } });
   }
-  await run('threads', [], 'blocked', { env: { THREADS_ACCESS_TOKEN: '' } });
+  await run('threads', [], 'unsupported', { env: { THREADS_ACCESS_TOKEN: '' } });
   await run('instagram', [], 'blocked', { env: { INSTAGRAM_API_ORIGIN: 'https://evil.test' } });
   await run('instagram', [], 'blocked', { env: { INSTAGRAM_USER_ID: 'me' } });
   await run('instagram', [], 'blocked', { env: { META_GRAPH_VERSION: 'v27.0/other' } });

@@ -160,6 +160,7 @@ function sourceRange(eventName, event, mode, cursor) {
   }
   check(eventName === 'push' && event.ref === 'refs/heads/main' && !event.forced && !event.deleted);
   verifyRange('.', event.before, event.after);
+  if (process.env.PUBLISHER_BASELINE) verifyRange('.', process.env.PUBLISHER_BASELINE, event.before);
   const after = publisher(event.after);
   const current = snapshot('HEAD');
   audit({ ...after, ...current });
@@ -174,6 +175,7 @@ export function eventPosts(eventName, event, mode, cursor) {
   if (range.removedState) return plan({ state, current, before: current, after: current, removedState: range.removedState });
   const { before, after, hash } = range;
   verifyRange(data, before, after);
+  if (process.env.CATALOG_BASELINE) verifyRange(data, process.env.CATALOG_BASELINE, before);
   if (eventName === 'repository_dispatch') check(snapshot(after).manifest.dataHash === hash);
   if (before === after) {
     audit({ ...state, ...current });
@@ -234,11 +236,13 @@ async function run() {
     appendFileSync(output, 'matched=' + posts.length + '\n');
     return;
   }
-  check(process.argv[2] === '--apply' && ['removed', 'closed'].includes(mode));
+  check(process.argv[2] === '--apply' && ['removed', 'closed'].includes(mode)
+    && sha(process.env.CATALOG_BASELINE) && sha(process.env.PUBLISHER_BASELINE));
   const totals = await execute(posts);
   console.log(JSON.stringify(totals));
-  if (Object.values(totals).some(c => c.unsupported)) {
-    console.log('::warning::Some channels require manual removal. See the counts by channel.');
+  for (const [channel, counts] of Object.entries(totals)) {
+    if (counts.unsupported) console.log('::warning::' + channel + ' needs manual removal for ' + counts.unsupported + ' publication(s).');
+    if (counts.blocked) console.log('::error::' + channel + ' could not verify account access or publication identity.');
   }
   if (Object.values(totals).some(c => c.blocked || c.retry)) process.exitCode = 1;
 }

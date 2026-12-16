@@ -11,7 +11,13 @@ on:
     workflows: [Publish social jobs]
     types: [completed]
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      check_accounts:
+        description: Check the latest publication on each configured account without deleting anything
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -28,6 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
+      # Only changes after the initial catalog and publisher cutover are eligible.
+      CATALOG_BASELINE: '07304557222574a45574a4671152d5f839652bf9'
+      PUBLISHER_BASELINE: '96d247f7b44dcc4604002c0b3f5edef726cc1cd1'
       SOCIAL_WITHDRAWAL_MODE: ${{ vars.SOCIAL_WITHDRAWAL_MODE }}
       CURSOR_PREFIX: catalog-cursor-v1-${{ (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed') && vars.SOCIAL_WITHDRAWAL_MODE || 'preview' }}-
     steps:
@@ -81,10 +90,11 @@ jobs:
           path: dependencies/data-pipeline
           fetch-depth: 0
           persist-credentials: false
-      - name: Withdraw verified publications
+      - name: Check accounts or withdraw verified publications
         if: >-
-          github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
-          (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed')
+          (github.event_name == 'workflow_dispatch' && inputs.check_accounts) ||
+          (github.event_name != 'workflow_dispatch' && steps.preview.outputs.matched > 0 &&
+           (vars.SOCIAL_WITHDRAWAL_MODE == 'removed' || vars.SOCIAL_WITHDRAWAL_MODE == 'closed'))
         env:
           PREVIOUS_CATALOG: ${{ steps.checkpoint.outputs.cache-matched-key }}
           CHECKED_REVISION: ${{ steps.revision.outputs.commit }}
@@ -93,7 +103,7 @@ jobs:
           BLUESKY_SERVICE_URL: ${{ secrets.BLUESKY_SERVICE_URL }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
           MASTODON_BASE_URL: ${{ secrets.MASTODON_BASE_URL }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_WITHDRAWAL_TOKEN }}
           THREADS_API_URL: ${{ secrets.THREADS_API_URL }}
           INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN }}
           INSTAGRAM_FACEBOOK_USER_ID: ${{ secrets.INSTAGRAM_FACEBOOK_USER_ID }}
@@ -103,7 +113,12 @@ jobs:
           LINKEDIN_API_ORIGIN: ${{ secrets.LINKEDIN_API_ORIGIN }}
           LINKEDIN_API_VERSION: ${{ secrets.LINKEDIN_API_VERSION }}
           LINKEDIN_ORGANIZATION_ID: ${{ secrets.LINKEDIN_ORGANIZATION_ID }}
-        run: node src/cli/withdraw-posts.mjs --apply
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            node src/cli/check-publication-access.mjs
+          else
+            node src/cli/withdraw-posts.mjs --apply
+          fi
       - name: Remember only the inspected catalog revision
         if: >-
           (github.event_name == 'workflow_run' && steps.checkpoint.outputs.cache-hit != 'true') ||

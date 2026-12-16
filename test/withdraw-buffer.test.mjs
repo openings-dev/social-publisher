@@ -78,9 +78,10 @@ test('never deletes a Buffer receipt as a substitute for a live X or LinkedIn po
 });
 
 test('requires valid direct organization credentials and the LinkedIn API host', async () => {
+  assert.deepEqual(await simulate({ credentials: {} }), { result: 'unsupported', calls: [] });
   for (const overrides of [{ LINKEDIN_API_ORIGIN: 'https://api.linkedin.com.invalid' },
     { LINKEDIN_API_ORIGIN: 'http://api.linkedin.com' }, { LINKEDIN_ORGANIZATION_ID: '0' },
-    { LINKEDIN_ACCESS_TOKEN: '' }, { LINKEDIN_ACCESS_TOKEN: 'invalid\nvalue' },
+    { LINKEDIN_ACCESS_TOKEN: 'invalid\nvalue' },
     { LINKEDIN_API_VERSION: '202613' }]) {
     assert.deepEqual(await simulate({ credentials: { ...env, ...overrides } }), { result: 'blocked', calls: [] });
   }
