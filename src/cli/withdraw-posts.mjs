@@ -198,11 +198,9 @@ function sourceRange(eventName, event, mode, cursor) {
     return { before: event.client_payload.previous_commit, after: metadata.SOURCE_EVENT_COMMIT,
       hash: metadata.SOURCE_EVENT_DATA_HASH };
   }
-  if (eventName === 'workflow_run') {
-    const run = event.workflow_run;
-    check(run.head_branch === 'main' && run.head_repository.full_name === repo && run.conclusion === 'success'
-      && run.name === 'Publish social jobs' && run.event === 'schedule' && sha(run.head_sha));
-    git('.', 'merge-base', '--is-ancestor', run.head_sha, 'HEAD');
+  if (eventName === 'schedule') {
+    check(event.schedule === '47 1-23/2 * * *');
+    verifyRange('.', process.env.PUBLISHER_BASELINE, process.env.GITHUB_SHA);
     const after = process.env.CHECKED_REVISION || git(data, 'rev-parse', 'HEAD');
     const { before, through, position } = checkpoint(cursor, mode, after);
     if (through) verifyRange(data, through, after);
@@ -301,7 +299,7 @@ async function run() {
     appendFileSync(output, 'matched=' + posts.length + '\n');
     if (process.env.GITHUB_ACTIONS) {
       appendFileSync(output, 'batch=' + signature + '\n');
-      if (name === 'workflow_run' || (name === 'repository_dispatch' && resumeAfter && !cursor)) {
+      if (name === 'schedule' || (name === 'repository_dispatch' && resumeAfter && !cursor)) {
         const next = resumeAfter ? [range.before, range.after, resumeAfter].join('.') : range.after;
         appendFileSync(output, 'checkpoint=' + next + '\n');
       }

@@ -6,11 +6,9 @@ on:
   push:
     branches: [main]
     paths: [state/queue.json, state/publications.json, state/intake.json]
-  # Intake also commits with GITHUB_TOKEN, which does not generate a push run.
-  workflow_run:
-    workflows: [Publish social jobs]
-    types: [completed]
-    branches: [main]
+  # Catch missed events even when delivery is paused. Stagger with the even-hour publishing schedule.
+  schedule:
+    - cron: '47 1-23/2 * * *'
   workflow_dispatch:
     inputs:
       check_accounts:
@@ -26,11 +24,7 @@ jobs:
   reconcile:
     if: >-
       github.repository == 'openings-dev/social-publisher' &&
-      github.ref == 'refs/heads/main' &&
-      (github.event_name != 'workflow_run' ||
-       (github.event.workflow_run.head_repository.full_name == github.repository &&
-        github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.event == 'schedule'))
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
