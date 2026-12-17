@@ -51,7 +51,13 @@ export function createOpeningsR2Client(config) {
 
 export async function observeCapacity(client, bucket) {
   const result = await client.send(new ListObjectsV2Command({ Bucket: bucket, MaxKeys: MAX_ACTIVE_OBJECTS }));
-  if (!result || result.IsTruncated !== false || result.NextContinuationToken
+  // Job media and editorial slides share a bucket. A filtered page cannot prove total usage.
+  const filters = ['Prefix', 'Delimiter', 'StartAfter', 'ContinuationToken', 'NextContinuationToken'];
+  if (result?.IsTruncated !== false || (result.Name !== undefined && result.Name !== bucket)
+    || (result.MaxKeys !== undefined && result.MaxKeys !== MAX_ACTIVE_OBJECTS)
+    || filters.some((field) => result[field] !== undefined && result[field] !== '')
+    || (result.CommonPrefixes !== undefined && (!Array.isArray(result.CommonPrefixes) || result.CommonPrefixes.length > 0))
+    || (result.Contents === undefined && result.KeyCount !== 0)
     || (result.Contents !== undefined && !Array.isArray(result.Contents))) {
     fail('Openings R2 bounded observation could not establish safe capacity');
   }
@@ -72,6 +78,7 @@ export async function observeCapacity(client, bucket) {
       fail('Openings R2 bounded observation could not establish safe capacity');
     }
   }
+  if (retainedBytes > MAX_RETAINED_BYTES) fail('Openings R2 safe admission limit reached');
   return { activeObjectCount: contents.length, retainedBytes };
 }
 

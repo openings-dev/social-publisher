@@ -80,6 +80,25 @@ test('dry run performs no storage calls or checkpoints', async () => {
   assert.equal(result.summary.selected, 1); assert.equal(result.summary.deleted, 0);
 });
 
+test('a full cleanup batch makes at most 100 HEAD and 50 DELETE requests', async () => {
+  const items = Array.from({ length: 51 }, (_, index) => item(index));
+  const removed = new Set();
+  let reads = 0;
+  const storage = {
+    head: async (key) => {
+      reads += 1;
+      if (removed.has(key)) throw notFound();
+      return { LastModified: new Date(old), ContentLength: 100, ContentType: 'image/jpeg', Metadata: { sha256: 'a'.repeat(64) } };
+    },
+    remove: async (key) => { assert.equal(removed.has(key), false); removed.add(key); },
+  };
+  const result = await cleanupCompletedR2Media({ queueState: queue(items), cleanupState: empty(),
+    config, storage, now, apply: true, confirmation: plan(items).confirmation });
+  assert.equal(reads, 100);
+  assert.equal(removed.size, 50);
+  assert.equal(result.summary.truncated, true);
+});
+
 test('verifies immutable bytes before deletion and confirms absence before checkpointing', async () => {
   const calls = []; let absent = false;
   const storage = {

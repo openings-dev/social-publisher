@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { sha256 as digest } from '../src/shared/hash.mjs';
-import { createOpeningsR2Client, ensureOpeningsR2Objects, readOpeningsR2Config } from '../src/modules/publishing/openings-r2-store.mjs';
+import { createOpeningsR2Client, ensureOpeningsR2Objects, observeCapacity, readOpeningsR2Config } from '../src/modules/publishing/openings-r2-store.mjs';
 import { buildOpeningsR2Manifest } from '../src/modules/publishing/openings-r2-manifest.mjs';
 
 const jobId = `gh_${'a'.repeat(24)}`;
@@ -60,9 +60,43 @@ test('fails closed when an existing immutable object conflicts', async () => {
   await assert.rejects(ensureOpeningsR2Objects({ config: readOpeningsR2Config(configEnv()), manifest: manifest(), preparationDirectory: '/unused', client }), /conflicts with immutable manifest/u);
 });
 
+test('counts the entire bucket once, including editorial slides, job media and unrelated keys', async () => {
+  const bucket = configEnv().OPENINGS_R2_BUCKET;
+  const observe = (listing) => observeCapacity({ send: async (command) => {
+    assert.deepEqual(command.input, { Bucket: bucket, MaxKeys: 1000 });
+    return { Name: bucket, IsTruncated: false, Prefix: '', ...listing };
+  } }, bucket);
+  const Contents = [
+    { Key: 'openings/editorial/guide/1/1/slide-01.jpg', Size: 23 },
+    { Key: 'openings/jobs/job/instagram-image.jpg', Size: 42 },
+    { Key: 'untracked/old-video.mp4', Size: 56 },
+  ];
+  assert.deepEqual(await observe({ Contents, KeyCount: 3 }), { activeObjectCount: 3, retainedBytes: 121 });
+  assert.deepEqual(await observe({ KeyCount: 0 }), { activeObjectCount: 0, retainedBytes: 0 });
+});
+
+test('stops after one listing if retained media already exceeds the byte limit', async () => {
+  const calls = [];
+  const client = { send: async (command) => {
+    calls.push(command.constructor.name);
+    return { IsTruncated: false, Contents: [{ Key: 'openings/editorial/slide.jpg', Size: 512 * 1024 * 1024 + 1 }] };
+  } };
+  await assert.rejects(ensureOpeningsR2Objects({ config: readOpeningsR2Config(configEnv()), manifest: manifest(),
+    preparationDirectory: '/unused', client }), /safe admission limit/u);
+  assert.deepEqual(calls, ['ListObjectsV2Command']);
+});
+
 test('fails closed on truncated or malformed bounded listings before HEAD', async () => {
   const malformed = [
     ['truncated', { IsTruncated: true, Contents: [] }],
+    ['unknown inventory', { IsTruncated: false }],
+    ['wrong bucket', { IsTruncated: false, Name: 'other-bucket', Contents: [] }],
+    ['unexpected page size', { IsTruncated: false, MaxKeys: 0, Contents: [] }],
+    ['jobs only', { IsTruncated: false, Prefix: 'openings/jobs/', Contents: [] }],
+    ['grouped keys', { IsTruncated: false, Delimiter: '/', Contents: [] }],
+    ['hidden groups', { IsTruncated: false, CommonPrefixes: [{ Prefix: 'openings/' }], Contents: [] }],
+    ['omitted keys', { IsTruncated: false, StartAfter: 'existing', Contents: [] }],
+    ['last page only', { IsTruncated: false, ContinuationToken: 'page', Contents: [] }],
     ['uncounted objects', { IsTruncated: false, KeyCount: 2, Contents: [] }],
     ['continuation token', { IsTruncated: false, NextContinuationToken: 'more' }],
     ['repeated object', { IsTruncated: false, Contents: [{ Key: 'same', Size: 0 }, { Key: 'same', Size: 0 }] }],
