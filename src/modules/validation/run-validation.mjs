@@ -6587,7 +6587,7 @@ validation('publishes seven immutable editorial slides directly to bounded R2 st
   const publicBytes = new Map();
   const missing = Object.assign(new Error('missing'), { name: 'NotFound' });
   const client = { send: async (command) => {
-    if (command.constructor.name === 'ListObjectsV2Command') return { IsTruncated: false };
+    if (command.constructor.name === 'ListObjectsV2Command') return { IsTruncated: false, KeyCount: 0 };
     if (command.constructor.name === 'HeadObjectCommand') throw missing;
     uploads.push(command.input);
     publicBytes.set(command.input.Key, Buffer.from(command.input.Body));
@@ -6622,18 +6622,25 @@ validation('publishes seven immutable editorial slides directly to bounded R2 st
     const upload = uploadedByKey.get(key);
     return { ContentLength: upload.ContentLength, ContentType: upload.ContentType, Metadata: upload.Metadata };
   };
-  for (const [existingCount, missingCount] of [[999, 1], [1_000, 0]]) {
+  const listedSlides = uploads.map(({ Key, ContentLength }) => ({ Key, Size: ContentLength }));
+  const otherMedia = Array.from({ length: 993 }, (_, index) => ({ Key: `openings/jobs/existing-${index}`, Size: 1 }));
+  for (const { missingCount, race } of [{ missingCount: 1 }, { missingCount: 0 }, { missingCount: 7, race: true }]) {
     const retryPuts = [];
+    let storageOperations = 0;
+    let publicReads = 0;
     const retryClient = { send: async (command) => {
+      storageOperations += 1;
       if (command.constructor.name === 'ListObjectsV2Command') {
-        return { Contents: Array.from({ length: existingCount }, (_, index) => ({ Key: `existing-${index}`, Size: 0 })), IsTruncated: false };
+        return { Contents: [...otherMedia, ...listedSlides.slice(0, 7 - missingCount)], IsTruncated: false };
       }
       if (command.constructor.name === 'HeadObjectCommand') {
         const index = Number(/slide-(\d+)\.jpg$/u.exec(command.input.Key)[1]);
-        if (index > 7 - missingCount) throw missing;
+        if (index > 7 - missingCount && !retryPuts.some(({ Key }) => Key === command.input.Key)) throw missing;
         return matchingHead(command.input.Key);
       }
+      assert.equal(command.constructor.name, 'PutObjectCommand');
       retryPuts.push(command.input);
+      if (race) throw Object.assign(new Error('concurrent upload'), { name: 'PreconditionFailed' });
       return {};
     } };
     const retry = await publishEditorialAssetsToR2({
@@ -6641,17 +6648,21 @@ validation('publishes seven immutable editorial slides directly to bounded R2 st
       config: { bucket: 'openings-production-public-social-media', publicOrigin: 'https://media.openings.dev' },
       client: retryClient,
       fetchImpl: async (url) => {
+        publicReads += 1;
         const upload = uploadedByKey.get(new URL(url).pathname.slice(1));
         return new Response(upload.Body, { headers: { 'content-type': 'image/jpeg' } });
       },
     });
     assert.equal(retry.verification.carouselUrls.length, 7);
     assert.equal(retryPuts.length, missingCount);
+    assert.equal(storageOperations, race ? 22 : 8 + missingCount);
+    assert.equal(publicReads, 7);
   }
 
   let oversizedStreamCancelled = false;
   const oversizedClient = { send: async (command) => command.constructor.name === 'ListObjectsV2Command'
-    ? { IsTruncated: false } : matchingHead(command.input.Key) };
+    ? { IsTruncated: false, Contents: listedSlides }
+    : matchingHead(command.input.Key) };
   await assert.rejects(() => publishEditorialAssetsToR2({
     content, carouselSvgs, renderVersion: EDITORIAL_RENDER_VERSION,
     config: { bucket: 'openings-production-public-social-media', publicOrigin: 'https://media.openings.dev' },
