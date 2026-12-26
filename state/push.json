@@ -7,9 +7,9 @@
     "dataHash": "90a63883cf6ec6a223f3516899b32e312957391da865588cd5d838eec7b56c37"
   },
   "processedSnapshot": {
-    "commit": "06c2b1373ff6b01bce4364904531a68b2039c5bf",
-    "generatedAt": "2026-12-26T09:16:47.820Z",
-    "dataHash": "c89a4d44c5f241de992fbeb40f7178a8eacd8403f1701860d34eb5870f33ce4b"
+    "commit": "fd24e977f793fa35124e70f5edc3867f44b5e299",
+    "generatedAt": "2026-12-26T17:11:30.452Z",
+    "dataHash": "d3effe3e7d7be634b877812e0f9d011c4beb31a30cd0f6160cb56ada9b1e44f5"
   },
   "activatedAt": "2026-09-17T20:14:44.857Z",
   "audienceVersion": "android-consent-v1",
@@ -15812,6 +15812,56 @@
         "notificationId": "6dcaa6ed-d562-4588-96a1-bac0010debe5",
         "providerStatus": "accepted"
       }
+    },
+    {
+      "jobId": "gh_88e0d148255e68b1c6306b28",
+      "sourceId": "backend-br/vagas#12512",
+      "dataCommit": "fd24e977f793fa35124e70f5edc3867f44b5e299",
+      "dataHash": "d3effe3e7d7be634b877812e0f9d011c4beb31a30cd0f6160cb56ada9b1e44f5",
+      "contentHash": "d3dca25a523abf63d016b2caca4e636009dae5e44bc882bbee3faa38b1b87c1b",
+      "sourceCreatedAt": "2026-12-26T16:40:57Z",
+      "createdAt": "2026-12-26T17:11:30.452Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "db6df1a3-dfc2-49cb-a1a2-7773b1c89e1c",
+      "indexPolicyVersion": 1,
+      "payload": {
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_88e0d148255e68b1c6306b28"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
+    },
+    {
+      "jobId": "gh_ae6300ae12daff8cfc1f88f7",
+      "sourceId": "frontendbr/vagas#8582",
+      "dataCommit": "fd24e977f793fa35124e70f5edc3867f44b5e299",
+      "dataHash": "d3effe3e7d7be634b877812e0f9d011c4beb31a30cd0f6160cb56ada9b1e44f5",
+      "contentHash": "ccee5731288fef93f0c5beb2ef5f3370301c81880bd6752af53bbbcecc4e2921",
+      "sourceCreatedAt": "2026-12-26T16:40:49Z",
+      "createdAt": "2026-12-26T17:11:30.452Z",
+      "audienceVersion": "android-consent-v1",
+      "idempotencyKey": "e6247bfa-2358-4a09-97eb-57912cc4e3a1",
+      "indexPolicyVersion": 1,
+      "payload": {
+        "data": {
+          "type": "openings.job",
+          "version": 1,
+          "jobId": "gh_ae6300ae12daff8cfc1f88f7"
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "firstSubmittedAt": null,
+      "updatedAt": null,
+      "retryAfter": null,
+      "result": null
     }
   ]
 }
