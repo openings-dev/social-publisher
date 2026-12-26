@@ -15831,12 +15831,15 @@
           "jobId": "gh_88e0d148255e68b1c6306b28"
         }
       },
-      "status": "submitting",
+      "status": "accepted",
       "attempts": 1,
       "firstSubmittedAt": "2026-12-26T17:12:27.172Z",
-      "updatedAt": "2026-12-26T17:12:27.172Z",
+      "updatedAt": "2026-12-26T17:12:28.851Z",
       "retryAfter": null,
-      "result": null
+      "result": {
+        "notificationId": "86ef416c-6906-4b54-8884-77c59699beb6",
+        "providerStatus": "accepted"
+      }
     },
     {
       "jobId": "gh_ae6300ae12daff8cfc1f88f7",
